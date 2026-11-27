@@ -27,7 +27,7 @@ framework and the complete record of every run reported in the paper.
 | `README.md` | Full documentation of the server and its tools |
 | `OVERVIEW.md` | Short description of the design |
 | `requirements.txt` | Python dependencies |
-| `.env.example` | Template for the environment file. The real `.env` holds credentials and is deliberately not in this repository |
+| `.env.example` | Template for the environment file, with every setting documented. The real `.env` is local to the machine the server runs on and is not in this repository |
 
 The server writes no simulation code. The agent writes every script itself; the
 server provides the cluster bridge, the pre-flight parameter checks, the fixed
@@ -90,10 +90,14 @@ statement. Every number and figure in the paper is reproducible without them,
 because the analysis outputs in `work/outputs/` are included. The trajectories
 are needed only to re-derive those analyses from the raw frames.
 
-**Pore-size sample arrays** (`*.npz`, 148 MB). Intermediate numerical dumps,
-regenerable from the trajectories.
+The pore-size sample arrays (`*.npz`, 108 MB across 11 sessions) **are**
+included, in the `work/outputs/` directory of each session that produced them.
+They hold the per-sample pore radii behind the pore-size distributions, so
+those distributions can be re-binned or re-tested without the trajectories.
 
-**The real `.env`.** It holds cluster credentials. Use `.env.example`.
+**The real `.env`.** It carries nothing secret, only local settings for the
+machine the server runs on. `.env.example` documents every setting and gives a
+working value for each.
 
 **The modified HOOMD-blue build.** This work used a modified HOOMD-blue 4.2.1,
 which provides `DPDMorse` among other things, available at
