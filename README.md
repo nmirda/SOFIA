@@ -82,6 +82,15 @@ the session when a long-running call died. Where that happened, the later
 directory's `manifest.json` records which earlier session it continues and what
 was carried across. The run is the set, not any single directory.
 
+## License
+
+The software here, `sofia/` and `figure_scripts/`, is under the BSD 3-Clause
+License (`LICENSE`), the same license as HOOMD-blue itself.
+
+The research record, `sofia-benchmark/` and `supp_figures/`, is under Creative
+Commons Attribution 4.0 (`LICENSE-DATA`). Use it for anything, including
+commercially, as long as you cite the paper.
+
 ## What is not here, and why
 
 **Most of the raw trajectories.** 710 GSD files, 18.9 GB. They are excluded by

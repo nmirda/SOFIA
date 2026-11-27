@@ -1,0 +1,28 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026, Narges Mirdamadi, Paniz Haghighi, Achuth Chandrasekhar,
+Amir Barati Farimani, and Safa Jamali.
+
+This license covers the research record in this repository, that is everything
+under `sofia-benchmark/` and `supp_figures/`: the session directories, the
+agent-written scripts and their outputs, the analysis results, the figures, the
+reports, the problem logs, the harness logs, the reference calculations, and
+the eleven trajectories in `sofia-benchmark/gsd_analysis/`.
+
+The software in this repository, that is everything under `sofia/` and
+`figure_scripts/`, is covered by the BSD 3-Clause License in `LICENSE`
+instead.
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided you give appropriate credit, link to the license, and
+indicate if changes were made.
+
+The full legal text is at
+<https://creativecommons.org/licenses/by/4.0/legalcode>, and a plain-language
+summary at <https://creativecommons.org/licenses/by/4.0/>.
+
+If you use this material, please cite the paper:
+
+  Mirdamadi, N., Haghighi, P., Chandrasekhar, A., Barati Farimani, A., and
+  Jamali, S. SOFIA: An AI agent for dynamical particle simulations, from
+  scientific objective to validated complex materials.
