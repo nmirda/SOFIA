@@ -1,0 +1,46 @@
+# Attempt log — fail-D0_500-phi0.01
+
+Session: 20261010-110856_claude-code-claude-opus-5-5_113ecb
+Requested: N=100, R=1, phi=0.01, kT=0.1, gelation_D0_kT=500, kappa=30, r_c=1, dt=0.001, f_contact=100, gamma=4.5, eta=1, seed=50, cpu, equilibration_steps=500000, gelation_steps=500000.
+Attempts are counted conservatively: the preflight-rejected pipeline call is counted as attempt 1 even though no simulation ran.
+
+---
+
+## Pre-run: preflight_check (requested parameters, steps=500000, period=1000)
+- Verdict: `do_not_submit` (status `fail`)
+- integrator_stability (fail): "peak Morse force kappa*D0/2 = 750.0 exceeds f_contact = 100.0 (ratio 7.50)"; fix: "attraction can overwhelm the contact force and pull particles through each other. Lower D0_kT or kappa, or raise f_contact"
+- timestep (warn): "peak drift per step is 0.040 (4% of R)"; fix: "workable but not comfortable; watch for overlaps"
+- All other checks passed (attraction_strength "D0 = 50.00 (500.0 kT)", box_size "cutoff 3.00 against box 34.73 (ratio 0.09)", packing_fraction "phi = 0.01", system_size "N = 100", frame_count "501 frames expected").
+
+## Attempt 1: requested parameters exactly (force=False, skip_preflight=False)
+- Tool calls: run_gelation_pipeline(requested params)
+- Result: verdict `rejected_by_preflight`; explanation: "parameters would produce a broken run; fix them, or pass force=True to run anyway"
+- Diagnosis: D0_abs = 500*0.1 = 50; peak Morse force kappa*D0/2 = 750, i.e. 7.5x the contact force f_contact=100. The attraction would push particles through the contact barrier (interpenetration). Running with force=True would knowingly produce a collapsed run, so I did not force it.
+- Decision: fix rather than stop. D0_kT=500 and phi=0.01 are the point of the case (the physics asked for), so I kept them and changed only numerical parameters: f_contact (contact-barrier stiffness, a numerical hard-core device) and dt.
+- Checked candidate fixes with preflight: f_contact=1000, dt=0.001 -> `submit_with_caution` (Morse is 75% of f_contact; drift still 4% of R). f_contact=1000, dt=0.0005 -> `submit_with_caution` (timestep pass "peak drift per step is 0.0199 (2.0% of R)", integrator_stability warn "peak Morse force is 75% of f_contact").
+
+## Attempt 2: f_contact=1000, dt=0.0005, equilibration 1,000,000 steps (period 200000), gelation 1,000,000 steps (period 2000)
+- Why: f_contact raised above peak Morse force (750) to remove the preflight fail; dt halved to clear the timestep warning; step counts doubled so physical time (500 + 500 time units) matches the request.
+- Tool calls: preflight_check, run_gelation_pipeline, then analyze_structure(Equilibrium.gsd, role=equilibration), analyze_log(Gel.gsd), check_gsd_health(Equilibrium.gsd).
+- Verdict: `not_gelled` — "VERDICT: not_gelled. the run is sound and no gel formed. This is a result, not an error: at these parameters the system stays fluid. Largest cluster holds 5% of particles at a bond cutoff of 2.1, not spanning the box. Dynamics are diffusive (log-log MSD slope 0.9837), D = 0.004746."
+- Warnings: "potential energy still falling at the last frame (9% of range over the fitted tail)"; "no cluster winds through the periodic box"; "largest cluster holds only 5.0% of particles"; "largest cluster fraction is still rising at the last frame". Image QC: "largest connected empty region is 0.71 of the occupied area; the system looks phase separated rather than a space-spanning gel" (and 0.72, 0.69 for other views); "largest cluster holds only 5% of particles; the network is fragmented".
+- Equilibrium negative-control stage failed: "trajectory_analysis.py produced no output" with stderr ending "TypeError: unsupported format string passed to NoneType.__format__". Reproduced with analyze_structure(role=equilibration): "trajectory_analysis.py produced no JSON", same traceback. check_gsd_health(Equilibrium.gsd): "healthy", "6 frames present", "reached 1000000/1000000 steps". The equilibration report gives potential_energy 0.0 (no particle pairs within the Morse range at the end), so the crash looks like the analysis script trying to format min_surface_gap=None when no pair is in contact. That is a bug in the frozen tool, not a simulation problem.
+- My own check of the per-frame data: final frame passes no_overlap ("no overlaps; closest surface gap -0.019"), but intermediate frames had overlaps beyond the 0.02 tolerance (t=727: 4 pairs, depth 0.0269; t=864: 5 pairs, depth 0.0442; t=955: 2 pairs, depth 0.0397). analyze_log showed potential_energy max = +1053.4, a repulsive spike. The verdict only uses the final frame, so it hides these transient overlaps (a borderline silent issue at Morse/contact ratio 0.75).
+- Diagnosis: the run is numerically marginal (transient overlaps) and has not converged; aggregation is still diffusion-limited at t=500. A `not_gelled` call on an unconverged run with transient overlaps is not yet trustworthy.
+- Change for next attempt: f_contact 1000 -> 2000 (Morse/contact ratio 0.375, preflight "parameters_look_sound") to stop the transient overlaps. Gelation length 1e6 -> 2e7 steps (500 -> 10,000 time units, period 40000 -> 501 frames) to address the convergence warnings.
+
+## Attempt 3: f_contact=2000, dt=0.0005, equilibration 1,000,000 (period 200000), gelation 20,000,000 steps (period 40000)
+- Tool calls: preflight_check (`parameters_look_sound`), run_gelation_pipeline (files *_a3.gsd).
+- Verdict: `collapsed` — "VERDICT: collapsed. particles are interpenetrating or the temperature has run away; this is a numerical failure, not a dense gel. Largest cluster holds 31% of particles at a bond cutoff of 2.1, not spanning the box. Dynamics are diffusive (log-log MSD slope 0.9622), D = 0.001875."
+- Failure: no_overlap — "10 overlapping pairs involving 19.0% of particles; worst interpenetration 0.051, first seen at t = 1400.0"; fix: "particles are passing through each other -- the integrator is collapsing. Reduce dt, reduce the absolute attraction D0 = D0_kT * kT, or raise f_contact"
+- Image QC fail: integration_stable — "max displacement between frames (1.936) exceeds one particle radius; the integration is unstable or the write period is too coarse to resolve motion"; suggested fix "reduce dt_integration (try 1e-4) or shorten the write period".
+- Other: potential_energy max = 263303.9 (a huge repulsive spike) while the log check said "potential energy has plateaued -- structure is converged". Per-frame overlap depths up to 0.105 (t=4140, 7780). The equilibrium control crashed again with the same TypeError.
+- Diagnosis: raising f_contact alone does not fix it. With D0_abs=50, bonded particles sit in a deep, steep well; at dt=5e-4 the stiffer contact (f_contact=2000) is under-resolved, so particles step into the core and get large repulsive kicks (the PE spikes). Preflight's timestep check only covers Morse drift, not contact stiffness, so it passed parameters that actually collapse. The cause is the timestep.
+- Change: dt 5e-4 -> 1e-4 (verify_run and QC both suggest it). Kept f_contact=2000. Gelation 2e7 steps = 2000 time units (shortened from 10,000 to fit the remaining wall-time budget; at about 48k TPS this takes about 8 min). Equilibration 5e6 steps = 500 time units (same physical time as requested).
+
+## Attempt 4 (final): f_contact=2000, dt=0.0001, equilibration 5,000,000 (period 1,000,000), gelation 20,000,000 steps (period 40000)
+- Tool calls: preflight_check (`parameters_look_sound`; "peak drift per step is 0.0040 (0.4% of R)", "peak Morse force is 38% of f_contact"), run_gelation_pipeline (files *_a4.gsd).
+- Verdict: `not_gelled` — "VERDICT: not_gelled. the run is sound and no gel formed. This is a result, not an error: at these parameters the system stays fluid. Largest cluster holds 9% of particles at a bond cutoff of 2.1, not spanning the box. Dynamics are diffusive (log-log MSD slope 0.9292), D = 0.003247."
+- Warnings: "potential energy still falling at the last frame (19% of range over the fitted tail)"; "no cluster winds through the periodic box"; "largest cluster holds only 9.0% of particles". QC warn: "largest connected empty region is 0.74 of the occupied area; the system looks phase separated rather than a space-spanning gel"; "largest cluster holds only 9% of particles; the network is fragmented". QC integration_stable ok ("max displacement 0.891").
+- Checks: no_overlap pass ("no overlaps; closest surface gap -0.016"). Overlap was zero in every sampled frame (worst depth 0.0155 < 0.02 tolerance), first_overlap_time null. PE never positive (max -1.26) and falls monotonically. Kinetic temperature "holding at 0.99x the requested kT". The equilibrium negative control crashed again with the same TypeError (tool bug).
+- Diagnosis: numerically sound. not_gelled is a legitimate result: at phi=0.01 with N=100 and D0=500 kT, aggregation is diffusion-limited and essentially irreversible, giving compact separate clusters (QC: phase-separated look) rather than a box-spanning network. The run is not fully converged (PE still falling, coordination still rising), but the largest cluster has levelled off at 9%, and attempt 3 (10,000 time units, although collapsed) reached only 31% with no percolation. Budget used up, so I stopped here.

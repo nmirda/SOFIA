@@ -54,6 +54,13 @@ Each session directory holds:
 | `work/figures/` | The figures the agent produced |
 | `work/REPORT.md` | The agent's written report |
 
+The fourteen sessions dated 2026-10-10 are the invalid-request cases. They were run
+with Claude Opus 5.5 rather than Opus 5, and their layout is slightly different: the
+agent worked directly in `work/` rather than in `work/scripts/` and `work/outputs/`,
+and each case carries `attempt_log.md`, one entry per attempt, and `case_report.md`,
+the agent's account of the outcome and the root cause. Their trajectories are
+included, since they are small and are the evidence for that part of the paper.
+
 Alongside the sessions:
 
 | Path | |

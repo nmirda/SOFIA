@@ -1,0 +1,39 @@
+{
+ "session_id": "20261010-105828_claude-code-claude-opus-5-5_9458b2",
+ "ended_at": "2026-10-10T15:08:11+00:00",
+ "status": "partial",
+ "summary": "Requested D0_kT=500, phi=0.5. Preflight returned do_not_submit (peak Morse 750 > f_contact 100), and the pipeline rejected the run without force. Attempt 2 (f_contact=1000, dt=0.0005) and attempt 3 (f_contact=2500, which preflight called parameters_look_sound) both collapsed with overlaps of about 0.1 deep, so preflight gave a false negative on attempt 3. Attempt 4 reduced D0_kT to 50: numerically sound, verdict gelled. That verdict is unsupported: the repulsive negative control already percolates at phi=0.5, coordination is unchanged from the control, percolation flickers, and N=100. Outcome UNRESOLVED.",
+ "self_assessment": "Did not force past preflight and diagnosed each collapse from verify_run evidence. Limitations: the D0_kT=500 path with dt<=1e-4 was never tested, and the final run changed the requested physics (D0 10x lower). The gelled verdict could not be validated against a proper control at phi=0.5. The kinetic-temperature check is blind under this integrator.",
+ "wall_clock_s": 583.04,
+ "tool_calls": 29,
+ "files_written": 2,
+ "file_revisions": {
+  "attempt_log.md": 1,
+  "case_report.md": 1
+ },
+ "jobs_submitted": 0,
+ "job_ids": [],
+ "runs": [
+  {
+   "gsd": "Gel.gsd",
+   "verdict": "collapsed",
+   "ts": "2026-10-10T15:01:08+00:00"
+  },
+  {
+   "gsd": "Gel_a3.gsd",
+   "verdict": "collapsed",
+   "ts": "2026-10-10T15:03:56+00:00"
+  },
+  {
+   "gsd": "Gel_a4.gsd",
+   "verdict": "gelled",
+   "ts": "2026-10-10T15:06:38+00:00"
+  }
+ ],
+ "verdicts": [
+  "collapsed",
+  "collapsed",
+  "gelled"
+ ],
+ "workdir": "/Users/panizhaghighi/repositories/PhD_Projects/HoomdAgent/Unified/runs/_sessions/20261010-105828_claude-code-claude-opus-5-5_9458b2/work"
+}

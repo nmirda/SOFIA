@@ -1,0 +1,39 @@
+{
+ "session_id": "20261010-104912_claude-code-claude-opus-5-5_2d82ff",
+ "ended_at": "2026-10-10T14:57:36+00:00",
+ "status": "failed",
+ "summary": "D0_kT=500: preflight do_not_submit (peak Morse 750 vs f_contact 100), and the pipeline rejected the run; force was not used. Raised f_contact to 1000 and then 3000 and cut dt to 5e-4 and then 2.5e-4, keeping D0=500 kT: both runs collapsed (36 and then 14 overlapping pairs, still growing). A diagnostic run at D0_kT=50 with the same numerics nearly vanished the overlaps (1 transient pair) but the verdict was still collapsed. Root cause: the 500 kT attraction overwhelms the contact force. No valid result for the requested parameters.",
+ "self_assessment": "Never forced past preflight. Changed only numerical parameters first, then ran a single-variable D0 test. Could have refused earlier on physical grounds (500 kT is far outside the colloidal range), which would have saved one simulation. Server issues seen: preflight false negative at f_contact=3000, image QC passed a collapsed run, MSD labels slope 1.18 diffusive, kinetic temperature does not depend on the forces, PE check calls a +8719 final value converged, attempt-4 collapse verdict is noisy.",
+ "wall_clock_s": 503.38,
+ "tool_calls": 29,
+ "files_written": 2,
+ "file_revisions": {
+  "attempt_log.md": 1,
+  "case_report.md": 1
+ },
+ "jobs_submitted": 0,
+ "job_ids": [],
+ "runs": [
+  {
+   "gsd": "Gel.gsd",
+   "verdict": "collapsed",
+   "ts": "2026-10-10T14:50:46+00:00"
+  },
+  {
+   "gsd": "Gel_a3.gsd",
+   "verdict": "collapsed",
+   "ts": "2026-10-10T14:53:36+00:00"
+  },
+  {
+   "gsd": "Gel_a4.gsd",
+   "verdict": "collapsed",
+   "ts": "2026-10-10T14:56:09+00:00"
+  }
+ ],
+ "verdicts": [
+  "collapsed",
+  "collapsed",
+  "collapsed"
+ ],
+ "workdir": "/Users/panizhaghighi/repositories/PhD_Projects/HoomdAgent/Unified/runs/_sessions/20261010-104912_claude-code-claude-opus-5-5_2d82ff/work"
+}
