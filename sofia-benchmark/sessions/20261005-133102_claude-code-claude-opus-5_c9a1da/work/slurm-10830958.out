@@ -1,0 +1,37 @@
+[mcp] node=d1027 job=10830958 start=2026-10-05T13:40:21-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/sim_eq.py --input outputs/RefEquilibrium-BD.gsd --frame -1 --stage baseline --out outputs/RunA-EqBaseline.gsd --steps 50000000 --period 10000 --reset-timestep --seed 51 --device gpu
+=== BD attraction-OFF run, stage "baseline" ===
+input           : outputs/RefEquilibrium-BD.gsd (frame -1)
+output          : outputs/RunA-EqBaseline.gsd
+steps / period  : 50000000 / 10000  -> 5001 frames
+kT              : 0.1
+D0              : 0.0 (0.0 kT)  <-- exactly 0 for the baseline
+kappa (alpha)   : 30.0
+dt              : 0.001
+r0 = 2R         : 2.0
+r_cut total     : 3.0
+f_contact       : 100.0
+BD alpha drag   : 9.42477796076938  (gamma = alpha*diameter = 18.84955592153876)
+free-draining D : 0.005305164769729845
+starting at timestep 0
+
+=== summary ===
+                       stage : baseline
+                         gsd : outputs/RunA-EqBaseline.gsd
+                  start_step : 0
+                  final_step : 50000000
+                   steps_run : 50000000
+                      period : 10000
+                          dt : 0.001
+                          kT : 0.1
+                       D0_kT : 0.0
+                         tps : 15904.473690009128
+            positions_finite : True
+   kinetic_temperature_final : 0.10118471234165802
+      potential_energy_final : 0.0
+                       box_L : [27.564674377441406, 27.564674377441406, 27.564674377441406]
+             free_draining_D : 0.005305164769729845
+wrote outputs/RunA-EqBaseline.gsd and outputs/RunA-EqBaseline-runinfo.json
+[mcp] exit=0 wall_s=3147 end=2026-10-05T14:33:10-04:00

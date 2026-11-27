@@ -1,0 +1,1 @@
+{"ts": "2026-09-14T20:09:49+00:00", "t_rel_s": 2949.38, "label": "ESTIMATE, not measured \u2014 Claude Code does not expose per-session usage to the model; cumulative for the whole task. Treat bytes_returned_to_agent as the reliable figure.", "input_tokens": 560000, "output_tokens": 34000, "cached_input_tokens": 0, "reasoning_tokens": 0, "llm_turns": 42, "cost_usd": 3.6}

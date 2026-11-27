@@ -1,0 +1,23 @@
+[mcp] node=c0281 job=10924904 start=2026-10-08T15:28:58-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/run_sweep.py --spec specs/sweep_2.json --outdir outputs/sweep --results outputs/sweep_res_2.json
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x146a6244fac0>
+15 runs queued (shard 0/1)
+[1/15] sw_kT1em06_seed2194: kT=1e-06 D=6.12769e-06 slope=1.318 kT_meas=9.938962102666717e-07 (30.8s)
+[2/15] sw_kT5p62341em06_seed2000: kT=5.623413e-06 D=2.94516e-05 slope=1.245 kT_meas=5.624054449101452e-06 (31.2s)
+[3/15] sw_kT1em05_seed2291: kT=1e-05 D=4.39196e-05 slope=1.149 kT_meas=9.932232404156904e-06 (31.1s)
+[4/15] sw_kT3p16228em05_seed2097: kT=3.1622777e-05 D=9.56537e-05 slope=1.031 kT_meas=3.1608486653723395e-05 (29.4s)
+[5/15] sw_kT5p62341em05_seed2388: kT=5.6234133e-05 D=0.000156174 slope=1.028 kT_meas=5.586489347911977e-05 (29.8s)
+[6/15] sw_kT0p000177828_seed2194: kT=0.000177827941 D=0.00041548 slope=1.008 kT_meas=0.00017670000940695708 (31.6s)
+[7/15] sw_kT0p000562341_seed2000: kT=0.000562341325 D=0.00115518 slope=1.024 kT_meas=0.0005619562301078762 (30.4s)
+[8/15] sw_kT0p001_seed2291: kT=0.001 D=0.00203273 slope=1.058 kT_meas=0.0010088751625099265 (30.0s)
+[9/15] sw_kT0p00316228_seed2097: kT=0.00316227766 D=0.00579464 slope=1.073 kT_meas=0.003144220768647091 (30.0s)
+[10/15] sw_kT0p00562341_seed2388: kT=0.005623413252 D=0.00877837 slope=1.049 kT_meas=0.005654764850771154 (29.2s)
+[11/15] sw_kT0p0177828_seed2194: kT=0.0177827941 D=0.0195978 slope=1.014 kT_meas=0.01775109266786576 (28.9s)
+[12/15] sw_kT0p1_seed2000: kT=0.1 D=0.0685294 slope=1.004 kT_meas=0.10091296820408514 (33.2s)
+[13/15] sw_kT0p316228_seed2291: kT=0.316227766017 D=0.145185 slope=1.012 kT_meas=0.32090994244911786 (39.4s)
+[14/15] sw_kT3p16228_seed2097: kT=3.162277660168 D=0.550105 slope=1.006 kT_meas=3.175643324363265 (69.5s)
+[15/15] sw_kT10_seed2388: kT=10.0 D=0.968969 slope=0.983 kT_meas=10.173645666624848 (73.5s)
+all done in 552.5s, 15/15 ok -> outputs/sweep_res_2.json
+[mcp] exit=0 wall_s=556 end=2026-10-08T15:38:45-04:00

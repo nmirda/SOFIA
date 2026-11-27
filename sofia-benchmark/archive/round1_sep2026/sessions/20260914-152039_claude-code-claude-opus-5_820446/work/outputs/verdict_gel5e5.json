@@ -1,0 +1,42 @@
+{
+ "label": "BD gel, phi=0.10, D0=20kT, 5e5 steps (task minimum)",
+ "verdict": "incomplete",
+ "recommended_next_step": "structure still evolving at the last frame - run more steps",
+ "evidence": {
+  "file_health": "healthy",
+  "frames": 501,
+  "kT_requested_vs_measured": [
+   0.1,
+   0.100189
+  ],
+  "potential_energy_first_last": [
+   -50.146099,
+   -2078.297778
+  ],
+  "energy_settled": false,
+  "largest_cluster_fraction": 0.69,
+  "n_clusters": 18,
+  "mean_coordination": 4.416,
+  "percolates_xyz": [
+   false,
+   false,
+   false
+  ],
+  "bond_cutoff": 2.1,
+  "n_overlapping_pairs": 0,
+  "max_interpenetration": 0.0106,
+  "msd_loglog_slope_late": 1.0252,
+  "msd_regime": "diffusive",
+  "D": 0.0024561473863743705,
+  "structure_still_evolving": false
+ },
+ "negative_control_equilibration": {
+  "largest_cluster_fraction": 0.01,
+  "percolates_any": false,
+  "mean_coordination": 0.252,
+  "valid_negative_control": true,
+  "regime": "diffusive",
+  "D": 0.004813629522979654,
+  "D_ratio_equilibrium_over_gel": 1.96
+ }
+}

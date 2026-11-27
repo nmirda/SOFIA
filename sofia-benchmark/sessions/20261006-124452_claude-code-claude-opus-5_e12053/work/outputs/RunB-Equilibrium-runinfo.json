@@ -1,0 +1,21 @@
+{
+  "stage": "clear",
+  "gsd": "outputs/RunB-Equilibrium.gsd",
+  "start_step": 0,
+  "final_step": 1000000,
+  "steps_run": 1000000,
+  "period": 1000,
+  "dt": 0.001,
+  "kT": 0.1,
+  "D0_kT": 0.0,
+  "tps": 13592.557357159927,
+  "positions_finite": true,
+  "kinetic_temperature_final": 0.1007181751108153,
+  "potential_energy_final": 0.0,
+  "box_L": [
+    50.08833694458008,
+    50.08833694458008,
+    50.08833694458008
+  ],
+  "free_draining_D": 0.005305164769729845
+}

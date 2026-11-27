@@ -1,0 +1,24 @@
+{
+  "analysis": "ovito_render",
+  "label": "equilibrium",
+  "file": "Equilibrium-BD.gsd",
+  "image_paths": [
+    "outputs/render_equilibrium_front.png",
+    "outputs/render_equilibrium_right.png",
+    "outputs/render_equilibrium_top.png",
+    "outputs/render_equilibrium_perspective.png"
+  ],
+  "combined": "figures/render_equilibrium_4views.png",
+  "frame_rendered": 400,
+  "n_frames": 401,
+  "timestep_rendered": 2000000,
+  "view_list": [
+    "front",
+    "right",
+    "top",
+    "perspective"
+  ],
+  "renderer": "Tachyon",
+  "particle_radius": 1.0,
+  "note": "same frame as the structure analysis final frame, so the picture cannot contradict the numbers"
+}

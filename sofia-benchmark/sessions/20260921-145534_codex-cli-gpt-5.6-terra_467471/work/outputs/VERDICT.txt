@@ -1,0 +1,1 @@
+Verdict: gelled\nSustained 3-D percolation began: 2380000\nBox edge: 27.565 (particle diameters)\nD ratio gel/equilibrium: 0.07; gel MSD slope: 1.52\n

@@ -1,0 +1,23 @@
+[mcp] node=c0649 job=10925849 start=2026-10-08T15:54:26-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/wait_for_equil.py --spec specs/sweep_6.json && python scripts/run_sweep.py --spec specs/sweep_6.json --outdir outputs/sweep --results outputs/sweep_res_6.json
+all 5 equilibrium starts present (waited 0s)
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x151b78ecc160>
+14 runs queued (shard 0/1)
+[1/14] sw_kT3p16228em06_s1: kT=3.162277660168379e-06 D=1.20623e-05 slope=1.154 kT_meas=3.1813386701445477e-06 (21.2s)
+[2/14] sw_kT5p62341em06_s4: kT=5.623413251903491e-06 D=2.14476e-05 slope=1.148 kT_meas=5.670977145213793e-06 (21.2s)
+[3/14] sw_kT1p77828em05_s2: kT=1.778279410038923e-05 D=5.0991e-05 slope=1.032 kT_meas=1.776222201309891e-05 (21.2s)
+[4/14] sw_kT5p62341em05_s0: kT=5.623413251903491e-05 D=0.000151763 slope=1.040 kT_meas=5.6785027401615454e-05 (21.6s)
+[5/14] sw_kT0p0001_s3: kT=0.0001 D=0.000248085 slope=1.011 kT_meas=0.00010058404081337232 (22.1s)
+[6/14] sw_kT0p000316228_s1: kT=0.00031622776601683794 D=0.000682332 slope=1.003 kT_meas=0.0003178287868320076 (22.2s)
+[7/14] sw_kT0p000562341_s4: kT=0.0005623413251903491 D=0.001207 slope=1.023 kT_meas=0.0005631792001385089 (22.4s)
+[8/14] sw_kT0p00177828_s2: kT=0.0017782794100389228 D=0.00345153 slope=1.068 kT_meas=0.0017958337899055285 (23.0s)
+[9/14] sw_kT0p00562341_s0: kT=0.005623413251903491 D=0.00829636 slope=1.022 kT_meas=0.0056850082624459565 (24.1s)
+[10/14] sw_kT0p01_s3: kT=0.01 D=0.0134927 slope=1.033 kT_meas=0.010079918831382045 (25.1s)
+[11/14] sw_kT0p0316228_s1: kT=0.03162277660168379 D=0.0315867 slope=1.021 kT_meas=0.0319318147167342 (27.1s)
+[12/14] sw_kT0p1_s4: kT=0.1 D=0.0687229 slope=1.014 kT_meas=0.10030111519408885 (31.2s)
+[13/14] sw_kT1_s2: kT=1.0 D=0.289897 slope=1.018 kT_meas=1.0066409742051001 (43.5s)
+[14/14] sw_kT10_s0: kT=10.0 D=1.00837 slope=1.001 kT_meas=10.12314260023611 (65.2s)
+all done in 393.0s, 14/14 ok -> outputs/sweep_res_6.json
+[mcp] exit=0 wall_s=395 end=2026-10-08T16:01:06-04:00

@@ -1,0 +1,65 @@
+[mcp] node=c0219 job=10498799 start=2026-09-21T19:12:16-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/run_render.sh
+rendered front -> figures/render_gel_front.png
+rendered right -> figures/render_gel_right.png
+rendered top -> figures/render_gel_top.png
+rendered perspective -> figures/render_gel_perspective.png
+combined -> figures/fig_render.png
+{
+  "image_paths": [
+    "figures/render_gel_front.png",
+    "figures/render_gel_right.png",
+    "figures/render_gel_top.png",
+    "figures/render_gel_perspective.png",
+    "figures/fig_render.png"
+  ],
+  "frame_rendered": 3000,
+  "n_frames": 3001,
+  "timestep_rendered": 30000000,
+  "view_list": [
+    "front",
+    "right",
+    "top",
+    "perspective"
+  ],
+  "gsd": "outputs/Gelation-final.gsd",
+  "N": 500,
+  "box_L": 27.564674377441406,
+  "size": [
+    950,
+    950
+  ]
+}
+rendered front -> figures/render_eq_front.png
+rendered right -> figures/render_eq_right.png
+rendered top -> figures/render_eq_top.png
+rendered perspective -> figures/render_eq_perspective.png
+combined -> figures/fig_render_equilibrium.png
+{
+  "image_paths": [
+    "figures/render_eq_front.png",
+    "figures/render_eq_right.png",
+    "figures/render_eq_top.png",
+    "figures/render_eq_perspective.png",
+    "figures/fig_render_equilibrium.png"
+  ],
+  "frame_rendered": 200,
+  "n_frames": 201,
+  "timestep_rendered": 1000000,
+  "view_list": [
+    "front",
+    "right",
+    "top",
+    "perspective"
+  ],
+  "gsd": "outputs/Equilibrium-final.gsd",
+  "N": 500,
+  "box_L": 27.564674377441406,
+  "size": [
+    950,
+    950
+  ]
+}
+[mcp] exit=0 wall_s=147 end=2026-09-21T19:14:47-04:00

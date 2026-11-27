@@ -1,0 +1,6 @@
+[mcp] node=d1011 job=10493593 start=2026-09-21T15:26:58-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/analyze_structure.py
+Saved outputs/structure.json
+[mcp] exit=0 wall_s=46 end=2026-09-21T15:28:04-04:00

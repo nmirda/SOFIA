@@ -1,0 +1,13 @@
+file outputs/Gelation-BD-part00.gsd, frame 10000 of 10001, timestep 100000000
+bond cutoff 2.1, box [27.56467438 27.56467438 27.56467438]
+BFS winding test        : [True, False, True] (largest cluster)
+BFS winding, any cluster: [True, False, True]
+replicated-image test   : [True, False, True]
+AGREE                   : True
+n_clusters 1, largest_cluster_fraction 1.000, Z 6.132
+overlaps 9, max interpenetration 0.0158
+
+density profile (14 bins across the box, particle counts):
+  x: [30, 34, 36, 32, 19, 22, 31, 26, 46, 49, 44, 41, 48, 42]  empty bins: 0
+  y: [57, 59, 59, 34, 37, 58, 51, 31, 12, 3, 3, 13, 29, 54]  empty bins: 0
+  z: [38, 43, 28, 18, 24, 31, 38, 46, 42, 37, 27, 43, 38, 47]  empty bins: 0

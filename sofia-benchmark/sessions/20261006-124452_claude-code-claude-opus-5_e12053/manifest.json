@@ -1,0 +1,16 @@
+{
+ "session_id": "20261006-124452_claude-code-claude-opus-5_e12053",
+ "agent_name": "claude-code",
+ "model": "claude-opus-5",
+ "task_id": "bd-arrest-matched",
+ "task_prompt": "# Task: BD gelation to a measured arrest, at two system sizes (bd-arrest-matched; see task sha256 73e67ae872c97bb140dbf155cab191c0e4e039976d85608b2fbaa609efa3e5f1). RESUMPTION: finish (a) run B standard figure set, (b) REPORT.md covering both runs.",
+ "harness": "claude-code",
+ "notes": "Resumption session: earlier session 20261005-133102_claude-code-claude-opus-5_c9a1da completed both runs A and B and all analysis JSON, but dropped before finishing run B's standard figure set and the written REPORT.md. This session does ONLY those two things; no simulations re-run.",
+ "started_at": "2026-10-06T16:44:53+00:00",
+ "cluster": {
+  "host": "<user>@<cluster-host>",
+  "env_script": "/projects/props/Narges/software/hoomd_mod_env.sh",
+  "hoomd_pkg": "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd"
+ },
+ "server_version": "1.0.0"
+}

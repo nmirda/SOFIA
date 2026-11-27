@@ -1,0 +1,9 @@
+{
+ "figure_paths": [
+  "./fig_msd.png",
+  "./fig_thermo.png",
+  "./fig_structure.png",
+  "./fig_clusters.png"
+ ],
+ "note": "fig_render.png is produced by render_ovito.py"
+}

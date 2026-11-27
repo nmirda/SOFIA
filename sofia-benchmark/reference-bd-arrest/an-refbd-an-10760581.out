@@ -1,0 +1,23 @@
+############ seed101
+  ext 1e7: slope 1.046  Z 6.00  perc 3  7s
+  ext 2e7: slope 0.564  Z 6.08  perc 3  7s
+  ext 3e7: slope 0.492  Z 6.10  perc 3  8s
+  ext 5e7: slope 0.755  Z 6.13  perc 3  8s
+  ext 7e7: slope 0.531  Z 6.14  perc 3  9s
+  ext 10e7: slope 0.168  Z 6.16  perc 3  9s
+  D ratio 10536.1  -> /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed101.json  (354s)
+############ seed202
+  ext 1e7: slope 0.866  Z 6.06  perc 2  7s
+  ext 2e7: slope 0.722  Z 6.10  perc 2  8s
+  ext 3e7: slope 0.875  Z 6.15  perc 3  8s
+  ext 5e7: slope 0.537  Z 6.18  perc 3  8s
+  ext 7e7: slope 0.125  Z 6.18  perc 3  9s
+  ext 10e7: slope 0.425  Z 6.18  perc 3  9s
+  D ratio 6281.2  -> /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed202.json  (453s)
+############ seed303
+  ext 1e7: slope 0.913  Z 5.99  perc 3  8s
+  ext 2e7: slope 0.514  Z 6.07  perc 3  8s
+  ext 3e7: slope 1.055  Z 6.08  perc 3  8s
+  ext 5e7: slope -0.006  Z 6.09  perc 3  8s
+  ext 7e7: slope 0.499  Z 6.12  perc 3  9s
+  ext 10e7: slope 0.699  Z 6.15  perc 3  10s

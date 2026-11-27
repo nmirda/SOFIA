@@ -1,0 +1,14 @@
++ python analyze_gsd_health.py --input_gsd Gel.gsd --expected_steps 500000 --period 1000
++ python analyze_gsd_health.py --input_gsd Equilibrium.gsd --expected_steps 100000 --period 1000
++ python analyze_log.py --input_gsd Gel.gsd --kT 0.1 --label gel
++ python analyze_log.py --input_gsd Equilibrium.gsd --kT 0.1 --label equilibrium
++ python analyze_msd.py --input_gsd Gel.gsd --dt 0.001 --period 1000 --plot_file msd_gel.png --label gel
++ python analyze_msd.py --input_gsd Equilibrium.gsd --dt 0.001 --period 1000 --plot_file msd_eq.png --label equilibrium
++ python analyze_structure.py --input_gsd Gel.gsd --R 1 --label gel
++ python analyze_structure.py --input_gsd Equilibrium.gsd --R 1 --label equilibrium
++ echo ALL_ANALYSES_DONE
++ rc=0
+++ date +%s
+++ date -Is
++ echo '[mcp] exit=0 wall_s=8 end=2026-09-14T15:50:20-04:00'
++ exit 0

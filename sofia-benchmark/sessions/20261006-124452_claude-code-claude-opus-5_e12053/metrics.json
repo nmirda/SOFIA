@@ -1,0 +1,693 @@
+{
+ "session_id": "20261006-124452_claude-code-claude-opus-5_e12053",
+ "ended_at": "2026-10-06T18:06:07+00:00",
+ "status": "success",
+ "summary": "Resumption session for bd-arrest-matched. No simulation was re-run; all trajectories came from session 20261005-133102_claude-code-claude-opus-5_c9a1da. Delivered the two missing items plus three defects found while delivering them.\n\n(a) Run B's standard figure set. The cause of its absence was that run_postproc_B.sh had never been submitted, so runB-gel-analysis.json did not exist and run_figures.sh had silently skipped run B. Wrote scripts/run_postproc_B_finish.sh to run only the four missing run-B analyses (gelation, D0=0 baseline, and structural extras for both) from the existing .gsd files, then ran run_verdicts.sh and run_figures.sh. figures/runB/ now holds all eleven catalogue names. Three further problems surfaced and were fixed: run A's figure set was stale (built from a 5.9e7-step snapshot of an analysis JSON later rebuilt to 3e8), so BOTH runs' sets were regenerated from the final analysis; fig_render.png for both runs showed a non-final frame (step 8.05e7 and 5.01e7) because the render job ran while the part files were open, so run_renders.sh was re-submitted unchanged and now shows 3e8 and 2e8; and run B's pore-size analysis was at step 5e7, so it was re-run on the final frame. Two rounds of layout fixes (scripts/fix_figure_layout.py, fix_figure_layout2.py, 24 edits) followed from viewing all 25 figures: legend/annotation collisions in fig_arrest, fig_sofq, fig_overlap and fig_percolation, plus two figure captions that asserted things the data contradicts (fig_overlap claimed any interpenetration means integrator failure, when the run sits steadily at ~60 pairs inside 2R-0.01 with a deepest approach of 0.030 R; fig_sofq said S(q) was \"rising towards q_min\" for both runs when run B's peak is in fact bracketed at q=0.280).\n\n(b) REPORT.md, covering both runs with the full extension table and the four questions. Run A percolates in x and z at step 390,000 and in y at 6,260,000, is 3-directional from 6,260,000 and never relapses in the following 29,375 frames to 3e8 -- so the matched start reproduces the reference and the 64k-equilibration run that never percolated in y is the outlier, though run A's y slab still thins to 0.08-0.12 of mean density (never empty). Run A first meets all three arrest criteria at 1.25e8 and holds at all eight later extensions; criterion (a) alone had already fired and failed at 5e7 and 1e8. Run B meets them once at 1.75e8 by 0.007 and fails at its 2e8 cap, where the plateau MSD rose 0.096->0.133 R^2 and D_gel 1.46e-6->1.78e-6 while PE and cluster count stayed flat to 0.1% -- a mobile but structurally static gel, so the run ends un-arrested. The bigger box: run A thins to 0.120 of mean in y against run B's 0.713, and run B's per-axis min/mean never leaves 0.53-0.78 on any axis at any step; local structure (Z 6.16 vs 6.19, g(r) peak 40.9 vs 41.6 at r=2.05, void fraction 0.9000 both, Torquato 2.24 vs 2.34 R) transfers, while everything built on the largest length does not (largest void 0.58 of run A's half-box against 0.37 of run B's; the ~22 R S(q) heterogeneity peak is bracketed in run B and sits on run A's lowest accessible shell; run A's removed COM drift is 2.78 R against a 0.067 R^2 residual MSD). On slope reliability: run A's eleven COM-removed sensitivity variants all land in 0.132-0.239, so its verdict is protocol-independent and rests entirely on the COM subtraction (0.905 without); run B's twelve variants straddle the threshold at 0.275-0.622, so \"is run B arrested at 2e8?\" has no protocol-independent answer.</summary>\n<plain_summary>An earlier session ran two Brownian-dynamics gelation simulations of the same sticky-colloid system at two sizes -- 500 particles and 3000 particles -- and lost its connection before finishing the pictures and the write-up. My job was to finish those two things without running any simulation again, and that is what I did.\n\nThe small run's pictures existed but the big run's did not. The reason was that one analysis step for the big run had never been sent to the cluster, so the picture script had quietly skipped it. I ran that missing analysis from the simulation files already saved on disk, which took about twenty minutes, and the big run's full set of eleven standard pictures then came out normally. While checking them I found three more problems: the small run's pictures had been made from an early snapshot covering only a fifth of the finished run; the snapshot images of both runs showed a middle frame rather than the final one, because they had been drawn while the files were still being written; and the big run's pore-size measurement was taken a quarter of the way through instead of at the end. I redid all of those, so the two runs are now described by the same, final data and can be put side by side. I also looked at all twenty-five pictures one by one and fixed overlapping labels, plus two captions that stated something the numbers contradicted.\n\nThen I wrote the report. The headline results: the small run did form a network that spanned the box in all three directions, starting early and never breaking, which answers the open question about an earlier attempt that had failed in one direction. The small run also stopped moving by the agreed test, and stayed stopped for the rest of its length. The big run did not: it passed the test once, by a hair, and then failed again at the end of its allowed length, so the honest answer there is negative. The bigger box turned out to matter a lot for how evenly the particles were spread -- the small box developed a thin, nearly empty layer while the big box stayed even everywhere -- but the particles' local packing was the same in both. Finally, the test used to decide \"has it stopped moving\" is shaky: it wanders up and down as the run gets longer, and for the big run the answer flips depending on reasonable choices about which part of the run you measure. I said so plainly in the report rather than picking the flattering version.</plain_summary>\n<deliverables>REPORT.md, figures/fig_arrest.png, figures/fig_percolation.png, figures/fig_density_profile.png, figures/runA/ (fig_msd.png, fig_temperature.png, fig_energy.png, fig_coordination.png, fig_percolation.png, fig_clusters.png, fig_overlap.png, fig_gofr.png, fig_sofq.png, fig_poresize.png, fig_render.png, tiles/), figures/runB/ (same eleven names + tiles/), outputs/arrest-table.md, outputs/arrest-table.json, outputs/arrest-table-A.json, outputs/arrest-table-B.json, outputs/runB-gel-analysis.json, outputs/runB-gel-extras.json, outputs/runB-eqbase-analysis.json, outputs/runB-eqbase-extras.json, outputs/runB-poresize.json, outputs/runA-verdict.json, outputs/runB-verdict.json, outputs/runA-arrest-trend.json, outputs/runB-arrest-trend.json, outputs/runA-arrest-sensitivity.json, outputs/runB-arrest-sensitivity.json, scripts/run_postproc_B_finish.sh, scripts/make_figures.py, scripts/fix_figure_layout.py, scripts/fix_figure_layout2.py, scripts/patch_report.py</deliverables>\n<self_assessment>What went well: the missing run-B analysis was diagnosed from the earlier session's Slurm log in a few minutes (\"run B: no analysis json, skipped\"), and refusing to stop at the literal ask paid off -- producing run B's figures from 2e8 of data while leaving run A's at 5.9e7 would have defeated the whole point of a side-by-side set, and the non-final renders and pore size would have gone out labelled \"final frame\".\n\nWhat I would do differently: I materialised the previous session's small output files with a shutil.copy2 loop on the login node, it was SIGKILLed part way through, and it left outputs/runB-render.json as a zero-byte file that was no longer a symlink, so my second pass skipped it. I only noticed because a json.load raised. A size comparison against the source should have been the first thing I ran, not the recovery step. Second, I resubmitted two jobs after submit_job reported \"sbatch failed / timeout after 90s\" when both had actually queued, creating duplicate runs; they were idempotent so nothing was corrupted, but I should have checked sacct rather than trusting an empty squeue.\n\nWhat is still unsatisfying about the result rather than the process: both headline claims rest on one trajectory per box size. Run A's arrest is robust across eleven protocol variants but depends entirely on subtracting a centre-of-mass drift ten times larger than the residual motion, and run B was stopped by its step budget with the slope at 0.460, so whether N = 3000 arrests at all is genuinely open. I reported both as such instead of rounding toward a cleaner story. I also left the two stale figure sets in the previous session's directory untouched rather than overwriting another session's outputs; anyone comparing the two folders should read this one.</self_assessment>\n</invoke>\n",
+ "deliverables": "",
+ "self_assessment": "",
+ "wall_clock_s": 4856.42,
+ "tool_calls": 154,
+ "jobs_submitted": 5,
+ "job_ids": [
+  "10870687",
+  "10870763",
+  "10870804",
+  "10871598",
+  "10871793"
+ ],
+ "job_accounting": [
+  {
+   "job_id": "10870687",
+   "state": "COMPLETED",
+   "elapsed_s": "2268",
+   "total_cpu": "00:00:00",
+   "max_rss": "",
+   "req_tres": "billing=8,cpu=8,mem=96G,node=1",
+   "node": "c0669",
+   "exit_code": "0:0"
+  },
+  {
+   "job_id": "10870763",
+   "state": "COMPLETED",
+   "elapsed_s": "322",
+   "total_cpu": "00:00:00",
+   "max_rss": "",
+   "req_tres": "billing=4,cpu=4,mem=32G,node=1",
+   "node": "d0097",
+   "exit_code": "0:0"
+  },
+  {
+   "job_id": "10870804",
+   "state": "COMPLETED",
+   "elapsed_s": "225",
+   "total_cpu": "00:00:00",
+   "max_rss": "",
+   "req_tres": "billing=4,cpu=4,mem=64G,node=1",
+   "node": "c0627",
+   "exit_code": "0:0"
+  },
+  {
+   "job_id": "10871598",
+   "state": "COMPLETED",
+   "elapsed_s": "257",
+   "total_cpu": "00:00:00",
+   "max_rss": "",
+   "req_tres": "billing=4,cpu=4,mem=48G,node=1",
+   "node": "c0595",
+   "exit_code": "0:0"
+  },
+  {
+   "job_id": "10871793",
+   "state": "COMPLETED",
+   "elapsed_s": "52",
+   "total_cpu": "00:00:00",
+   "max_rss": "",
+   "req_tres": "billing=4,cpu=4,mem=48G,node=1",
+   "node": "c0586",
+   "exit_code": "0:0"
+  }
+ ],
+ "files_written": 7,
+ "distinct_files": 5,
+ "file_revisions": {
+  "scripts/run_postproc_B_finish.sh": 1,
+  "REPORT.md": 3,
+  "scripts/fix_figure_layout.py": 1,
+  "scripts/fix_figure_layout2.py": 1,
+  "scripts/patch_report.py": 1
+ },
+ "artifacts": [
+  {
+   "bytes": "10280",
+   "path": "README.md"
+  },
+  {
+   "bytes": "42278",
+   "path": "REPORT.md"
+  },
+  {
+   "bytes": "395222",
+   "path": "figures/fig_arrest.png"
+  },
+  {
+   "bytes": "140687",
+   "path": "figures/fig_density_profile.png"
+  },
+  {
+   "bytes": "144109",
+   "path": "figures/fig_percolation.png"
+  },
+  {
+   "bytes": "51793",
+   "path": "figures/runA/fig_clusters.png"
+  },
+  {
+   "bytes": "51907",
+   "path": "figures/runA/fig_coordination.png"
+  },
+  {
+   "bytes": "77169",
+   "path": "figures/runA/fig_energy.png"
+  },
+  {
+   "bytes": "81286",
+   "path": "figures/runA/fig_gofr.png"
+  },
+  {
+   "bytes": "108558",
+   "path": "figures/runA/fig_msd.png"
+  },
+  {
+   "bytes": "110070",
+   "path": "figures/runA/fig_overlap.png"
+  },
+  {
+   "bytes": "85445",
+   "path": "figures/runA/fig_percolation.png"
+  },
+  {
+   "bytes": "165889",
+   "path": "figures/runA/fig_poresize.png"
+  },
+  {
+   "bytes": "1049956",
+   "path": "figures/runA/fig_render.png"
+  },
+  {
+   "bytes": "109474",
+   "path": "figures/runA/fig_sofq.png"
+  },
+  {
+   "bytes": "140406",
+   "path": "figures/runA/fig_temperature.png"
+  },
+  {
+   "bytes": "707451",
+   "path": "figures/runA/tiles/runA_front.png"
+  },
+  {
+   "bytes": "371376",
+   "path": "figures/runA/tiles/runA_perspective.png"
+  },
+  {
+   "bytes": "612757",
+   "path": "figures/runA/tiles/runA_right.png"
+  },
+  {
+   "bytes": "676982",
+   "path": "figures/runA/tiles/runA_top.png"
+  },
+  {
+   "bytes": "54292",
+   "path": "figures/runB/fig_clusters.png"
+  },
+  {
+   "bytes": "55572",
+   "path": "figures/runB/fig_coordination.png"
+  },
+  {
+   "bytes": "72426",
+   "path": "figures/runB/fig_energy.png"
+  },
+  {
+   "bytes": "77700",
+   "path": "figures/runB/fig_gofr.png"
+  },
+  {
+   "bytes": "106874",
+   "path": "figures/runB/fig_msd.png"
+  },
+  {
+   "bytes": "125089",
+   "path": "figures/runB/fig_overlap.png"
+  },
+  {
+   "bytes": "86662",
+   "path": "figures/runB/fig_percolation.png"
+  },
+  {
+   "bytes": "183870",
+   "path": "figures/runB/fig_poresize.png"
+  },
+  {
+   "bytes": "1418197",
+   "path": "figures/runB/fig_render.png"
+  },
+  {
+   "bytes": "110602",
+   "path": "figures/runB/fig_sofq.png"
+  },
+  {
+   "bytes": "123055",
+   "path": "figures/runB/fig_temperature.png"
+  },
+  {
+   "bytes": "942939",
+   "path": "figures/runB/tiles/runB_front.png"
+  },
+  {
+   "bytes": "536876",
+   "path": "figures/runB/tiles/runB_perspective.png"
+  },
+  {
+   "bytes": "939419",
+   "path": "figures/runB/tiles/runB_right.png"
+  },
+  {
+   "bytes": "946389",
+   "path": "figures/runB/tiles/runB_top.png"
+  },
+  {
+   "bytes": "989",
+   "path": "logs/job-1791305428.sbatch"
+  },
+  {
+   "bytes": "815",
+   "path": "logs/job-1791305667.sbatch"
+  },
+  {
+   "bytes": "1197",
+   "path": "logs/job-1791305782.sbatch"
+  },
+  {
+   "bytes": "1197",
+   "path": "logs/job-1791305891.sbatch"
+  },
+  {
+   "bytes": "814",
+   "path": "logs/job-1791308716.sbatch"
+  },
+  {
+   "bytes": "814",
+   "path": "logs/job-1791308832.sbatch"
+  },
+  {
+   "bytes": "815",
+   "path": "logs/job-1791309494.sbatch"
+  },
+  {
+   "bytes": "0",
+   "path": "logs/slurm-10870687.err"
+  },
+  {
+   "bytes": "50340",
+   "path": "logs/slurm-10870687.out"
+  },
+  {
+   "bytes": "0",
+   "path": "logs/slurm-10870763.err"
+  },
+  {
+   "bytes": "3770",
+   "path": "logs/slurm-10870763.out"
+  },
+  {
+   "bytes": "0",
+   "path": "logs/slurm-10870804.err"
+  },
+  {
+   "bytes": "5497",
+   "path": "logs/slurm-10870804.out"
+  },
+  {
+   "bytes": "0",
+   "path": "logs/slurm-10870805.err"
+  },
+  {
+   "bytes": "5497",
+   "path": "logs/slurm-10870805.out"
+  },
+  {
+   "bytes": "0",
+   "path": "logs/slurm-10871598.err"
+  },
+  {
+   "bytes": "3836",
+   "path": "logs/slurm-10871598.out"
+  },
+  {
+   "bytes": "0",
+   "path": "logs/slurm-10871601.err"
+  },
+  {
+   "bytes": "3836",
+   "path": "logs/slurm-10871601.out"
+  },
+  {
+   "bytes": "0",
+   "path": "logs/slurm-10871793.err"
+  },
+  {
+   "bytes": "3836",
+   "path": "logs/slurm-10871793.out"
+  },
+  {
+   "bytes": "472",
+   "path": "outputs/RunA-EqBaseline-runinfo.json"
+  },
+  {
+   "bytes": "575",
+   "path": "outputs/RunA-Gelation-part01-runinfo.json"
+  },
+  {
+   "bytes": "583",
+   "path": "outputs/RunA-Gelation-part02-runinfo.json"
+  },
+  {
+   "bytes": "582",
+   "path": "outputs/RunA-Gelation-part03-runinfo.json"
+  },
+  {
+   "bytes": "469",
+   "path": "outputs/RunB-EqBaseline-runinfo.json"
+  },
+  {
+   "bytes": "463",
+   "path": "outputs/RunB-Equilibrium-runinfo.json"
+  },
+  {
+   "bytes": "570",
+   "path": "outputs/RunB-Gelation-part01-runinfo.json"
+  },
+  {
+   "bytes": "578",
+   "path": "outputs/RunB-Gelation-part02-runinfo.json"
+  },
+  {
+   "bytes": "578",
+   "path": "outputs/RunB-Gelation-part03-runinfo.json"
+  },
+  {
+   "bytes": "579",
+   "path": "outputs/RunB-Gelation-part04-runinfo.json"
+  },
+  {
+   "bytes": "104222",
+   "path": "outputs/arrest-table-A.json"
+  },
+  {
+   "bytes": "78568",
+   "path": "outputs/arrest-table-B.json"
+  },
+  {
+   "bytes": "3893",
+   "path": "outputs/arrest-table-round01.md"
+  },
+  {
+   "bytes": "4728",
+   "path": "outputs/arrest-table-round02.md"
+  },
+  {
+   "bytes": "5065",
+   "path": "outputs/arrest-table-round03.md"
+  },
+  {
+   "bytes": "5570",
+   "path": "outputs/arrest-table-round04.md"
+  },
+  {
+   "bytes": "5736",
+   "path": "outputs/arrest-table-round05.md"
+  },
+  {
+   "bytes": "5736",
+   "path": "outputs/arrest-table-round06.md"
+  },
+  {
+   "bytes": "3918",
+   "path": "outputs/arrest-table.csv"
+  },
+  {
+   "bytes": "182790",
+   "path": "outputs/arrest-table.json"
+  },
+  {
+   "bytes": "5736",
+   "path": "outputs/arrest-table.md"
+  },
+  {
+   "bytes": "836",
+   "path": "outputs/preflight-runA.json"
+  },
+  {
+   "bytes": "836",
+   "path": "outputs/preflight-runB.json"
+  },
+  {
+   "bytes": "5334",
+   "path": "outputs/runA-arrest-sensitivity.json"
+  },
+  {
+   "bytes": "6584",
+   "path": "outputs/runA-arrest-trend.json"
+  },
+  {
+   "bytes": "779422",
+   "path": "outputs/runA-eqbase-analysis.json"
+  },
+  {
+   "bytes": "296052",
+   "path": "outputs/runA-eqbase-extras.json"
+  },
+  {
+   "bytes": "4656",
+   "path": "outputs/runA-equilibration.json"
+  },
+  {
+   "bytes": "8161023",
+   "path": "outputs/runA-gel-analysis.json"
+  },
+  {
+   "bytes": "841352",
+   "path": "outputs/runA-gel-extras.json"
+  },
+  {
+   "bytes": "803",
+   "path": "outputs/runA-gel-start.json"
+  },
+  {
+   "bytes": "1099299",
+   "path": "outputs/runA-live-part01.csv"
+  },
+  {
+   "bytes": "1110335",
+   "path": "outputs/runA-live-part02.csv"
+  },
+  {
+   "bytes": "1110335",
+   "path": "outputs/runA-live-part03.csv"
+  },
+  {
+   "bytes": "6704",
+   "path": "outputs/runA-poresize.json"
+  },
+  {
+   "bytes": "28025",
+   "path": "outputs/runA-refeq-analysis.json"
+  },
+  {
+   "bytes": "1203",
+   "path": "outputs/runA-render.json"
+  },
+  {
+   "bytes": "14954",
+   "path": "outputs/runA-verdict.json"
+  },
+  {
+   "bytes": "5325",
+   "path": "outputs/runB-arrest-sensitivity.json"
+  },
+  {
+   "bytes": "5266",
+   "path": "outputs/runB-arrest-trend.json"
+  },
+  {
+   "bytes": "302450",
+   "path": "outputs/runB-eq-analysis.json"
+  },
+  {
+   "bytes": "729878",
+   "path": "outputs/runB-eqbase-analysis.json"
+  },
+  {
+   "bytes": "406583",
+   "path": "outputs/runB-eqbase-extras.json"
+  },
+  {
+   "bytes": "35263",
+   "path": "outputs/runB-equilibration.json"
+  },
+  {
+   "bytes": "3048721",
+   "path": "outputs/runB-gel-analysis.json"
+  },
+  {
+   "bytes": "607570",
+   "path": "outputs/runB-gel-extras.json"
+  },
+  {
+   "bytes": "817",
+   "path": "outputs/runB-gel-start.json"
+  },
+  {
+   "bytes": "297442",
+   "path": "outputs/runB-live-part01.csv"
+  },
+  {
+   "bytes": "298336",
+   "path": "outputs/runB-live-part02.csv"
+  },
+  {
+   "bytes": "303336",
+   "path": "outputs/runB-live-part03.csv"
+  },
+  {
+   "bytes": "303336",
+   "path": "outputs/runB-live-part04.csv"
+  },
+  {
+   "bytes": "14181906",
+   "path": "outputs/runB-poresize-samples.npz"
+  },
+  {
+   "bytes": "6111",
+   "path": "outputs/runB-poresize.json"
+  },
+  {
+   "bytes": "1202",
+   "path": "outputs/runB-render.json"
+  },
+  {
+   "bytes": "13172",
+   "path": "outputs/runB-verdict.json"
+  },
+  {
+   "bytes": "25259",
+   "path": "scripts/arrest_msd.py"
+  },
+  {
+   "bytes": "5920",
+   "path": "scripts/arrest_sensitivity.py"
+  },
+  {
+   "bytes": "4377",
+   "path": "scripts/arrest_trend.py"
+  },
+  {
+   "bytes": "4236",
+   "path": "scripts/build_table.sh"
+  },
+  {
+   "bytes": "10413",
+   "path": "scripts/colloid_analysis.py"
+  },
+  {
+   "bytes": "6278",
+   "path": "scripts/equilibration.py"
+  },
+  {
+   "bytes": "1668",
+   "path": "scripts/extract_frame.py"
+  },
+  {
+   "bytes": "12775",
+   "path": "scripts/fix_figure_layout.py"
+  },
+  {
+   "bytes": "8883",
+   "path": "scripts/fix_figure_layout2.py"
+  },
+  {
+   "bytes": "5924",
+   "path": "scripts/gsdfast.py"
+  },
+  {
+   "bytes": "790",
+   "path": "scripts/gsdflush.py"
+  },
+  {
+   "bytes": "36628",
+   "path": "scripts/make_figures.py"
+  },
+  {
+   "bytes": "27315",
+   "path": "scripts/make_figures_ref.py"
+  },
+  {
+   "bytes": "5125",
+   "path": "scripts/patch_report.py"
+  },
+  {
+   "bytes": "5026",
+   "path": "scripts/pick_start.py"
+  },
+  {
+   "bytes": "16559",
+   "path": "scripts/poresize.py"
+  },
+  {
+   "bytes": "4990",
+   "path": "scripts/preflight.py"
+  },
+  {
+   "bytes": "3413",
+   "path": "scripts/pressure_from_tensor.py"
+  },
+  {
+   "bytes": "9963",
+   "path": "scripts/render_ovito.py"
+  },
+  {
+   "bytes": "16873",
+   "path": "scripts/run_analysis.py"
+  },
+  {
+   "bytes": "1896",
+   "path": "scripts/run_eq_analysis.sh"
+  },
+  {
+   "bytes": "1687",
+   "path": "scripts/run_figures.sh"
+  },
+  {
+   "bytes": "2681",
+   "path": "scripts/run_postproc_A.sh"
+  },
+  {
+   "bytes": "2286",
+   "path": "scripts/run_postproc_B.sh"
+  },
+  {
+   "bytes": "2353",
+   "path": "scripts/run_postproc_B_finish.sh"
+  },
+  {
+   "bytes": "2280",
+   "path": "scripts/run_renders.sh"
+  },
+  {
+   "bytes": "2235",
+   "path": "scripts/run_verdicts.sh"
+  },
+  {
+   "bytes": "4881",
+   "path": "scripts/show_table.py"
+  },
+  {
+   "bytes": "6428",
+   "path": "scripts/sim_eq.py"
+  },
+  {
+   "bytes": "12364",
+   "path": "scripts/sim_gel.py"
+  },
+  {
+   "bytes": "2193",
+   "path": "scripts/sim_init.py"
+  },
+  {
+   "bytes": "4250",
+   "path": "scripts/snapshot_qc.py"
+  },
+  {
+   "bytes": "1247",
+   "path": "scripts/split_table.py"
+  },
+  {
+   "bytes": "13635",
+   "path": "scripts/std_figures_ref.py"
+  },
+  {
+   "bytes": "18543",
+   "path": "scripts/struct_extras.py"
+  },
+  {
+   "bytes": "13775",
+   "path": "scripts/summarise.py"
+  },
+  {
+   "bytes": "1574",
+   "path": "scripts/table_keeper.sh"
+  },
+  {
+   "bytes": "4534",
+   "path": "scripts/test_analysis.py"
+  },
+  {
+   "bytes": "17249",
+   "path": "scripts/verdict.py"
+  },
+  {
+   "bytes": "3856",
+   "path": "scripts/verify_perc.py"
+  }
+ ],
+ "artifact_count": 151,
+ "library_saves": [
+  "figures_two_size_arrest_eleven_plus_three",
+  "resume_missing_run_postproc"
+ ],
+ "issues_reported_by_agent": 4,
+ "issues_added_by_server": 6,
+ "workdir": "/projects/props/Narges/agent-benchmark/sessions/20261006-124452_claude-code-claude-opus-5_e12053/work"
+}

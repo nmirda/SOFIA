@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20260915-192301_antigravity-cli-gemini-3.6-flash_2f5459/work/run_all.py", line 15, in <module>
+    import sim_gel
+  File "/projects/props/Narges/agent-benchmark/sessions/20260915-192301_antigravity-cli-gemini-3.6-flash_2f5459/work/sim_gel.py", line 21, in <module>
+    sim.create_state_from_gsd(filename='Equilibrium-BD.gsd', frame=-1)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/simulation.py", line 230, in create_state_from_gsd
+    reader = _hoomd.GSDReader(self.device._cpp_exec_conf, filename,
+RuntimeError: Cannot read frame 1 Equilibrium-BD.gsd only has 0 frames.

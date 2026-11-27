@@ -1,0 +1,10 @@
+[mcp] node=c0219 job=10493573 start=2026-09-21T15:25:57-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python3 scripts/check_percolation.py outputs/Gelation-BD.gsd
+path=outputs/Gelation-BD.gsd nframes_read=251 diverged=False
+last_frame_step=5000000 largest_cluster_fraction=0.9400 n_clusters=2 n_percolating_dirs=3
+trailing_consecutive_xyz_frames=18 need=10 SUSTAINED_3D=True
+onset_1dir_step=720000 onset_2dir_step=1780000 onset_3dir_step=4660000
+final_quarter_n=62 lcf_range=0.0000 ncl_range=0 (small range => flat/stalled)
+[mcp] exit=0 wall_s=12 end=2026-09-21T15:26:21-04:00

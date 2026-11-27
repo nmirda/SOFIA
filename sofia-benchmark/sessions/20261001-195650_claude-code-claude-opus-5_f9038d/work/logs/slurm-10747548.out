@@ -1,0 +1,6 @@
+[mcp] node=c0637 job=10747548 start=2026-10-01T16:50:08-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/fix_cohort_fig.py
+wrote figures/fig_cohort.png
+[mcp] exit=0 wall_s=7 end=2026-10-01T16:50:28-04:00

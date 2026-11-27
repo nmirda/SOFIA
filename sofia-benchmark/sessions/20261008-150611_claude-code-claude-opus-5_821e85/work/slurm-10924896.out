@@ -1,0 +1,23 @@
+[mcp] node=c0680 job=10924896 start=2026-10-08T15:28:57-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/run_sweep.py --spec specs/sweep_0.json --outdir outputs/sweep --results outputs/sweep_res_0.json
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x151102f57bb0>
+15 runs queued (shard 0/1)
+[1/15] sw_kT1em06_seed2000: kT=1e-06 D=5.99021e-06 slope=1.334 kT_meas=9.977702581911977e-07 (26.7s)
+[2/15] sw_kT3p16228em06_seed2291: kT=3.162278e-06 D=1.82483e-05 slope=1.280 kT_meas=3.147747699584118e-06 (25.6s)
+[3/15] sw_kT1em05_seed2097: kT=1e-05 D=4.301e-05 slope=1.131 kT_meas=1.0010288860858985e-05 (25.6s)
+[4/15] sw_kT1p77828em05_seed2388: kT=1.7782794e-05 D=7.25116e-05 slope=1.138 kT_meas=1.78572466698986e-05 (25.6s)
+[5/15] sw_kT5p62341em05_seed2194: kT=5.6234133e-05 D=0.000155655 slope=1.018 kT_meas=5.534492580844564e-05 (25.7s)
+[6/15] sw_kT0p000177828_seed2000: kT=0.000177827941 D=0.000444237 slope=1.035 kT_meas=0.00017812655958252026 (26.0s)
+[7/15] sw_kT0p000316228_seed2291: kT=0.000316227766 D=0.000759625 slope=1.056 kT_meas=0.0003139219306446478 (26.2s)
+[8/15] sw_kT0p001_seed2097: kT=0.001 D=0.00201959 slope=1.042 kT_meas=0.0010128448353584343 (26.7s)
+[9/15] sw_kT0p00177828_seed2388: kT=0.00177827941 D=0.00327971 slope=1.054 kT_meas=0.0017643277726895213 (27.1s)
+[10/15] sw_kT0p00562341_seed2194: kT=0.005623413252 D=0.00862871 slope=1.039 kT_meas=0.005692501086282511 (28.4s)
+[11/15] sw_kT0p0177828_seed2000: kT=0.0177827941 D=0.0203322 slope=1.023 kT_meas=0.017665744427986473 (30.5s)
+[12/15] sw_kT0p0316228_seed2291: kT=0.031622776602 D=0.0310324 slope=1.013 kT_meas=0.03162952770282839 (32.1s)
+[13/15] sw_kT0p316228_seed2097: kT=0.316227766017 D=0.148443 slope=1.011 kT_meas=0.3176064048561524 (43.2s)
+[14/15] sw_kT1_seed2388: kT=1.0 D=0.278885 slope=0.994 kT_meas=0.9994623279976671 (51.4s)
+[15/15] sw_kT10_seed2194: kT=10.0 D=0.998728 slope=0.995 kT_meas=10.096928556963517 (77.1s)
+all done in 499.5s, 15/15 ok -> outputs/sweep_res_0.json
+[mcp] exit=0 wall_s=500 end=2026-10-08T15:37:24-04:00

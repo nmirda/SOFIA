@@ -1,0 +1,6 @@
+[mcp] node=c0667 job=10369368 start=2026-09-15T19:45:24-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: LD_LIBRARY_PATH=/projects/props/Narges/software/postproc-venv/gllibs:/shared/EL9/explorer/miniconda3/25.9.1/miniconda3/lib:/shared/EL9/explorer/OpenMPI/4.1.6/lib:/shared/EL9/explorer/OpenBLAS/0.3.29/lib:/shared/EL9/explorer/cuda/12.1.1/lib64:/home/<user>/lib:/home/<user>/lib: /projects/props/Narges/software/postproc-venv/bin/python render_ovito.py
+fig_render.png written from gelation.gsd frame 500 (timestep 10000000)
+[mcp] exit=0 wall_s=16 end=2026-09-15T19:45:43-04:00

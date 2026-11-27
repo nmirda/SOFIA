@@ -1,0 +1,48 @@
+[mcp] node=c0592 job=10831666 start=2026-10-05T14:00:48-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/build_table.sh outputs/arrest-table.json
+run A baseline: outputs/RunA-EqBaseline.gsd
+run B baseline: outputs/RunB-Equilibrium.gsd
+table         : outputs/arrest-table.json
+run A gsd     : outputs/RunA-Gelation-part01.gsd
+run B gsd     : outputs/RunB-Gelation-part01.gsd
+################ run A, up to 10000000 ################
+  (run A checkpoint 10000000 not reached yet -- skipped)
+################ run A, up to 25000000 ################
+  (run A checkpoint 25000000 not reached yet -- skipped)
+################ run A, up to 50000000 ################
+  (run A checkpoint 50000000 not reached yet -- skipped)
+################ run A, up to 100000000 ################
+  (run A checkpoint 100000000 not reached yet -- skipped)
+################ run A, up to 150000000 ################
+  (run A checkpoint 150000000 not reached yet -- skipped)
+################ run A, up to 200000000 ################
+  (run A checkpoint 200000000 not reached yet -- skipped)
+################ run A, up to 250000000 ################
+  (run A checkpoint 250000000 not reached yet -- skipped)
+################ run A, up to 300000000 ################
+  (run A checkpoint 300000000 not reached yet -- skipped)
+################ run A, up to 10000000 ################
+  (run A checkpoint 10000000 skipped -- see the error above)
+################ run A, up to 25000000 ################
+  (run A checkpoint 25000000 skipped -- see the error above)
+################ run A, up to 50000000 ################
+  (run A checkpoint 50000000 skipped -- see the error above)
+################ run A, up to 100000000 ################
+  (run A checkpoint 100000000 skipped -- see the error above)
+################ run A, up to 150000000 ################
+  (run A checkpoint 150000000 skipped -- see the error above)
+################ run A, up to 200000000 ################
+  (run A checkpoint 200000000 skipped -- see the error above)
+################ run A, up to 250000000 ################
+  (run A checkpoint 250000000 skipped -- see the error above)
+################ run A, up to 300000000 ################
+  (run A checkpoint 300000000 skipped -- see the error above)
+################ run B, up to 10000000 ################
+  (run B checkpoint 10000000 skipped -- see the error above)
+################ run B, up to 25000000 ################
+  (run B checkpoint 25000000 skipped -- see the error above)
+################ run B, up to 50000000 ################
+  (run B checkpoint 50000000 skipped -- see the error above)
+################ run B, up to 100000000 ################

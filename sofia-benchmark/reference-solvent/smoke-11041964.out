@@ -1,0 +1,4 @@
+4.2.1
+Model name:                         Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz
+{"kT": 0.0012, "seed": 11, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "cpu", "out": "smoke/cpu_dpdmorse.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 34.82763981819153, "tps": 2871.2827088491645, "hoomd": "4.2.1"}
+{"kT": 0.0012, "seed": 11, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpd", "device": "cpu", "out": "smoke/cpu_dpd.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 22.302572011947632, "tps": 4483.787786737304, "hoomd": "4.2.1"}

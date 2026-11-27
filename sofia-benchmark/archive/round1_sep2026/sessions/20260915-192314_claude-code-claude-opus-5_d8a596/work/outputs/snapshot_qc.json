@@ -1,0 +1,98 @@
+{
+ "images": [
+  {
+   "image": "fig_msd.png",
+   "exists": true,
+   "shape": [
+    750,
+    960,
+    3
+   ],
+   "bytes": 83122,
+   "ink_fraction": 0.0513,
+   "luminance_std": 0.1478,
+   "is_blank": false,
+   "verdict": "ok"
+  },
+  {
+   "image": "fig_thermo.png",
+   "exists": true,
+   "shape": [
+    960,
+    1050,
+    3
+   ],
+   "bytes": 172823,
+   "ink_fraction": 0.1479,
+   "luminance_std": 0.212,
+   "is_blank": false,
+   "verdict": "ok"
+  },
+  {
+   "image": "fig_structure.png",
+   "exists": true,
+   "shape": [
+    960,
+    1050,
+    3
+   ],
+   "bytes": 75787,
+   "ink_fraction": 0.0387,
+   "luminance_std": 0.1383,
+   "is_blank": false,
+   "verdict": "ok"
+  },
+  {
+   "image": "fig_clusters.png",
+   "exists": true,
+   "shape": [
+    750,
+    960,
+    3
+   ],
+   "bytes": 62205,
+   "ink_fraction": 0.0374,
+   "luminance_std": 0.1329,
+   "is_blank": false,
+   "verdict": "ok"
+  },
+  {
+   "image": "fig_render.png",
+   "exists": true,
+   "shape": [
+    1372,
+    1288,
+    3
+   ],
+   "bytes": 969006,
+   "ink_fraction": 0.2486,
+   "luminance_std": 0.1654,
+   "is_blank": false,
+   "verdict": "ok"
+  },
+  {
+   "image": "render_equilibrium.png",
+   "exists": true,
+   "shape": [
+    1372,
+    1288,
+    3
+   ],
+   "bytes": 954599,
+   "ink_fraction": 0.2407,
+   "luminance_std": 0.163,
+   "is_blank": false,
+   "verdict": "ok"
+  }
+ ],
+ "verdict": "images_ok",
+ "frame_rendered": 500,
+ "timestep_rendered": 10000000,
+ "view_list": [
+  "front",
+  "right",
+  "top",
+  "perspective"
+ ],
+ "frame_is_final": true
+}

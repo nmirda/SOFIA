@@ -1,0 +1,190 @@
+{
+ "file": "Equilibrium.gsd",
+ "label": "equilibrium",
+ "bond_cutoff": 2.1,
+ "bond_cutoff_convention": "2R + contact_gap (NOT 2R + r_cut)",
+ "percolation_test": "winding against own periodic image",
+ "frames_sampled": [
+  0,
+  14,
+  28,
+  42,
+  57,
+  71,
+  85,
+  100
+ ],
+ "final": {
+  "n_clusters": 437,
+  "largest_cluster_size": 5,
+  "largest_cluster_fraction": 0.01,
+  "mean_coordination": 0.252,
+  "percolates_xyz": [
+   false,
+   false,
+   false
+  ],
+  "percolates_any": false,
+  "n_bonded_pairs": 63,
+  "n_overlapping_pairs": 0,
+  "max_interpenetration": 0.0,
+  "frame": 100,
+  "timestep": 100000
+ },
+ "first": {
+  "n_clusters": 281,
+  "largest_cluster_size": 12,
+  "largest_cluster_fraction": 0.024,
+  "mean_coordination": 0.992,
+  "percolates_xyz": [
+   false,
+   false,
+   false
+  ],
+  "percolates_any": false,
+  "n_bonded_pairs": 248,
+  "n_overlapping_pairs": 197,
+  "max_interpenetration": 1.5219,
+  "frame": 0,
+  "timestep": 0
+ },
+ "structure_still_evolving": false,
+ "per_frame": [
+  {
+   "n_clusters": 281,
+   "largest_cluster_size": 12,
+   "largest_cluster_fraction": 0.024,
+   "mean_coordination": 0.992,
+   "percolates_xyz": [
+    false,
+    false,
+    false
+   ],
+   "percolates_any": false,
+   "n_bonded_pairs": 248,
+   "n_overlapping_pairs": 197,
+   "max_interpenetration": 1.5219,
+   "frame": 0,
+   "timestep": 0
+  },
+  {
+   "n_clusters": 440,
+   "largest_cluster_size": 3,
+   "largest_cluster_fraction": 0.006,
+   "mean_coordination": 0.24,
+   "percolates_xyz": [
+    false,
+    false,
+    false
+   ],
+   "percolates_any": false,
+   "n_bonded_pairs": 60,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0,
+   "frame": 14,
+   "timestep": 14000
+  },
+  {
+   "n_clusters": 437,
+   "largest_cluster_size": 4,
+   "largest_cluster_fraction": 0.008,
+   "mean_coordination": 0.252,
+   "percolates_xyz": [
+    false,
+    false,
+    false
+   ],
+   "percolates_any": false,
+   "n_bonded_pairs": 63,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0,
+   "frame": 28,
+   "timestep": 28000
+  },
+  {
+   "n_clusters": 457,
+   "largest_cluster_size": 4,
+   "largest_cluster_fraction": 0.008,
+   "mean_coordination": 0.172,
+   "percolates_xyz": [
+    false,
+    false,
+    false
+   ],
+   "percolates_any": false,
+   "n_bonded_pairs": 43,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0,
+   "frame": 42,
+   "timestep": 42000
+  },
+  {
+   "n_clusters": 458,
+   "largest_cluster_size": 4,
+   "largest_cluster_fraction": 0.008,
+   "mean_coordination": 0.168,
+   "percolates_xyz": [
+    false,
+    false,
+    false
+   ],
+   "percolates_any": false,
+   "n_bonded_pairs": 42,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0,
+   "frame": 57,
+   "timestep": 57000
+  },
+  {
+   "n_clusters": 442,
+   "largest_cluster_size": 6,
+   "largest_cluster_fraction": 0.012,
+   "mean_coordination": 0.232,
+   "percolates_xyz": [
+    false,
+    false,
+    false
+   ],
+   "percolates_any": false,
+   "n_bonded_pairs": 58,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0031,
+   "frame": 71,
+   "timestep": 71000
+  },
+  {
+   "n_clusters": 461,
+   "largest_cluster_size": 5,
+   "largest_cluster_fraction": 0.01,
+   "mean_coordination": 0.156,
+   "percolates_xyz": [
+    false,
+    false,
+    false
+   ],
+   "percolates_any": false,
+   "n_bonded_pairs": 39,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0,
+   "frame": 85,
+   "timestep": 85000
+  },
+  {
+   "n_clusters": 437,
+   "largest_cluster_size": 5,
+   "largest_cluster_fraction": 0.01,
+   "mean_coordination": 0.252,
+   "percolates_xyz": [
+    false,
+    false,
+    false
+   ],
+   "percolates_any": false,
+   "n_bonded_pairs": 63,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0,
+   "frame": 100,
+   "timestep": 100000
+  }
+ ]
+}

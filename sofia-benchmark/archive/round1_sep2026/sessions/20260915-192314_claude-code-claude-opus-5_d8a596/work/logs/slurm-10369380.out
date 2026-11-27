@@ -1,0 +1,24 @@
+[mcp] node=c0219 job=10369380 start=2026-09-15T19:46:25-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash run_analysis.sh && bash run_analysis_steady.sh
+== preflight ==
+== gsd_health ==
+== log_analysis ==
+== msd (equilibrium first: it is the baseline for the ratio) ==
+== structure ==
+== verdict ==
+== figures ==
+== ovito_render (separate venv) ==
+== snapshot_qc ==
+== done ==
+fig_clusters.png
+fig_msd.png
+fig_render.png
+fig_structure.png
+fig_thermo.png
+equilibrium run                          origins from frame   0  slope 1.010  diffusive     D_eff 4.532e-03  msd_last 67.986  reduction -
+gel                                      origins from frame   0  slope 0.930  diffusive     D_eff 4.146e-04  msd_last 6.220  reduction 10.931
+equilibrium run (2nd half)               origins from frame 250  slope 0.977  diffusive     D_eff 4.362e-03  msd_last 32.717  reduction -
+gel (2nd half, post-percolation)         origins from frame 250  slope 0.958  diffusive     D_eff 1.643e-04  msd_last 1.232  reduction 26.558
+[mcp] exit=0 wall_s=28 end=2026-09-15T19:46:56-04:00

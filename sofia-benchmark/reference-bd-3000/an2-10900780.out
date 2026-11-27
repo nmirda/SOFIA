@@ -1,0 +1,13 @@
+### N=3000 reference, both parts, to 2e8
+  ext 1e7: slope 0.929 (22 pts, 189 origins)  Z 6.03  perc 3  13s
+  ext 2e7: slope 0.781 (24 pts, 376 origins)  Z 6.11  perc 3  15s
+  ext 3e7: slope 0.775 (24 pts, 564 origins)  Z 6.14  perc 3  17s
+  ext 5e7: slope 0.766 (23 pts, 939 origins)  Z 6.17  perc 3  20s
+  ext 7e7: slope 0.588 (24 pts, 1314 origins)  Z 6.18  perc 3  25s
+  ext 10e7: slope 0.645 (23 pts, 1876 origins)  Z 6.19  perc 3  31s
+  ext 12.5e7: slope 0.551 (23 pts, 2345 origins)  Z 6.20  perc 3  40s
+  ext 15e7: slope 0.350 (24 pts, 2814 origins)  Z 6.21  perc 3  50s
+  ext 17.5e7: slope 0.473 (23 pts, 3282 origins)  Z 6.21  perc 3  61s
+  ext 20e7: slope 0.447 (24 pts, 3751 origins)  Z 6.21  perc 3  75s
+  D ratio 2856.2  -> /projects/props/Narges/agent-benchmark/reference-bd-3000/arrest_ref3000_2e8.json  (396s)
+ALL DONE

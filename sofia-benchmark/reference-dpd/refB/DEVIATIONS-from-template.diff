@@ -1,0 +1,47 @@
+--- sim-init-DPD.py (template)
++++ sim-init-DPD.py (refB)
+@@ -28 +28 @@
+-phi = 0.2 # volume fraction
++phi = 0.1 # volume fraction  [REF: task state point]
+@@ -32 +32 @@
+-L_X = 30
++L_X = 27.564674377441406  # REF: gives exactly N_C1=500 at phi=0.10
+
+--- sim-eq-DPD.py (template)
++++ sim-eq-DPD.py (refB)
+@@ -30 +30 @@
+-phi =  0.2 # volume fraction
++phi =  0.1 # volume fraction  [REF: task state point]
+@@ -39 +39 @@
+-N_time_steps = 100000 # number  of  time steps
++N_time_steps = 1000000 # number  of  time steps  [REF: matched to the agent run]
+@@ -51 +51 @@
+-f_contact = 10000.0 * KT / r_c # set colloid-colloid hard-sphere interactions 
++f_contact = 100.0 # REF-B: matched to the agent run and the BD task (template formula gives 10000*KT/r_c = 1000)
+@@ -64 +64 @@
+-  device = hoomd.device.CPU()
++  device = hoomd.device.GPU()  # REF: template says CPU; 57k particles needs a GPU
+
+--- sim-gel-DPD.py (template)
++++ sim-gel-DPD.py (refB)
+@@ -30 +30 @@
+-phi =  0.2 # volume fraction
++phi =  0.1 # volume fraction  [REF: task state point]
+@@ -33 +33 @@
+-D0 = 12.0 * KT # attraction strength (gels at >=4kT)
++D0 = 20.0 * KT # attraction strength (gels at >=4kT)  [REF: task state point]
+@@ -39 +39 @@
+-N_time_steps = 1500000 # number of time steps
++N_time_steps = 1920000 # number of time steps  [REF: matched to the agent run]
+@@ -51 +51 @@
+-f_contact = 10000.0 * KT / r_c # set colloid-colloid hard-sphere interactions 
++f_contact = 100.0 # REF-B: matched to the agent run and the BD task (template formula gives 10000*KT/r_c = 1000)
+@@ -65 +65 @@
+-  device = hoomd.device.CPU()
++  device = hoomd.device.GPU()  # REF: template says CPU; 57k particles needs a GPU
+
+--- sim-analysis-DPD.py (template)
++++ sim-analysis-DPD.py (refB)
+@@ -59 +59 @@
+-Lbox_shortest = 30 # the shortest side of the simulation box
++Lbox_shortest = 27.564674377441406 # the shortest side of the simulation box  [REF]

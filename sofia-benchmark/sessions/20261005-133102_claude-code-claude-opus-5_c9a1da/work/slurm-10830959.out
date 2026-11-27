@@ -1,0 +1,148 @@
+[mcp] node=d1027 job=10830959 start=2026-10-05T15:58:44-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/sim_gel.py --input outputs/RunA-Gelation-part01.gsd --frame -1 --out outputs/RunA-Gelation-part02.gsd --live-csv outputs/runA-live-part02.csv --steps 100000000 --period 10000 --live-every 1 --flush-every 10 --seed 102 --device gpu
+=== BD gelation (attraction ON), fixed-length chunk ===
+input            : outputs/RunA-Gelation-part01.gsd (frame -1)
+output           : outputs/RunA-Gelation-part02.gsd
+live csv         : outputs/runA-live-part02.csv
+steps this chunk : 100000000, write period 10000
+live-every       : 1 written frames
+kT               : 0.1
+D0               : 2.0 (20.0 kT)
+kappa (alpha)    : 30.0
+dt               : 0.001
+r0 = 2R          : 2.0
+r_cut total      : 3.0
+f_contact        : 100.0
+peak Morse force : 30.0 (vs f_contact 100.0)
+bond cutoff      : 2.1 (contact gap)
+seed             : 102
+
+gelation clock starts at timestep 100000000
+step  100000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.148  rmin=1.980  slabmin/mean=0.52/0.16/0.52  empty=000  kT=nan  PE=nan  tps=0
+step  101000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.985  slabmin/mean=0.52/0.16/0.56  empty=000  kT=0.0968  PE=-2868.14  tps=13251
+step  102000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.988  slabmin/mean=0.44/0.16/0.64  empty=000  kT=0.0987  PE=-2871.33  tps=13184
+step  103000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.148  rmin=1.982  slabmin/mean=0.52/0.12/0.60  empty=000  kT=0.0998  PE=-2874.52  tps=13299
+step  104000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.144  rmin=1.984  slabmin/mean=0.48/0.16/0.64  empty=000  kT=0.1054  PE=-2865.04  tps=13075
+step  105000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.148  rmin=1.986  slabmin/mean=0.48/0.16/0.60  empty=000  kT=0.1021  PE=-2876.33  tps=13035
+step  106000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.987  slabmin/mean=0.52/0.12/0.56  empty=000  kT=0.1004  PE=-2875.68  tps=13163
+step  107000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.148  rmin=1.985  slabmin/mean=0.52/0.16/0.44  empty=000  kT=0.1031  PE=-2875.22  tps=13114
+step  108000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.986  slabmin/mean=0.52/0.12/0.52  empty=000  kT=0.0959  PE=-2873.68  tps=13105
+step  109000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.982  slabmin/mean=0.52/0.12/0.64  empty=000  kT=0.0966  PE=-2875.49  tps=13129
+step  110000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.981  slabmin/mean=0.60/0.12/0.44  empty=000  kT=0.0970  PE=-2868.96  tps=13098
+step  111000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.977  slabmin/mean=0.52/0.12/0.56  empty=000  kT=0.0986  PE=-2878.09  tps=13036
+step  112000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.980  slabmin/mean=0.52/0.12/0.56  empty=000  kT=0.0987  PE=-2872.59  tps=13143
+step  113000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.986  slabmin/mean=0.56/0.12/0.56  empty=000  kT=0.1001  PE=-2885.06  tps=12973
+step  114000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.981  slabmin/mean=0.52/0.12/0.56  empty=000  kT=0.1040  PE=-2870.57  tps=13341
+step  115000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.983  slabmin/mean=0.56/0.12/0.48  empty=000  kT=0.0941  PE=-2868.06  tps=13032
+step  116000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.984  slabmin/mean=0.52/0.12/0.56  empty=000  kT=0.1037  PE=-2879.55  tps=13072
+step  117000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.978  slabmin/mean=0.52/0.12/0.52  empty=000  kT=0.0978  PE=-2867.16  tps=13003
+step  118000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.986  slabmin/mean=0.48/0.16/0.44  empty=000  kT=0.0994  PE=-2880.70  tps=13142
+step  119000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.985  slabmin/mean=0.48/0.12/0.44  empty=000  kT=0.1007  PE=-2872.36  tps=13023
+step  120000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.984  slabmin/mean=0.60/0.12/0.60  empty=000  kT=0.1007  PE=-2871.36  tps=13258
+step  121000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.985  slabmin/mean=0.56/0.12/0.64  empty=000  kT=0.1018  PE=-2878.49  tps=13109
+step  122000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.983  slabmin/mean=0.56/0.12/0.64  empty=000  kT=0.1034  PE=-2865.44  tps=13121
+step  123000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.984  slabmin/mean=0.56/0.16/0.60  empty=000  kT=0.0990  PE=-2880.07  tps=13322
+step  124000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.983  slabmin/mean=0.48/0.16/0.64  empty=000  kT=0.1007  PE=-2873.88  tps=13278
+step  125000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.985  slabmin/mean=0.32/0.12/0.64  empty=000  kT=0.1010  PE=-2874.59  tps=13178
+step  126000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.983  slabmin/mean=0.40/0.12/0.64  empty=000  kT=0.0999  PE=-2876.38  tps=13379
+step  127000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.984  slabmin/mean=0.48/0.08/0.60  empty=000  kT=0.0937  PE=-2878.03  tps=13289
+step  128000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.983  slabmin/mean=0.40/0.12/0.64  empty=000  kT=0.0958  PE=-2869.77  tps=13342
+step  129000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.986  slabmin/mean=0.40/0.12/0.60  empty=000  kT=0.0970  PE=-2873.79  tps=13424
+step  130000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.985  slabmin/mean=0.32/0.12/0.64  empty=000  kT=0.1035  PE=-2877.20  tps=13305
+step  131000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.985  slabmin/mean=0.40/0.12/0.64  empty=000  kT=0.1041  PE=-2878.66  tps=13343
+step  132000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.986  slabmin/mean=0.44/0.12/0.68  empty=000  kT=0.0986  PE=-2884.74  tps=13240
+step  133000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.984  slabmin/mean=0.32/0.12/0.60  empty=000  kT=0.1011  PE=-2873.89  tps=13453
+step  134000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.983  slabmin/mean=0.44/0.12/0.64  empty=000  kT=0.1012  PE=-2875.02  tps=13283
+step  135000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.981  slabmin/mean=0.48/0.12/0.64  empty=000  kT=0.0999  PE=-2865.43  tps=13296
+step  136000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.986  slabmin/mean=0.44/0.12/0.60  empty=000  kT=0.0962  PE=-2875.91  tps=13399
+step  137000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.987  slabmin/mean=0.48/0.12/0.68  empty=000  kT=0.1021  PE=-2885.04  tps=13242
+step  138000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.981  slabmin/mean=0.32/0.12/0.60  empty=000  kT=0.1060  PE=-2870.21  tps=13329
+step  139000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.985  slabmin/mean=0.56/0.12/0.60  empty=000  kT=0.1036  PE=-2877.56  tps=13239
+step  140000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.980  slabmin/mean=0.48/0.12/0.64  empty=000  kT=0.0954  PE=-2880.32  tps=13471
+step  141000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.986  slabmin/mean=0.44/0.12/0.64  empty=000  kT=0.0937  PE=-2885.42  tps=13224
+step  142000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.983  slabmin/mean=0.52/0.12/0.64  empty=000  kT=0.0994  PE=-2869.09  tps=13330
+step  143000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.982  slabmin/mean=0.52/0.16/0.64  empty=000  kT=0.1045  PE=-2870.46  tps=13041
+step  144000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.984  slabmin/mean=0.48/0.16/0.60  empty=000  kT=0.0934  PE=-2875.63  tps=12638
+step  145000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.986  slabmin/mean=0.52/0.16/0.52  empty=000  kT=0.0976  PE=-2881.40  tps=13259
+step  146000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.986  slabmin/mean=0.44/0.12/0.60  empty=000  kT=0.1019  PE=-2873.72  tps=12987
+step  147000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.985  slabmin/mean=0.56/0.12/0.56  empty=000  kT=0.0976  PE=-2872.31  tps=13196
+step  148000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.148  rmin=1.985  slabmin/mean=0.52/0.12/0.60  empty=000  kT=0.0980  PE=-2875.12  tps=13422
+step  149000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.172  rmin=1.984  slabmin/mean=0.44/0.12/0.52  empty=000  kT=0.0919  PE=-2872.21  tps=13321
+step  150000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.987  slabmin/mean=0.52/0.12/0.56  empty=000  kT=0.1022  PE=-2869.00  tps=13358
+step  151000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.986  slabmin/mean=0.48/0.12/0.56  empty=000  kT=0.0980  PE=-2876.64  tps=13322
+step  152000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.980  slabmin/mean=0.44/0.12/0.56  empty=000  kT=0.0945  PE=-2882.51  tps=13333
+step  153000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.984  slabmin/mean=0.48/0.16/0.64  empty=000  kT=0.1069  PE=-2875.18  tps=13358
+step  154000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.985  slabmin/mean=0.48/0.12/0.68  empty=000  kT=0.0964  PE=-2877.51  tps=13474
+step  155000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.983  slabmin/mean=0.48/0.12/0.44  empty=000  kT=0.1017  PE=-2872.00  tps=13205
+step  156000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.983  slabmin/mean=0.52/0.16/0.40  empty=000  kT=0.0940  PE=-2882.16  tps=13352
+step  157000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.983  slabmin/mean=0.48/0.12/0.52  empty=000  kT=0.0977  PE=-2876.71  tps=13352
+step  158000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.983  slabmin/mean=0.48/0.12/0.52  empty=000  kT=0.1006  PE=-2870.66  tps=13419
+step  159000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.984  slabmin/mean=0.48/0.16/0.60  empty=000  kT=0.1031  PE=-2877.10  tps=13403
+step  160000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.984  slabmin/mean=0.52/0.12/0.68  empty=000  kT=0.0966  PE=-2867.66  tps=13327
+step  161000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.986  slabmin/mean=0.52/0.12/0.68  empty=000  kT=0.0996  PE=-2869.14  tps=13338
+step  162000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.985  slabmin/mean=0.52/0.12/0.68  empty=000  kT=0.0965  PE=-2875.21  tps=13262
+step  163000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.985  slabmin/mean=0.52/0.12/0.64  empty=000  kT=0.1009  PE=-2871.38  tps=13118
+step  164000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.986  slabmin/mean=0.56/0.12/0.56  empty=000  kT=0.0979  PE=-2878.87  tps=13195
+step  165000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.983  slabmin/mean=0.52/0.12/0.56  empty=000  kT=0.1066  PE=-2870.67  tps=13307
+step  166000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.983  slabmin/mean=0.52/0.12/0.60  empty=000  kT=0.0946  PE=-2869.17  tps=13376
+step  167000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.988  slabmin/mean=0.52/0.12/0.60  empty=000  kT=0.0968  PE=-2878.15  tps=13205
+step  168000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.985  slabmin/mean=0.52/0.12/0.60  empty=000  kT=0.0974  PE=-2877.51  tps=13067
+step  169000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.985  slabmin/mean=0.52/0.12/0.64  empty=000  kT=0.1021  PE=-2881.86  tps=13271
+step  170000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.982  slabmin/mean=0.44/0.12/0.64  empty=000  kT=0.1001  PE=-2880.05  tps=13352
+step  171000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.986  slabmin/mean=0.32/0.16/0.64  empty=000  kT=0.1006  PE=-2875.57  tps=13258
+step  172000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.979  slabmin/mean=0.36/0.08/0.64  empty=000  kT=0.0959  PE=-2861.47  tps=13231
+step  173000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.988  slabmin/mean=0.40/0.12/0.64  empty=000  kT=0.0972  PE=-2877.10  tps=13220
+step  174000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.981  slabmin/mean=0.36/0.12/0.60  empty=000  kT=0.0986  PE=-2874.16  tps=13233
+step  175000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.986  slabmin/mean=0.32/0.16/0.68  empty=000  kT=0.0958  PE=-2868.67  tps=13314
+step  176000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.982  slabmin/mean=0.52/0.12/0.64  empty=000  kT=0.0990  PE=-2873.52  tps=13358
+step  177000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.982  slabmin/mean=0.56/0.12/0.64  empty=000  kT=0.1000  PE=-2865.13  tps=13398
+step  178000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.985  slabmin/mean=0.52/0.12/0.64  empty=000  kT=0.0961  PE=-2871.57  tps=13320
+step  179000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.983  slabmin/mean=0.52/0.16/0.64  empty=000  kT=0.0982  PE=-2874.67  tps=13395
+step  180000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.986  slabmin/mean=0.48/0.12/0.60  empty=000  kT=0.1032  PE=-2874.81  tps=13225
+step  181000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.985  slabmin/mean=0.52/0.12/0.60  empty=000  kT=0.1071  PE=-2878.71  tps=13205
+step  182000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.981  slabmin/mean=0.44/0.16/0.60  empty=000  kT=0.1028  PE=-2864.49  tps=13292
+step  183000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.981  slabmin/mean=0.48/0.16/0.56  empty=000  kT=0.1004  PE=-2872.22  tps=13029
+step  184000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.983  slabmin/mean=0.52/0.16/0.56  empty=000  kT=0.1002  PE=-2876.14  tps=13333
+step  185000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.983  slabmin/mean=0.60/0.16/0.60  empty=000  kT=0.0979  PE=-2880.74  tps=13246
+step  186000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.983  slabmin/mean=0.52/0.16/0.52  empty=000  kT=0.1036  PE=-2875.68  tps=13285
+step  187000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.984  slabmin/mean=0.60/0.16/0.52  empty=000  kT=0.1005  PE=-2864.36  tps=13177
+step  188000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.985  slabmin/mean=0.56/0.12/0.48  empty=000  kT=0.1028  PE=-2876.14  tps=13125
+step  189000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.985  slabmin/mean=0.48/0.12/0.48  empty=000  kT=0.0957  PE=-2875.93  tps=12953
+step  190000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.985  slabmin/mean=0.52/0.12/0.56  empty=000  kT=0.1023  PE=-2880.02  tps=13189
+step  191000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.983  slabmin/mean=0.52/0.12/0.56  empty=000  kT=0.0967  PE=-2879.96  tps=12961
+step  192000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.981  slabmin/mean=0.52/0.16/0.56  empty=000  kT=0.1040  PE=-2882.92  tps=12766
+step  193000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.164  rmin=1.985  slabmin/mean=0.52/0.12/0.52  empty=000  kT=0.1029  PE=-2885.76  tps=12668
+step  194000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.983  slabmin/mean=0.52/0.12/0.48  empty=000  kT=0.0937  PE=-2881.00  tps=12918
+step  195000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.983  slabmin/mean=0.52/0.12/0.60  empty=000  kT=0.0952  PE=-2885.49  tps=12813
+step  196000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.980  slabmin/mean=0.52/0.08/0.64  empty=000  kT=0.1009  PE=-2862.59  tps=13000
+step  197000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.983  slabmin/mean=0.52/0.12/0.52  empty=000  kT=0.1032  PE=-2872.73  tps=13025
+step  198000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.152  rmin=1.983  slabmin/mean=0.52/0.12/0.56  empty=000  kT=0.0995  PE=-2867.88  tps=13006
+step  199000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.160  rmin=1.985  slabmin/mean=0.56/0.12/0.60  empty=000  kT=0.0956  PE=-2871.11  tps=12870
+step  200000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.988  slabmin/mean=0.52/0.12/0.60  empty=000  kT=0.0980  PE=-2877.20  tps=12681
+
+=== gelation chunk summary ===
+                      status : completed
+                  start_step : 100000000
+                  final_step : 200000000
+        gel_steps_this_chunk : 100000000
+             steps_requested : 100000000
+            diverged_at_step : None
+               diverged_what : None
+                         tps : 12681.278881612652
+                      period : 10000
+                  live_every : 1
+                          dt : 0.001
+                       D0_kT : 20.0
+                          kT : 0.1
+                       kappa : 30.0
+                   f_contact : 100.0
+                 bond_cutoff : 2.1
+                       box_L : [27.564674377441406, 27.564674377441406, 27.564674377441406]
+                           N : 500
+                        seed : 102
+                         gsd : outputs/RunA-Gelation-part02.gsd
+                    live_csv : outputs/runA-live-part02.csv
+wrote outputs/RunA-Gelation-part02.gsd and outputs/RunA-Gelation-part02-runinfo.json
+[mcp] exit=0 wall_s=8044 end=2026-10-05T18:13:01-04:00

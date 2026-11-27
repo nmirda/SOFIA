@@ -1,0 +1,24 @@
+[mcp] node=c0614 job=10925826 start=2026-10-08T15:53:04-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/wait_for_equil.py --spec specs/sweep_2.json && python scripts/run_sweep.py --spec specs/sweep_2.json --outdir outputs/sweep --results outputs/sweep_res_2.json
+all 5 equilibrium starts present (waited 0s)
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x14aeb4768160>
+15 runs queued (shard 0/1)
+[1/15] sw_kT1em06_s2: kT=1e-06 D=3.77487e-06 slope=1.142 kT_meas=9.973889498072544e-07 (21.5s)
+[2/15] sw_kT5p62341em06_s0: kT=5.623413251903491e-06 D=1.89787e-05 slope=1.105 kT_meas=5.602686458619544e-06 (21.4s)
+[3/15] sw_kT1em05_s3: kT=1e-05 D=3.29296e-05 slope=1.083 kT_meas=1.0047785909576969e-05 (21.4s)
+[4/15] sw_kT3p16228em05_s1: kT=3.1622776601683795e-05 D=9.65413e-05 slope=1.064 kT_meas=3.13427027268412e-05 (21.8s)
+[5/15] sw_kT5p62341em05_s4: kT=5.623413251903491e-05 D=0.000142284 slope=0.989 kT_meas=5.542880563876673e-05 (21.6s)
+[6/15] sw_kT0p000177828_s2: kT=0.00017782794100389227 D=0.000407638 slope=1.000 kT_meas=0.00017794556334063924 (21.9s)
+[7/15] sw_kT0p000562341_s0: kT=0.0005623413251903491 D=0.00119656 slope=1.039 kT_meas=0.000557926831583867 (22.2s)
+[8/15] sw_kT0p001_s3: kT=0.001 D=0.0020959 slope=1.057 kT_meas=0.001006131992055751 (22.3s)
+[9/15] sw_kT0p00316228_s1: kT=0.0031622776601683794 D=0.00519734 slope=1.038 kT_meas=0.003167161781658153 (22.9s)
+[10/15] sw_kT0p00562341_s4: kT=0.005623413251903491 D=0.00873077 slope=1.046 kT_meas=0.005667492187644871 (23.5s)
+[11/15] sw_kT0p0177828_s2: kT=0.01778279410038923 D=0.0201969 slope=1.014 kT_meas=0.017846082866554834 (26.1s)
+[12/15] sw_kT0p1_s0: kT=0.1 D=0.0690098 slope=1.011 kT_meas=0.09983209827238237 (31.9s)
+[13/15] sw_kT0p316228_s3: kT=0.31622776601683794 D=0.155001 slope=1.029 kT_meas=0.32047009122327763 (36.1s)
+[14/15] sw_kT3p16228_s1: kT=3.1622776601683795 D=0.5636 slope=1.015 kT_meas=3.1922963409461493 (64.0s)
+[15/15] sw_kT10_s4: kT=10.0 D=1.02549 slope=1.004 kT_meas=10.103790135729886 (64.7s)
+all done in 446.3s, 15/15 ok -> outputs/sweep_res_2.json
+[mcp] exit=0 wall_s=453 end=2026-10-08T16:01:14-04:00

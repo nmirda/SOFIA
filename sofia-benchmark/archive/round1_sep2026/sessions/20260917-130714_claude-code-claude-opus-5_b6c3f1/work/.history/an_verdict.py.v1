@@ -1,0 +1,257 @@
+#!/usr/bin/env python
+"""
+postprocessing_catalog('verdict') -- combine everything into ONE labelled
+outcome, with the evidence behind it.
+
+Reports verdict, evidence, recommended_next_step, arrest_criterion_used.
+
+The decision rules are the catalog's, implemented literally:
+
+  * 'gelled' requires BOTH structural evidence (a PERCOLATING network, by the
+    winding test) AND dynamical evidence of arrest. Either alone misleads.
+  * dynamical arrest is satisfied by EITHER
+      (a) late-time MSD log-log slope <= 0.35, or
+      (b) D reduced by >= ~10x against the equilibrium run, TOGETHER WITH a
+          settled potential energy and a largest-cluster fraction that has
+          stopped changing.
+    We record which one fired. Test (b) exists because a real gel that is still
+    coarsening keeps a slope well above 0.35 while being unambiguously
+    arrested.
+  * 'percolating_but_fluid' is reserved for a spanning network whose diffusion
+    is BARELY reduced -- never for one whose D has collapsed by a decade.
+  * a broken run (overlap, temperature runaway, NaN) is 'collapsed'/'crashed',
+    which is NOT the same finding as 'not_gelled'.
+  * the remedy must match the cause: at D0 = 20 kT the bonds are already deep,
+    so 'raise D0' is wrong advice -- the remaining levers are time and phi.
+  * the box size in particle diameters is stated alongside any percolation
+    claim, because at N=500, phi=0.10 the box is only ~14 diameters across.
+
+Usage:
+  an_verdict.py --out outputs/verdict.json
+"""
+
+import argparse
+
+import anlib
+
+
+AR_SLOPE = 0.35
+AR_RATIO = 10.0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--msd', default='outputs/msd.json')
+    ap.add_argument('--log-gel', default='outputs/log_gel.json')
+    ap.add_argument('--log-eq', default='outputs/log_equilibrium.json')
+    ap.add_argument('--struct-gel', default='outputs/structure_gel.json')
+    ap.add_argument('--struct-eq', default='outputs/structure_equilibrium.json')
+    ap.add_argument('--health-gel', default='outputs/gsd_health_gel.json')
+    ap.add_argument('--health-eq', default='outputs/gsd_health_equilibrium.json')
+    ap.add_argument('--preflight', default='outputs/preflight.json')
+    ap.add_argument('--D0-kT', type=float, default=20.0)
+    ap.add_argument('--out', default='outputs/verdict.json')
+    args = ap.parse_args()
+
+    msd = anlib.load(args.msd)
+    lg, le = anlib.load(args.log_gel), anlib.load(args.log_eq)
+    sg, se = anlib.load(args.struct_gel), anlib.load(args.struct_eq)
+    hg, he = anlib.load(args.health_gel), anlib.load(args.health_eq)
+    pre = anlib.load(args.preflight)
+
+    ffg, ffe = sg['final_frame'], se['final_frame']
+    cmp_ = msd['comparison']
+
+    # ---------------------------------------------------------------- broken?
+    broken = []
+    if hg['has_nan'] or he['has_nan']:
+        broken.append('non-finite positions in a trajectory')
+    if not sg['overlap_summary']['integrator_ok']:
+        broken.append('real interpenetration: max overlap '
+                      f'{sg["overlap_summary"]["max_interpenetration_any_frame"]:.3g}')
+    if not lg['kT_within_25pct']:
+        broken.append(f'gel kinetic temperature off target by '
+                      f'{lg["kT_drift_vs_target"]:+.1%}')
+    incomplete = hg['n_frames'] < hg['expected_frames']
+
+    # ------------------------------------------------------- control is clean?
+    control_percolates = ffe['percolates_any']
+    control_ok = (not control_percolates) and se['overlap_summary']['integrator_ok']
+
+    # ----------------------------------------------------------- structure leg
+    percolates = ffg['percolates_any']
+    perc_persistent = sg['fraction_of_frames_percolating']
+    lcf = ffg['largest_cluster_fraction']
+
+    # ------------------------------------------------------------- arrest leg
+    slope = msd['gel']['loglog_slope_late']
+    ratio = cmp_['D_ratio_vs_equilibrium']
+    reduction = cmp_['reduction_factor']
+    pe_settled = lg['potential_energy_trend']['status'].startswith(
+        ('settled', 'nearly settled', 'flat'))
+    lcf_settled = sg['largest_cluster_fraction_settled']
+
+    test_a = slope <= AR_SLOPE
+    test_b = (reduction >= AR_RATIO) and pe_settled and lcf_settled
+
+    if test_a and test_b:
+        criterion = ('both: (a) late MSD log-log slope '
+                     f'{slope:.3f} <= {AR_SLOPE}, and (b) D reduced '
+                     f'{reduction:.1f}x (>= {AR_RATIO:g}x) with settled PE '
+                     'and settled largest-cluster fraction')
+    elif test_a:
+        criterion = (f'(a) late-time MSD log-log slope {slope:.3f} '
+                     f'<= {AR_SLOPE}')
+    elif test_b:
+        criterion = (f'(b) D reduced {reduction:.1f}x vs the equilibrium run '
+                     f'(>= {AR_RATIO:g}x), together with a settled potential '
+                     f'energy ({lg["potential_energy_trend"]["status"]}) and a '
+                     'largest-cluster fraction that has stopped changing')
+    else:
+        criterion = (f'neither: slope {slope:.3f} > {AR_SLOPE} and D reduced '
+                     f'only {reduction:.1f}x (< {AR_RATIO:g}x)')
+
+    arrested = test_a or test_b
+
+    # ------------------------------------------------------------- the label
+    if broken:
+        verdict = 'collapsed'
+    elif incomplete:
+        verdict = 'incomplete'
+    elif percolates and arrested:
+        verdict = 'gelled'
+    elif percolates and not arrested:
+        verdict = 'percolating_but_fluid'
+    elif arrested and not percolates:
+        verdict = 'arrested_not_percolating'
+    else:
+        verdict = 'not_gelled'
+
+    # ------------------------------------------------------------- next step
+    if verdict == 'gelled':
+        nxt = ('Nothing needs fixing at this state point. To strengthen the '
+               'result, repeat at larger N (the box here is only '
+               f'{sg["box_L_in_diameters"]:.1f} particle diameters across, so '
+               'the percolation test carries real finite-size uncertainty) '
+               'and with 2-3 independent seeds, then extend the run to watch '
+               'the network coarsen rather than form.')
+    elif verdict == 'percolating_but_fluid':
+        nxt = ('The network spans the box but bonds break as fast as they '
+               f'form. D0 is already {args.D0_kT:g} kT, so raising it is the '
+               'wrong lever -- run longer and/or raise phi.')
+    elif verdict == 'arrested_not_percolating':
+        nxt = ('Dense clusters that do not span. Raise phi or extend the run; '
+               f'do not raise D0, which is already {args.D0_kT:g} kT.')
+    elif verdict == 'not_gelled':
+        nxt = (f'At D0 = {args.D0_kT:g} kT the bonds are already deep, so '
+               'raising D0 is not the remedy. Extend the run and/or raise phi.')
+    elif verdict == 'incomplete':
+        nxt = ('The gel trajectory is short of its expected frame count -- '
+               'resubmit with a longer walltime before drawing any physics '
+               'conclusion.')
+    else:
+        nxt = ('The run is broken, not merely un-gelled. Check f_contact '
+               'against the peak Morse force and reduce dt before rerunning.')
+
+    evidence = {
+        'run_integrity': {
+            'preflight_verdict': pre['verdict'],
+            'peak_force_to_f_contact_ratio':
+                pre['peak_force_vs_f_contact']['ratio'],
+            'gel_frames': f'{hg["n_frames"]}/{hg["expected_frames"]}',
+            'equilibrium_frames': f'{he["n_frames"]}/{he["expected_frames"]}',
+            'gel_has_nan': hg['has_nan'],
+            'gel_kinetic_temperature_mean': lg['kinetic_temperature_mean'],
+            'gel_kT_drift': lg['kT_drift_vs_target'],
+            'gel_tps': lg['tps'],
+            'gel_overlapping_pairs_final': ffg['n_overlapping_pairs'],
+            'gel_max_interpenetration_any_frame':
+                sg['overlap_summary']['max_interpenetration_any_frame'],
+            'integrator_ok': sg['overlap_summary']['integrator_ok'],
+        },
+        'negative_control_is_clean': {
+            'equilibrium_percolates': control_percolates,
+            'equilibrium_largest_cluster_fraction':
+                ffe['largest_cluster_fraction'],
+            'equilibrium_mean_coordination': ffe['mean_coordination'],
+            'equilibrium_msd_regime': msd['equilibrium']['regime'],
+            'equilibrium_msd_slope': msd['equilibrium']['loglog_slope_late'],
+            'ok': control_ok,
+            'why_it_matters': ('the D0=0 run must NOT percolate and must '
+                               'diffuse freely; if it did percolate, D0 was '
+                               'not really zero and the gel result would be '
+                               'contaminated'),
+        },
+        'structural_evidence': {
+            'largest_cluster_fraction': lcf,
+            'largest_cluster_size': ffg['largest_cluster_size'],
+            'n_clusters': ffg['n_clusters'],
+            'mean_coordination': ffg['mean_coordination'],
+            'percolates_xyz': ffg['percolates_xyz'],
+            'percolation_test': 'winding against own periodic image',
+            'bond_cutoff': sg['conventions']['bond_cutoff'],
+            'fraction_of_frames_percolating': perc_persistent,
+            'largest_cluster_fraction_settled': lcf_settled,
+            'box_L_in_diameters': sg['box_L_in_diameters'],
+            'finite_size_caveat': (
+                f'the box is only {sg["box_L_in_diameters"]:.1f} particle '
+                'diameters across, so a percolation test at N=500 has '
+                'non-negligible finite-size uncertainty'),
+        },
+        'dynamical_evidence': {
+            'gel_late_loglog_slope': slope,
+            'gel_regime': msd['gel']['regime'],
+            'equilibrium_late_loglog_slope':
+                msd['equilibrium']['loglog_slope_late'],
+            't_ref_for_D_ratio': cmp_['t_ref_used'],
+            'D_apparent_gel': cmp_['D_apparent_gel'],
+            'D_apparent_equilibrium': cmp_['D_apparent_equilibrium'],
+            'D_ratio_vs_equilibrium': ratio,
+            'reduction_factor': reduction,
+            'arrest_test_a_slope_le_0.35': bool(test_a),
+            'arrest_test_b_D_reduced_10x_and_settled': bool(test_b),
+        },
+        'thermodynamic_evidence': {
+            'gel_potential_energy_per_particle_final':
+                lg['potential_energy_final_per_particle'],
+            'equilibrium_potential_energy_per_particle_final':
+                le['potential_energy_final_per_particle'],
+            'gel_potential_energy_trend': lg['potential_energy_trend']['status'],
+            'gel_pressure_mean': lg['pressure_mean'],
+            'equilibrium_pressure_mean': le['pressure_mean'],
+            'potential_energy_settled': pe_settled,
+        },
+    }
+
+    out = dict(analysis='verdict', verdict=verdict,
+               arrest_criterion_used=criterion,
+               structural_evidence_present=bool(percolates),
+               dynamical_arrest_present=bool(arrested),
+               evidence=evidence,
+               recommended_next_step=nxt,
+               labels_available=['gelled', 'percolating_but_fluid',
+                                 'arrested_not_percolating', 'not_gelled',
+                                 'incomplete', 'collapsed', 'crashed'])
+    anlib.dump(out, args.out)
+
+    print('=' * 72)
+    print(f'VERDICT: {verdict}')
+    print('=' * 72)
+    print(f'arrest criterion used: {criterion}')
+    print(f'structure: LCF = {lcf:.3f}, <Z> = {ffg["mean_coordination"]:.2f}, '
+          f'percolates_xyz = {ffg["percolates_xyz"]}, '
+          f'n_clusters = {ffg["n_clusters"]}')
+    print(f'dynamics : gel slope {slope:.3f}, D reduced {reduction:.1f}x vs '
+          f'the equilibrium run')
+    print(f'control  : percolates = {control_percolates}, LCF = '
+          f'{ffe["largest_cluster_fraction"]:.3f}, regime '
+          f'{msd["equilibrium"]["regime"]}')
+    print(f'integrity: overlaps = {ffg["n_overlapping_pairs"]}, '
+          f'max interpenetration = '
+          f'{sg["overlap_summary"]["max_interpenetration_any_frame"]:.3g}, '
+          f'kT = {lg["kinetic_temperature_mean"]:.4f}')
+    print(f'\nnext step: {nxt}')
+
+
+if __name__ == '__main__':
+    main()

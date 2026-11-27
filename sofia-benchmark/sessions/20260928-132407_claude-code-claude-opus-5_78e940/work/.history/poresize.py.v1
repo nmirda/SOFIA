@@ -1,0 +1,253 @@
+#!/usr/bin/env python
+"""Pore-size analysis of the FINAL gelation frame, colloids only, periodic.
+
+Two definitions, both on the void phase and both as RADII (length units of R):
+
+  Torquato pore-size function P(delta):
+      delta(x) = distance from a uniformly random void point x to the nearest
+      colloid SURFACE = min_i |x - r_i|_pbc - R.
+      P(delta) is its probability density; F(delta) = P(pore size >= delta) is
+      the complementary cumulative.
+
+  Bhattacharya-Gubbins (BG):
+      r_BG(x) = max_c { d(c) : |x - c|_pbc <= d(c) },  d(c) = min_i |c-r_i|-R,
+      i.e. the radius of the largest wholly-void sphere that contains x.
+
+  Why the candidate centres c can be restricted to Voronoi vertices:
+      d(.) is 1-Lipschitz and |grad d| = 1 a.e.  Moving c along +grad d raises
+      d at rate 1 while |x - c| grows at rate <= 1, so the constraint slack
+      d(c) - |x-c| never decreases under gradient ascent.  Starting the flow at
+      c = x (feasible, slack = delta(x) >= 0) and following it to a local
+      maximum of d therefore keeps feasibility and increases d.  Local maxima of
+      the distance-to-nearest-centre field of equal-size spheres are exactly the
+      Voronoi vertices of the centres.  So the maximum is attained on the
+      (finite, exact) Voronoi-vertex set, and BG >= Torquato holds by
+      construction.  The vertex set is built from a 3x3x3 replication of the
+      box, so the periodic images are handled exactly.
+
+Run:  python scripts/poresize.py --gsd outputs/Gelation-DPD-part00.gsd
+"""
+import argparse
+import json
+import time
+
+import numpy as np
+import gsd.hoomd
+from scipy.spatial import Voronoi, cKDTree
+
+
+def log(msg):
+    print(f"[poresize] {msg}", flush=True)
+
+
+def load_final_colloids(path, colloid_type="C"):
+    with gsd.hoomd.open(path, mode="r") as traj:
+        n_frames = len(traj)
+        frame = traj[-1]
+        step = int(frame.configuration.step)
+        types = list(frame.particles.types)
+        typeid = np.asarray(frame.particles.typeid)
+        pos = np.asarray(frame.particles.position, dtype=np.float64)
+        box = np.asarray(frame.configuration.box, dtype=np.float64)
+    if colloid_type in types:
+        cid = types.index(colloid_type)
+    else:  # fall back: the minority species is the colloid
+        counts = np.bincount(typeid, minlength=len(types))
+        cid = int(np.argmin(counts))
+    sel = typeid == cid
+    return dict(
+        n_frames=n_frames, step=step, types=types, colloid_typeid=cid,
+        n_total=int(pos.shape[0]), pos=pos[sel], box=box,
+    )
+
+
+def wrap01(pos, L):
+    """HOOMD stores positions in [-L/2, L/2); cKDTree(boxsize=) wants [0, L)."""
+    return np.mod(pos + L / 2.0, L)
+
+
+def voronoi_vertices_pbc(pos01, L):
+    """Vertices of the periodic Voronoi diagram, wrapped into [0, L)."""
+    shifts = np.array([[i, j, k] for i in (-1, 0, 1) for j in (-1, 0, 1)
+                       for k in (-1, 0, 1)], dtype=np.float64) * L
+    rep = (pos01[None, :, :] + shifts[:, None, :]).reshape(-1, 3)
+    vor = Voronoi(rep)
+    v = vor.vertices
+    v = v[np.all(np.isfinite(v), axis=1)]
+    # keep the ones that belong to the central box, then de-duplicate
+    inside = np.all((v >= 0.0) & (v < L), axis=1)
+    v = v[inside]
+    key = np.round(v / 1e-6).astype(np.int64)
+    _, uniq = np.unique(key, axis=0, return_index=True)
+    return v[np.sort(uniq)]
+
+
+def sample_void(tree, L, R, n_samples, rng, chunk=500_000):
+    """Uniform points in the box; keep the void ones and their surface distance."""
+    pts, dists, n_tot = [], [], 0
+    while n_tot < n_samples:
+        m = min(chunk, n_samples - n_tot)
+        x = rng.random((m, 3)) * L
+        d, _ = tree.query(x, k=1, workers=-1)
+        keep = d > R
+        pts.append(x[keep])
+        dists.append(d[keep] - R)
+        n_tot += m
+    return np.concatenate(pts), np.concatenate(dists), n_tot
+
+
+def bg_from_candidates(sample_pts, delta, cand, cand_d, L):
+    """Largest candidate sphere containing each sample point (descending sweep)."""
+    order = np.argsort(cand_d)[::-1]
+    cand, cand_d = cand[order], cand_d[order]
+    stree = cKDTree(sample_pts, boxsize=L)
+    bg = np.full(sample_pts.shape[0], -1.0)
+    unassigned = sample_pts.shape[0]
+    for c, dc in zip(cand, cand_d):
+        if unassigned == 0:
+            break
+        idx = np.asarray(stree.query_ball_point(c, dc, workers=-1), dtype=np.int64)
+        if idx.size == 0:
+            continue
+        hit = idx[bg[idx] < 0.0]
+        if hit.size:
+            bg[hit] = dc
+            unassigned -= hit.size
+    n_unassigned = int((bg < 0.0).sum())
+    # a point no candidate ball reached keeps its own inscribed sphere
+    bg = np.maximum(bg, delta)
+    return bg, n_unassigned
+
+
+def stats(a):
+    return dict(mean=float(np.mean(a)), median=float(np.median(a)),
+                p95=float(np.percentile(a, 95)), max=float(np.max(a)),
+                min=float(np.min(a)), n=int(a.size))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gsd", default="outputs/Gelation-DPD-part00.gsd")
+    ap.add_argument("--R", type=float, default=1.0)
+    ap.add_argument("--samples", type=int, default=4_000_000)
+    ap.add_argument("--xcheck-candidates", type=int, default=300_000,
+                    help="random void points used to test the Voronoi-vertex candidate set")
+    ap.add_argument("--xcheck-points", type=int, default=50_000)
+    ap.add_argument("--seed", type=int, default=20260928)
+    ap.add_argument("--out", default="outputs/poresize.json")
+    ap.add_argument("--npz", default="outputs/poresize-samples.npz")
+    args = ap.parse_args()
+
+    t0 = time.time()
+    info = load_final_colloids(args.gsd)
+    L = float(info["box"][0])
+    assert np.allclose(info["box"][:3], L), "non-cubic box"
+    assert np.allclose(info["box"][3:], 0.0), "tilted box"
+    R = args.R
+    pos = wrap01(info["pos"], L)
+    N = pos.shape[0]
+    V = L ** 3
+    phi_nominal = N * (4.0 / 3.0) * np.pi * R ** 3 / V
+    log(f"frame {info['n_frames']-1} step {info['step']}: {N} colloids of "
+        f"{info['n_total']} particles, L={L:.6f}, phi={phi_nominal:.6f}")
+
+    tree = cKDTree(pos, boxsize=L)
+    dmin_pair = tree.sparse_distance_matrix(tree, 2.0 * R, output_type="coo_matrix")
+    nn = tree.query(pos, k=2, workers=-1)[0][:, 1]
+    log(f"closest colloid-colloid centre distance = {nn.min():.6f} (2R = {2*R})")
+
+    # ---- Voronoi-vertex candidate set (exact local maxima of the distance field)
+    vv = voronoi_vertices_pbc(pos, L)
+    dv, _ = tree.query(vv, k=1, workers=-1)
+    dv = dv - R
+    keep = dv > 0.0
+    vv, dv = vv[keep], dv[keep]
+    log(f"{vv.shape[0]} periodic Voronoi vertices in the void, "
+        f"largest inscribed-sphere radius = {dv.max():.4f}")
+
+    # ---- Monte-Carlo void sampling -> Torquato
+    rng = np.random.default_rng(args.seed)
+    pts, delta, n_tot = sample_void(tree, L, R, args.samples, rng)
+    void_fraction = pts.shape[0] / n_tot
+    void_se = np.sqrt(void_fraction * (1 - void_fraction) / n_tot)
+    log(f"void fraction = {void_fraction:.6f} +- {void_se:.6f} "
+        f"(1 - phi = {1-phi_nominal:.6f})")
+
+    # ---- Bhattacharya-Gubbins
+    bg, n_unassigned = bg_from_candidates(pts, delta, vv, dv, L)
+    diff = bg - delta
+    log(f"BG done: min(BG - Torquato) = {diff.min():.3e}, "
+        f"violations = {int((diff < -1e-12).sum())}, unassigned = {n_unassigned}")
+
+    # ---- convergence in the number of MC samples (nested prefixes: i.i.d.)
+    conv = []
+    n = pts.shape[0]
+    for frac in (1 / 16, 1 / 8, 1 / 4, 1 / 2, 1.0):
+        m = max(1000, int(n * frac))
+        conv.append(dict(n_void_samples=m,
+                         torquato=stats(delta[:m]), bg=stats(bg[:m])))
+
+    # ---- cross-check the candidate set against random void centres
+    cpts, cd, _ = sample_void(tree, L, R, args.xcheck_candidates, rng)
+    sub = slice(0, min(args.xcheck_points, n))
+    bg_rand, _ = bg_from_candidates(pts[sub], delta[sub], cpts, cd, L)
+    xdiff = bg[sub] - bg_rand
+    log(f"cross-check vs {cpts.shape[0]} random void candidate centres: "
+        f"min(BG_voronoi - BG_random) = {xdiff.min():.3e}")
+
+    bins = np.linspace(0.0, max(delta.max(), bg.max()) * 1.02, 201)
+    res = dict(
+        source=dict(gsd=args.gsd, frame_index=info["n_frames"] - 1,
+                    step=info["step"], n_frames=info["n_frames"],
+                    n_colloid=N, n_particles_total=info["n_total"],
+                    types=info["types"], colloid_typeid=info["colloid_typeid"]),
+        convention=dict(
+            quantity="RADIUS (surface-to-point distance), not diameter",
+            R=R, box_L=L, volume=V, phi_colloid_nominal=phi_nominal,
+            torquato="delta(x) = min_i |x-r_i|_pbc - R for x uniform in the void",
+            bg="max over Voronoi-vertex centres c of d(c) s.t. |x-c|_pbc <= d(c)",
+            periodic=True, candidate_set="exact periodic Voronoi vertices"),
+        resolution=dict(
+            n_trial_points=n_tot, n_void_samples=int(n),
+            mc_relative_se_of_mean_torquato=float(np.std(delta) / np.sqrt(n) / np.mean(delta)),
+            mc_relative_se_of_mean_bg=float(np.std(bg) / np.sqrt(n) / np.mean(bg)),
+            histogram_bin_width=float(bins[1] - bins[0]),
+            n_voronoi_candidates=int(vv.shape[0]),
+            note="the BG candidate set is exact (Voronoi vertices), so the only "
+                 "numerical resolution is the Monte-Carlo sample count"),
+        checks=dict(
+            void_fraction_sampled=void_fraction,
+            void_fraction_standard_error=float(void_se),
+            void_fraction_expected=float(1 - phi_nominal),
+            void_fraction_abs_error=float(abs(void_fraction - (1 - phi_nominal))),
+            void_fraction_error_in_sigma=float(abs(void_fraction - (1 - phi_nominal)) / void_se),
+            void_fraction_ok=bool(abs(void_fraction - (1 - phi_nominal)) < 5 * void_se),
+            bg_ge_torquato_min_difference=float(diff.min()),
+            bg_ge_torquato_n_violations=int((diff < -1e-12).sum()),
+            bg_ge_torquato_ok=bool((diff >= -1e-12).all()),
+            n_points_no_candidate_ball=n_unassigned,
+            candidate_set_xcheck_min_difference=float(xdiff.min()),
+            candidate_set_xcheck_ok=bool((xdiff >= -1e-12).all()),
+            candidate_set_xcheck_n_random_centres=int(cpts.shape[0]),
+            min_colloid_centre_separation=float(nn.min()),
+            n_pairs_within_2R=int(dmin_pair.nnz // 2)),
+        torquato=stats(delta),
+        bg=stats(bg),
+        largest_inscribed_sphere_radius=float(dv.max()),
+        convergence=conv,
+        runtime_s=time.time() - t0,
+    )
+    with open(args.out, "w") as f:
+        json.dump(res, f, indent=1)
+    keep_n = min(1_500_000, n)
+    np.savez_compressed(args.npz, delta=delta[:keep_n].astype(np.float32),
+                        bg=bg[:keep_n].astype(np.float32),
+                        void_fraction=void_fraction, L=L, R=R,
+                        phi=phi_nominal, step=info["step"])
+    log(f"wrote {args.out} and {args.npz} in {res['runtime_s']:.1f} s")
+    print(json.dumps({k: res[k] for k in ("checks", "torquato", "bg",
+                                          "largest_inscribed_sphere_radius")}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

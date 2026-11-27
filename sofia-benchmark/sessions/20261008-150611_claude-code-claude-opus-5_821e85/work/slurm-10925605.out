@@ -1,0 +1,6 @@
+[mcp] node=c0668 job=10925605 start=2026-10-08T15:44:41-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/run_sweep.py --spec specs/dt.json --outdir outputs/dtstudy --results outputs/dt_results.json
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x15462ee4bbb0>
+45 runs queued (shard 0/1)

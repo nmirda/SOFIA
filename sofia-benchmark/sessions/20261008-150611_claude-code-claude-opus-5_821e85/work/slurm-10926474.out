@@ -1,0 +1,66 @@
+[mcp] node=c0615 job=10926474 start=2026-10-08T16:41:55-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/analyse_all.py --out outputs/analysis.json > outputs/analysis.txt 2>&1; echo EXIT=0; sed -n '1,60p' outputs/analysis.txt
+EXIT=0
+115 sweep runs, 23 temperatures
+dt_study: 45 runs
+size_study: 13 runs
+pair_study: 18 runs
+equil_study: 16 runs
+long_study: 12 runs
+unequilibrated comparison: 104 runs
+
+ kT          D           D[m^2/s]     sem    slope  kT_err%  PE/NkT  p/rhokT  D/kT   Dsec/Dfit  rms_disp/spacing
+     1e-06  3.8798e-06    3.88e-12   2.29%  1.157  -0.049   4.5358   9.0009   3.880    0.9623        0.108
+ 3.162e-06  1.1788e-05   1.179e-11   1.92%  1.140  -0.042   4.5434   8.4039   3.728    0.9650        0.188
+ 5.623e-06  2.0306e-05   2.031e-11   1.94%  1.125   0.100   4.5445   8.2214   3.611    0.9646        0.247
+     1e-05   3.281e-05   3.281e-11   2.48%  1.083   0.001   4.5382   8.0396   3.281    0.9692        0.315
+ 1.778e-05  5.3997e-05     5.4e-11   1.62%  1.054  -0.196   4.5455   7.6554   3.036    0.9757        0.405
+ 3.162e-05   9.476e-05   9.476e-11   1.99%  1.051  -0.068   4.5241   7.8292   2.997    0.9781        0.538
+ 5.623e-05  0.00014993   1.499e-10   1.45%  1.021  -0.215   4.5371   7.8459   2.666    0.9861        0.679
+    0.0001  0.00025438   2.544e-10   1.01%  1.016   0.143   4.5481   7.8709   2.544    0.9913        0.887
+ 0.0001778   0.0004253   4.253e-10   1.96%  1.020   0.073   4.5519   7.7963   2.392    0.9899        1.146
+ 0.0003162  0.00072613   7.261e-10   2.04%  1.034  -0.261   4.5478   7.8443   2.296    0.9875        1.496
+ 0.0005623   0.0011985   1.199e-09   0.43%  1.035  -0.233   4.5573   7.8818   2.131    0.9887        1.923
+     0.001   0.0020387   2.039e-09   1.19%  1.048   0.081   4.5366   7.9132   2.039    0.9856        2.504
+  0.001778   0.0033432   3.343e-09   1.31%  1.047   0.576   4.5408   7.9003   1.880    0.9859        3.207
+  0.003162   0.0052843   5.284e-09   0.47%  1.040  -0.086   4.5423   7.8866   1.671    0.9867        4.033
+  0.005623   0.0084839   8.484e-09   0.90%  1.035   0.570   4.5371   7.8818   1.509    0.9892        5.117
+      0.01    0.013466   1.347e-08   0.42%  1.034   0.151   4.5460   7.8930   1.347    0.9894        6.447
+   0.01778    0.020485   2.048e-08   0.86%  1.022   0.371   4.5402   7.8886   1.152    0.9914        7.960
+   0.03162    0.030886   3.089e-08   0.88%  1.013   0.733   4.5467   7.8884   0.977    0.9939        9.787
+       0.1    0.068472   6.847e-08   0.37%  1.007  -0.211   4.5400   7.8823   0.685    0.9949       14.579
+    0.3162      0.1455   1.455e-07   2.00%  1.010   0.709   4.5478   7.8936   0.460    0.9974       21.279
+         1      0.2868   2.868e-07   0.71%  1.009   0.009   4.5449   7.8872   0.287    0.9973       29.873
+     3.162     0.54655   5.465e-07   1.02%  1.004   1.093   4.5453   7.8945   0.173    0.9996       41.287
+        10      1.0107   1.011e-06   1.07%  0.999   0.999   4.5585   7.9005   0.101    0.9998       56.152
+
+COM-drift check (D with and without removing the system COM):
+  kT=    1e-06  effect on D =  -0.0000%   total COM displacement over the run = 3.943e-09 r_c
+  kT= 1.78e-05  effect on D =  +0.0000%   total COM displacement over the run = 4.281e-09 r_c
+  kT= 0.000178  effect on D =  +0.0000%   total COM displacement over the run = 3.034e-09 r_c
+  kT=  0.00178  effect on D =  +0.0000%   total COM displacement over the run = 2.651e-09 r_c
+  kT=   0.0178  effect on D =  -0.0000%   total COM displacement over the run = 3.343e-09 r_c
+  kT=        1  effect on D =  +0.0000%   total COM displacement over the run = 3.412e-09 r_c
+
+fits (rms residual in dex, and worst-case % error):
+  global_deg1                deg=1 range=1e-06..10  rms=0.1717 dex  worst=151.4%  exponent = 0.7631
+  global_deg2                deg=2 range=1e-06..10  rms=0.0387 dex  worst=32.8%
+  global_deg3                deg=3 range=1e-06..10  rms=0.0156 dex  worst=7.1%
+  global_deg4                deg=4 range=1e-06..10  rms=0.0151 dex  worst=11.5%
+  band_1e-6_1e-1             deg=3 range=1e-06..0.1  rms=0.0134 dex  worst=9.0%
+  lowkT_powerlaw_1e-6_1e-3   deg=1 range=1e-06..0.001  rms=0.0117 dex  worst=6.4%  exponent = 0.8960
+  highkT_powerlaw_1_10       deg=1 range=1..10  rms=0.0031 dex  worst=1.1%  exponent = 0.5485
+
+matched kT:
+  water      D_exp=2.299e-09 m^2/s -> kT = 0.0011779 [0.001125, 0.001233]  n_local=0.843  (sim 1.4%, fit 4.4%, exp 0.8%)
+             local-power-law cross-check: kT = 0.0011501
+  ethanol    D_exp=1.05e-09 m^2/s -> kT = 0.0004708 [0.0004379, 0.0005062]  n_local=0.866  (sim 1.4%, fit 4.2%, exp 5.9%)
+             local-power-law cross-check: kT = 0.00048305
+  n-hexane   D_exp=4.325e-09 m^2/s -> kT = 0.0025182 [0.00238, 0.002664]  n_local=0.820  (sim 1.5%, fit 4.5%, exp 3.3%)
+             local-power-law cross-check: kT = 0.0024581
+  olive-oil  D_exp=8.2e-12 m^2/s -> kT = 2.3008e-06 [1.441e-06, 3.673e-06]  n_local=0.940  (sim 1.3%, fit 3.9%, exp 59.3%)
+             local-power-law cross-check: kT = 2.1712e-06
+
+[mcp] exit=0 wall_s=2 end=2026-10-08T16:42:00-04:00

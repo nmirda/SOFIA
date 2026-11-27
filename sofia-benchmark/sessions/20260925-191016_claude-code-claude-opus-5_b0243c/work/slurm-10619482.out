@@ -1,0 +1,91 @@
+[mcp] node=c0607 job=10619482 start=2026-09-26T00:30:29-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/run_analysis.py --gsd outputs/Equilibrium-DPD.gsd --label equilibrium --dt 1e-3 --period 1000 --kT 0.1 --expected-steps 1000000 --out outputs/eq-analysis.json && python scripts/equilibration.py --analysis outputs/eq-analysis.json --sustain 10 --out outputs/equilibration.json
+================ equilibrium ================
+--- gsd_health ---
+  n_frames                         1001
+  expected_frames                  1001
+  first_step                       0
+  last_step                        1000000
+  has_nan                          False
+  N_total                          57048
+  N_colloid                        500
+  N_solvent                        56548
+  box_L_in_colloid_diameters       13.782337188720703
+  verdict                          OK
+--- log_analysis ---
+  kinetic_temperature_mean         0.10007959383262544
+  kinetic_temperature_std          0.0027394020641148334
+  kinetic_temperature_colloid_mean 0.09756324627243369
+  kinetic_temperature_solvent_mean 0.10010184349273892
+  kT_target                        0.1
+  kT_drift_vs_target_fraction      0.0007959383262542974
+  kT_colloid_drift_vs_target_fraction -0.024367537275663126
+  potential_energy_final           24209.979511558366
+  potential_energy_trend           flat
+  pressure_mean                    2.1411717726372457
+  tps                              6039.954055481526
+  verdict                          OK
+--- structure, COLLOIDS ONLY (final frame) ---
+  largest_cluster_fraction         0.002
+  n_clusters                       500
+  mean_coordination                0.0
+  percolates_xyz                   [False, False, False]
+  n_overlapping_pairs              0
+  max_interpenetration             0.0
+  Z_random_expectation             0.9261
+  bond_cutoff                      2.1
+--- percolation history ---
+  first_step_perc_1d               None
+  first_step_perc_2d               None
+  first_step_perc_3d               None
+  longest_3d_run_frames            0
+  longest_3d_run_start_step        None
+  sustained_3d_10frames            False
+  sustained_3d_start_step          None
+  last_quarter_lccf_mean           0.0020000000000000005
+  last_quarter_lccf_std            4.336808689942018e-19
+  last_quarter_nclusters_mean      500.0
+  last_quarter_nclusters_std       0.0
+  last_quarter_Z_mean              0.0
+  max_interpenetration_overall     1.5219043480144951
+--- msd (colloids) ---
+  loglog_slope_late                1.062522046050049
+  regime                           diffusive
+  D_effective                      0.015084992928753977
+  D_reported                       0.015084992928753977
+  fit_window_time                  [25.0, 250.0]
+  msd_at_max_common_lag            22.223952920492437
+--- msd (solvent subsample) ---
+  n_particles                      1500
+  loglog_slope_late                1.0201731621673735
+  regime                           diffusive
+  D_effective                      0.07111251026939333
+
+wrote outputs/eq-analysis.json
+================ equilibration criterion ================
+  overlaps_at_first_frame              202
+  max_overlaps_seen                    202
+  steps_to_zero_overlaps               1000
+  overlap_criterion_step               1000
+  colloid_kT_settled_step              13000
+  equilibrated_at_step                 13000
+  equilibrated_frame_index             13
+  Z_measured_after                     0.0
+  Z_random_expectation                 0.9261000300968998
+  Z_ratio_measured_over_random         0.0
+  largest_cluster_fraction_after       0.002000000000000001
+  n_clusters_after                     500.0
+  kinetic_temperature_all_after        0.09991227984208706
+  kinetic_temperature_colloid_after    0.09437918432728663
+  checks:
+    overlaps_zero_sustained            True
+    no_significant_clustering          True
+    Z_below_random                     True
+    kT_all_within_tol                  True
+    kT_colloid_within_tol              True
+  VERDICT                              EQUILIBRATED
+
+wrote outputs/equilibration.json
+[mcp] exit=0 wall_s=26 end=2026-09-26T00:31:01-04:00

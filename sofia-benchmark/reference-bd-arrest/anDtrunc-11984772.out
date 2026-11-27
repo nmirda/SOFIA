@@ -1,0 +1,5 @@
+seed101 {100000000: 2300.9, 200000000: 6653.4, 300000000: 9943.6}
+seed202 {100000000: 3311.3, 200000000: 6610.8, 300000000: 6878.9}
+seed303 {100000000: 1471.6, 200000000: 5949.1, 300000000: 12862.3}
+WROTE /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seeds_D_trunc.json
+ALL DONE

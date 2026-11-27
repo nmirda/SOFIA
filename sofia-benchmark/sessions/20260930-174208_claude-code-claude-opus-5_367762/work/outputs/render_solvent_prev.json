@@ -1,0 +1,103 @@
+{
+  "gsd": "/projects/props/Narges/agent-benchmark/sessions/20260925-191016_claude-code-claude-opus-5_b0243c/work/outputs/Gelation-DPD-part00.gsd",
+  "frame_rendered": 192,
+  "n_frames": 193,
+  "timestep_rendered": 1920000,
+  "view_list": [
+    "front",
+    "right",
+    "top",
+    "perspective"
+  ],
+  "box_L": 27.564674377441406,
+  "n_colloid": 500,
+  "n_solvent": 56548,
+  "colloid_radius": 1.0,
+  "solvent_radius": 0.5,
+  "colloid_colour_rgb": [
+    0.855,
+    0.196,
+    0.157
+  ],
+  "solvent_colour_rgb": [
+    0.478,
+    0.612,
+    0.788
+  ],
+  "camera": {
+    "front": {
+      "pos": [
+        -0.00042438507080078125,
+        2.5272369384765625e-05,
+        1.621246337890625e-05
+      ],
+      "dir": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "fov": 19.454623979689664
+    },
+    "right": {
+      "pos": [
+        -0.00042438507080078125,
+        2.5272369384765625e-05,
+        1.621246337890625e-05
+      ],
+      "dir": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "fov": 19.45497019493777
+    },
+    "top": {
+      "pos": [
+        -0.00042438507080078125,
+        2.5272369384765625e-05,
+        1.621246337890625e-05
+      ],
+      "dir": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "fov": 19.45497019493777
+    },
+    "perspective": {
+      "pos": [
+        69.58485600127949,
+        -34.79261492080576,
+        34.792656405638525
+      ],
+      "dir": [
+        -0.816496580927726,
+        0.408248290463863,
+        -0.408248290463863
+      ],
+      "fov": 0.5681046715241542
+    }
+  },
+  "size": [
+    900,
+    900
+  ],
+  "image_paths": [
+    "figures/render_solvent_front.png",
+    "figures/render_solvent_right.png",
+    "figures/render_solvent_top.png",
+    "figures/render_solvent_perspective.png",
+    "figures/fig_render_with_solvent.png"
+  ],
+  "renderer": "ospray",
+  "max_ray_recursion": 400,
+  "fig_render_with_solvent": "figures/fig_render_with_solvent.png",
+  "solvent_transparency": 0.7,
+  "cut_mode": "halfspace",
+  "n_drawn_per_view": {
+    "front": 29026,
+    "right": 28719,
+    "top": 28615,
+    "perspective": 28922
+  }
+}

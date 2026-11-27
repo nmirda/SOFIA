@@ -1,0 +1,67 @@
+[mcp] node=c0219 job=10625916 start=2026-09-26T12:22:24-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/run_analysis.py --gsd outputs/Gelation-DPD-part00.gsd --label gel --dt 1e-3 --period 10000 --kT 0.1 --expected-steps 1920000 --out outputs/gel-analysis.json
+================ gel ================
+--- gsd_health ---
+  n_frames                         193
+  expected_frames                  193
+  first_step                       0
+  last_step                        1920000
+  has_nan                          False
+  N_total                          57048
+  N_colloid                        500
+  N_solvent                        56548
+  box_L_in_colloid_diameters       13.782337188720703
+  verdict                          OK
+--- log_analysis ---
+  kinetic_temperature_mean         0.10001896015522037
+  kinetic_temperature_std          0.0003415929716052611
+  kinetic_temperature_colloid_mean 0.09877696798772886
+  kinetic_temperature_solvent_mean 0.10002994190671903
+  kT_target                        0.1
+  kT_drift_vs_target_fraction      0.00018960155220362762
+  kT_colloid_drift_vs_target_fraction -0.012230320122711413
+  potential_energy_final           21535.35191968135
+  potential_energy_trend           flat
+  pressure_mean                    1.636473798175148
+  tps                              6011.80354043691
+  verdict                          OK
+--- structure, COLLOIDS ONLY (final frame) ---
+  largest_cluster_fraction         1.0
+  n_clusters                       1
+  mean_coordination                6.088
+  percolates_xyz                   [True, True, True]
+  n_overlapping_pairs              0
+  max_interpenetration             0.0
+  Z_random_expectation             0.9261
+  bond_cutoff                      2.1
+--- percolation history ---
+  first_step_perc_1d               350000
+  first_step_perc_2d               1830000
+  first_step_perc_3d               1830000
+  longest_3d_run_frames            10
+  longest_3d_run_start_step        1830000
+  sustained_3d_10frames            True
+  sustained_3d_start_step          1830000
+  last_quarter_lccf_mean           0.9993333333333334
+  last_quarter_lccf_std            0.0024944382578492965
+  last_quarter_nclusters_mean      1.125
+  last_quarter_nclusters_std       0.3886407938787006
+  last_quarter_Z_mean              6.0186666666666655
+  max_interpenetration_overall     0.0
+--- msd (colloids) ---
+  loglog_slope_late                1.056300446438556
+  regime                           diffusive
+  D_effective                      0.0037942189073858277
+  D_reported                       0.0037942189073858277
+  fit_window_time                  [48.0, 480.0]
+  msd_at_max_common_lag            10.733499378788808
+--- msd (solvent subsample) ---
+  n_particles                      1500
+  loglog_slope_late                1.0106318340831744
+  regime                           diffusive
+  D_effective                      0.07075118153800944
+
+wrote outputs/gel-analysis.json
+[mcp] exit=0 wall_s=8 end=2026-09-26T12:22:40-04:00

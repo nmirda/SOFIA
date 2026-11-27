@@ -1,0 +1,90 @@
+{
+ "slopes": [
+  0.7406942118127888,
+  0.6531551135142021,
+  0.6810185451799111,
+  0.6470045520837807,
+  0.6225713973843204,
+  0.6777886007175661
+ ],
+ "steps": [
+  10000000.0,
+  20000000.0,
+  30000000.0,
+  50000000.0,
+  70000000.0,
+  100000000.0
+ ],
+ "fit_all": {
+  "d_slope_per_decade": -0.07251181782011645,
+  "intercept": 1.2181048215659471,
+  "log10_steps_to_threshold": 11.971908133919584,
+  "steps_to_threshold": 937363705907.9714
+ },
+ "fit_excluding_first": {
+  "d_slope_per_decade": -0.00858128233724972,
+  "intercept": 0.7220783984875784,
+  "log10_steps_to_threshold": 43.359300377806775,
+  "steps_to_threshold": 2.2871801742224456e+43
+ },
+ "last_five_mean": 0.6563076417759561,
+ "last_five_std": 0.021478735726316464,
+ "threshold": 0.35,
+ "displacement": [
+  {
+   "gelation_steps": 10000000,
+   "lag_max_time": 620.0,
+   "plateau_msd_R2": 0.1627880168144005,
+   "rms_displacement_R": 0.4034699701519315,
+   "free_diffusion_msd_R2": 15.712359163151508,
+   "free_diffusion_rms_R": 3.9638818301194987,
+   "slowdown_in_msd": 96.52036722743321
+  },
+  {
+   "gelation_steps": 20000000,
+   "lag_max_time": 1250.0,
+   "plateau_msd_R2": 0.15724483150823507,
+   "rms_displacement_R": 0.39654108426269663,
+   "free_diffusion_msd_R2": 31.678143474095783,
+   "free_diffusion_rms_R": 5.628333987433207,
+   "slowdown_in_msd": 201.45745440565892
+  },
+  {
+   "gelation_steps": 30000000,
+   "lag_max_time": 1870.0,
+   "plateau_msd_R2": 0.19427061197014903,
+   "rms_displacement_R": 0.44076140027247057,
+   "free_diffusion_msd_R2": 47.39050263724729,
+   "free_diffusion_rms_R": 6.884076019136286,
+   "slowdown_in_msd": 243.94066687003155
+  },
+  {
+   "gelation_steps": 50000000,
+   "lag_max_time": 3120.0,
+   "plateau_msd_R2": 0.2146528040722365,
+   "rms_displacement_R": 0.4633063825075546,
+   "free_diffusion_msd_R2": 79.06864611134307,
+   "free_diffusion_rms_R": 8.892055224263009,
+   "slowdown_in_msd": 368.35598981849
+  },
+  {
+   "gelation_steps": 70000000,
+   "lag_max_time": 4370.0,
+   "plateau_msd_R2": 0.2671406486422356,
+   "rms_displacement_R": 0.5168565068200608,
+   "free_diffusion_msd_R2": 110.74678958543886,
+   "free_diffusion_rms_R": 10.523630057420247,
+   "slowdown_in_msd": 414.56360216357405
+  },
+  {
+   "gelation_steps": 100000000,
+   "lag_max_time": 6250.0,
+   "plateau_msd_R2": 0.37472211569958147,
+   "rms_displacement_R": 0.6121455020659561,
+   "free_diffusion_msd_R2": 158.3907173704789,
+   "free_diffusion_rms_R": 12.585337395973097,
+   "slowdown_in_msd": 422.6884689599222
+  }
+ ],
+ "caveat": "the extrapolation is a straight line through six points spanning one decade of run length; it is meant only to say whether the threshold is one decade away or many"
+}

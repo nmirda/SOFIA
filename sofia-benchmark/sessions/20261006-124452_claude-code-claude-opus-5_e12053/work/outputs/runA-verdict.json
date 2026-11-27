@@ -1,0 +1,467 @@
+{
+  "verdict": "gelled",
+  "arrest_criterion_used": "the task's test: (a) late-window slope 0.209 <= 0.35, (b) satisfied in two successive extensions, (c) potential energy and cluster count flat over the same window",
+  "arrested_by_task_criterion": true,
+  "arrested_by_catalogue_criterion": true,
+  "percolating": true,
+  "sustained_3d_percolation_began_at_step": 6260000,
+  "evidence": {
+    "run_status_from_simulation": "completed",
+    "gelation_steps_run": 300000000,
+    "max_steps_allowed": 300000000,
+    "reached_upper_bound": true,
+    "box_L": 27.564674377441406,
+    "box_L_in_diameters": 13.782337188720703,
+    "N": 500,
+    "bond_cutoff_contact_gap": 2.1,
+    "gelation_started_from_equilibrium_step": 110000,
+    "extension_table": [
+      {
+        "gelation_steps": 10000000,
+        "late_window_slope": 0.911417492212706,
+        "plateau_msd_R2": 0.30574638625708533,
+        "D_ratio_eq_over_gel": 53.642225361166346,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 5.976,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 20000000,
+        "late_window_slope": 0.7200847625841496,
+        "plateau_msd_R2": 0.261151890106107,
+        "D_ratio_eq_over_gel": 125.83557208176191,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.016,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 30000000,
+        "late_window_slope": 0.8851875452769292,
+        "plateau_msd_R2": 0.4653477456100568,
+        "D_ratio_eq_over_gel": 105.0073101350718,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.072,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 40000000,
+        "late_window_slope": 0.889619511494064,
+        "plateau_msd_R2": 0.3426390116553046,
+        "D_ratio_eq_over_gel": 189.66726474857418,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.104,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 50000000,
+        "late_window_slope": 0.318189357289812,
+        "plateau_msd_R2": 0.07321417762056846,
+        "D_ratio_eq_over_gel": 1105.6033311621343,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.108,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": true,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 60000000,
+        "late_window_slope": 0.4176043063784546,
+        "plateau_msd_R2": 0.10299220668941411,
+        "D_ratio_eq_over_gel": 943.0236751324992,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.128,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 70000000,
+        "late_window_slope": 0.6445158398066785,
+        "plateau_msd_R2": 0.1973002366834529,
+        "D_ratio_eq_over_gel": 572.7150663271511,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.152,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 80000000,
+        "late_window_slope": 0.5779175878713214,
+        "plateau_msd_R2": 0.15114152313461468,
+        "D_ratio_eq_over_gel": 854.6481371794589,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.156,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 90000000,
+        "late_window_slope": 0.390818833069259,
+        "plateau_msd_R2": 0.09747507814086252,
+        "D_ratio_eq_over_gel": 1489.181081732891,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.156,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 100000000,
+        "late_window_slope": 0.30921410680380396,
+        "plateau_msd_R2": 0.0913399592067296,
+        "D_ratio_eq_over_gel": 1770.0438287210827,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.148,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": true,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 125000000,
+        "late_window_slope": 0.18911689284858962,
+        "plateau_msd_R2": 0.0658837011863078,
+        "D_ratio_eq_over_gel": 3075.0105717423708,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.152,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": true,
+        "criterion_b": true,
+        "criterion_c": true,
+        "ARRESTED": true
+      },
+      {
+        "gelation_steps": 150000000,
+        "late_window_slope": 0.14040460455225692,
+        "plateau_msd_R2": 0.05591320791922879,
+        "D_ratio_eq_over_gel": 4352.206051081475,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.16,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": true,
+        "criterion_b": true,
+        "criterion_c": true,
+        "ARRESTED": true
+      },
+      {
+        "gelation_steps": 175000000,
+        "late_window_slope": 0.21070098022888248,
+        "plateau_msd_R2": 0.06377190984246665,
+        "D_ratio_eq_over_gel": 4459.811018766726,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.156,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": true,
+        "criterion_b": true,
+        "criterion_c": true,
+        "ARRESTED": true
+      },
+      {
+        "gelation_steps": 200000000,
+        "late_window_slope": 0.06466428824921047,
+        "plateau_msd_R2": 0.04192238201046182,
+        "D_ratio_eq_over_gel": 7768.826290287443,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.156,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": true,
+        "criterion_b": true,
+        "criterion_c": true,
+        "ARRESTED": true
+      },
+      {
+        "gelation_steps": 225000000,
+        "late_window_slope": 0.055577739202246915,
+        "plateau_msd_R2": 0.04135424032402269,
+        "D_ratio_eq_over_gel": 8865.650674859695,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.156,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": true,
+        "criterion_b": true,
+        "criterion_c": true,
+        "ARRESTED": true
+      },
+      {
+        "gelation_steps": 250000000,
+        "late_window_slope": 0.11064523151741548,
+        "plateau_msd_R2": 0.0499053052776489,
+        "D_ratio_eq_over_gel": 8179.209614708636,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.16,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": true,
+        "criterion_b": true,
+        "criterion_c": true,
+        "ARRESTED": true
+      },
+      {
+        "gelation_steps": 275000000,
+        "late_window_slope": 0.20875217810123725,
+        "plateau_msd_R2": 0.0631183504145857,
+        "D_ratio_eq_over_gel": 7130.654453256334,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.16,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": true,
+        "criterion_b": true,
+        "criterion_c": true,
+        "ARRESTED": true
+      },
+      {
+        "gelation_steps": 300000000,
+        "late_window_slope": 0.20927443722898167,
+        "plateau_msd_R2": 0.06704603588646957,
+        "D_ratio_eq_over_gel": 7347.931574948625,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.16,
+        "percolates_xyz": [
+          true,
+          true,
+          true
+        ],
+        "criterion_a": true,
+        "criterion_b": true,
+        "criterion_c": true,
+        "ARRESTED": true
+      }
+    ],
+    "arrest_task_test": {
+      "late_window_slope": 0.20927443722898167,
+      "late_window_slope_no_com_removal": 0.9046857105181788,
+      "com_drift_over_window_R": 2.7819943070769497,
+      "window_steps": [
+        225000000,
+        300000000
+      ],
+      "window_n_frames": 7501,
+      "fit_decade_time": [
+        1875.0,
+        18750.0
+      ],
+      "fit_n_points": 25,
+      "n_origins_at_lag_max": 5626,
+      "plateau_msd_R2": 0.06704603588646957,
+      "criterion_a_slope_le_0.35": true,
+      "criterion_b_two_successive": true,
+      "criterion_c_pe_and_nclusters_flat": true,
+      "ARRESTED": true,
+      "slope_trend_over_extensions": [
+        0.911417492212706,
+        0.7200847625841496,
+        0.8851875452769292,
+        0.889619511494064,
+        0.318189357289812,
+        0.4176043063784546,
+        0.6445158398066785,
+        0.5779175878713214,
+        0.390818833069259,
+        0.30921410680380396,
+        0.18911689284858962,
+        0.14040460455225692,
+        0.21070098022888248,
+        0.06466428824921047,
+        0.055577739202246915,
+        0.11064523151741548,
+        0.20875217810123725,
+        0.20927443722898167
+      ],
+      "slope_falling": true,
+      "slope_change_first_to_last": -0.7021430549837243
+    },
+    "arrest_catalogue_test_b": {
+      "D_gel_secant": 5.95964763435285e-07,
+      "D_eq_secant": 0.004379108302802919,
+      "D_ratio_eq_over_gel": 7347.931574948625,
+      "D_ratio_eq_over_gel_from_linear_fit": 16969.88909010114,
+      "potential_energy_flat_over_window": true,
+      "largest_cluster_fraction_flat": true,
+      "satisfied": true
+    },
+    "structural": {
+      "sustained_3d_percolation_10_frames": true,
+      "sustained_3d_percolation_began_at_step": 6260000,
+      "first_step_perc_1d": 390000,
+      "first_step_perc_2d": 390000,
+      "first_step_perc_3d": 6260000,
+      "longest_3d_run_frames": 29375,
+      "percolates_xyz_final_frame": [
+        true,
+        true,
+        true
+      ],
+      "largest_cluster_fraction_final": 1.0,
+      "n_clusters_final": 1,
+      "mean_coordination_final": 6.16,
+      "Z_random_expectation": 0.9261000300968998,
+      "last_quarter_lccf_mean": 1.0,
+      "last_quarter_lccf_std": 0.0,
+      "last_quarter_nclusters_mean": 1.0,
+      "last_quarter_nclusters_std": 0.0,
+      "largest_cluster_fraction_flat": true,
+      "n_clusters_flat": true
+    },
+    "integrity": {
+      "has_nan": false,
+      "n_overlapping_pairs_final": 5,
+      "max_interpenetration_over_run": 0.03024967943425194,
+      "serious_interpenetration": false,
+      "interpenetration_note": "a bonded Morse pair sits at the potential minimum r0 = 2R and rattles about it with rms sqrt(kT/(2 D0 kappa^2)) = 0.0053, so a few pairs per frame fall below the 2R - 0.01 overlap threshold by a few thousandths of R.  That is thermal motion in the bond, not integrator failure; failure would show as interpenetration growing to a sizeable fraction of R.",
+      "kinetic_temperature_mean": 0.09997092467490451,
+      "kT_target": 0.1,
+      "kT_drift_vs_target_fraction": -0.00029075325095495597,
+      "kT_runaway": false
+    },
+    "thermodynamic": {
+      "potential_energy_final": -2873.2730946593238,
+      "potential_energy_trend": "flat",
+      "potential_energy_drift_over_late_window": 4.467866225969604e-06,
+      "pressure_mean": -0.004153084311370048,
+      "tps": 13447.36728364191
+    },
+    "dynamical": {
+      "measurement": "WHOLE RUN, all time origins -- this is what the catalogue standard fig_msd.png plots.  It is NOT the arrest number: averaging over the whole run mixes the fast early aggregation stage into the answer and understates the slowdown.  The arrest number is in evidence[\"arrest_task_test\"], measured on the last quarter only.",
+      "gel_loglog_slope_late": 1.0780075984098887,
+      "gel_regime": "diffusive",
+      "gel_D_effective": 2.3010456018906852e-05,
+      "equilibrium_D": 0.004350454626027479,
+      "D_ratio_gel_over_equilibrium": 0.00528920722014709,
+      "msd_ratio_at_max_common_lag": 0.030566169073514855,
+      "equilibrium_loglog_slope_late": 0.9988725806067236,
+      "equilibrium_regime": "diffusive"
+    },
+    "equilibration_baseline": {
+      "verdict": "EQUILIBRATED",
+      "zero_overlap_window_start_step": 10000,
+      "gel_start_step_used": 110000,
+      "why_later_than_zero_overlap": "overlaps clear at step 1,000 but Z is still 0.56 there; the catalogue also requires Z measurably below the random-placement expectation, which is only true once Z settles at ~0.17",
+      "Z_measured": 0.17215999999999995,
+      "Z_random_expectation": 0.9261000300968998,
+      "largest_cluster_fraction_final": 0.008,
+      "percolates_final_frame": [
+        false,
+        false,
+        false
+      ],
+      "equilibrium_loglog_slope": 0.9988725806067236,
+      "equilibrium_regime": "diffusive",
+      "equilibrium_D": 0.004350454626027479
+    }
+  },
+  "recommended_next_step": "The state point is settled and arrested by the task's own criterion. Repeat with independent seeds and at larger N to bound the finite-size effect (box = 13.8 diameters). D0 is already 20 kT, so raising D0 is NOT the useful lever."
+}

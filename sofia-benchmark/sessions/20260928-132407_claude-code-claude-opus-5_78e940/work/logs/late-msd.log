@@ -1,0 +1,33 @@
+{
+ "com_removed_False": {
+  "gel_late_slope": 1.3383082939398097,
+  "gel_late_D": 0.0010341481024560499,
+  "gel_early_slope": 1.0294291263996747,
+  "gel_early_D": 0.009227018437849418,
+  "equilibrium_slope": 1.0641604528250252,
+  "equilibrium_D": 0.015354804463708252,
+  "D_ratio_equilibrium_over_gel_late": 14.847780919620083,
+  "gel_late_msd_at_window_end": 3.3440167366442983,
+  "equilibrium_msd_at_window_end": 45.32219452409426,
+  "msd_ratio_equilibrium_over_gel_late": 13.553220002593294,
+  "arrest_by_slope": false,
+  "arrest_by_D_ratio": true
+ },
+ "com_removed_True": {
+  "gel_late_slope": 1.3151794304672444,
+  "gel_late_D": 0.0009194498574638692,
+  "gel_early_slope": 1.0319952527061413,
+  "gel_early_D": 0.009212595115490484,
+  "equilibrium_slope": 1.0643866105698672,
+  "equilibrium_D": 0.01533403519360056,
+  "D_ratio_equilibrium_over_gel_late": 16.677402328275555,
+  "gel_late_msd_at_window_end": 3.073968337870129,
+  "equilibrium_msd_at_window_end": 45.30310465233913,
+  "msd_ratio_equilibrium_over_gel_late": 14.737661443750733,
+  "arrest_by_slope": false,
+  "arrest_by_D_ratio": true
+ }
+}
+gel_late: steps 1,420,000-1,920,000, window 500 tau, slope 1.315, D 0.00092, MSD(end) 3.0740
+gel_early: steps 0-500,000, window 500 tau, slope 1.032, D 0.00921, MSD(end) 33.7433
+equilibrium_late: steps 500,000-1,000,000, window 500 tau, slope 1.064, D 0.01533, MSD(end) 45.3031

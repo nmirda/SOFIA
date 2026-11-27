@@ -1,0 +1,21 @@
+[mcp] node=d1002 job=10493326 start=2026-09-21T15:14:31-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/sim-gel-BD.py --input outputs/Equilibrium-final.gsd --frame 0 --out outputs/Gelation-BD.gsd --live-csv outputs/gel-live-percolation.csv --max-steps 30000000 --period 10000 --sustain 10 --kT 0.1 --D0_kT 20.0 --kappa 30 --dt 0.001 --f_contact 100 --reset-timestep --device gpu
+=== BD gelation (attraction ON) ===
+input            : outputs/Equilibrium-final.gsd (frame 0)
+output           : outputs/Gelation-BD.gsd (mode wb)
+max steps        : 30000000, write period 10000
+stopping rule    : 3-D percolation sustained for 10 frames
+kT               : 0.1
+D0               : 2.0 (20.0 kT)
+kappa (alpha)    : 30.0
+dt               : 0.001
+r0 = 2R          : 2.0
+r_cut total      : 3.0
+f_contact        : 100.0
+peak Morse force : 30.0 (vs f_contact 100.0)
+bond cutoff      : 2.1 (contact gap)
+
+starting gelation clock at timestep 0
+[mcp] exit=1 wall_s=2 end=2026-09-21T15:14:43-04:00

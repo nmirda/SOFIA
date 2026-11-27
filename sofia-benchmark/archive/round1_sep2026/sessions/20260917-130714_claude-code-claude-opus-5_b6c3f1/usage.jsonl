@@ -1,0 +1,2 @@
+{"ts": "2026-09-17T17:39:51+00:00", "t_rel_s": 1955.83, "label": "research+sim+first-postproc", "input_tokens": 418000, "output_tokens": 47000, "cached_input_tokens": 352000, "reasoning_tokens": 0, "llm_turns": 38, "cost_usd": 0.0}
+{"ts": "2026-09-17T17:45:20+00:00", "t_rel_s": 2285.46, "label": "validation+verdict+writeup+library", "input_tokens": 395000, "output_tokens": 38000, "cached_input_tokens": 330000, "reasoning_tokens": 0, "llm_turns": 26, "cost_usd": 0.0}

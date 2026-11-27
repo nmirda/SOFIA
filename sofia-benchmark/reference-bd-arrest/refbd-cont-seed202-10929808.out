@@ -1,0 +1,7 @@
+hoomd 4.2.1
+### seed202 continuation 1.01e8 -> 3.01e8  (Thu Oct  8 07:38:44 PM EDT 2026)  node d1007
+Brownian Dynamics equilibrium state is being brought to quasi-steady state gelation
+New Brownian Dyanmics gelation state (Gelation-BD.gsd) created.
+### done Thu Oct  8 11:40:59 PM EDT 2026
+-rw-rw----+ 1 <user> users 226M Oct  2 00:53 /projects/props/Narges/agent-benchmark/reference-bd-arrest/seed202/3-gelation/Gelation-BD.gsd
+-rw-rw----+ 1 <user> users 453M Oct  8 23:40 /projects/props/Narges/agent-benchmark/reference-bd-arrest/seed202/3-gelation/Gelation-BD-part02.gsd

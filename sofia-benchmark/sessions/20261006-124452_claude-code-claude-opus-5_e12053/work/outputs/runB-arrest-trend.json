@@ -1,0 +1,178 @@
+{
+ "slopes": [
+  0.8739496381673666,
+  0.8981546364878087,
+  0.7166119575863715,
+  0.7896341722375608,
+  0.6210088833160354,
+  0.5296280705272223,
+  0.5161244687189228,
+  0.4573430186681151,
+  0.5961684505642378,
+  0.5787134199275895,
+  0.3565108687909069,
+  0.2989884658967427,
+  0.34280002179908453,
+  0.4597123642567557
+ ],
+ "steps": [
+  10000000.0,
+  20000000.0,
+  30000000.0,
+  40000000.0,
+  50000000.0,
+  60000000.0,
+  70000000.0,
+  80000000.0,
+  90000000.0,
+  100000000.0,
+  125000000.0,
+  150000000.0,
+  175000000.0,
+  200000000.0
+ ],
+ "fit_all": {
+  "d_slope_per_decade": -0.4638085243416923,
+  "intercept": 4.1975182604312815,
+  "log10_steps_to_threshold": 8.295488458070635,
+  "steps_to_threshold": 197464240.00735155
+ },
+ "fit_excluding_first": {
+  "d_slope_per_decade": -0.5259534149737286,
+  "intercept": 4.692834106698442,
+  "log10_steps_to_threshold": 8.257069890715258,
+  "steps_to_threshold": 180746497.67150795
+ },
+ "last_five_mean": 0.550876830675181,
+ "last_five_std": 0.17008151675244207,
+ "threshold": 0.35,
+ "displacement": [
+  {
+   "gelation_steps": 10000000,
+   "lag_max_time": 620.0,
+   "plateau_msd_R2": 0.3105672069752694,
+   "rms_displacement_R": 0.5572855703992966,
+   "free_diffusion_msd_R2": 15.946064554059276,
+   "free_diffusion_rms_R": 3.9932523779570053,
+   "slowdown_in_msd": 51.34497202510202
+  },
+  {
+   "gelation_steps": 20000000,
+   "lag_max_time": 1250.0,
+   "plateau_msd_R2": 0.3726233430183688,
+   "rms_displacement_R": 0.6104288189612027,
+   "free_diffusion_msd_R2": 32.149323697700154,
+   "free_diffusion_rms_R": 5.670037362989785,
+   "slowdown_in_msd": 86.27834058188706
+  },
+  {
+   "gelation_steps": 30000000,
+   "lag_max_time": 1870.0,
+   "plateau_msd_R2": 0.23002273726941372,
+   "rms_displacement_R": 0.47960685698748484,
+   "free_diffusion_msd_R2": 48.09538825175943,
+   "free_diffusion_rms_R": 6.935083867680292,
+   "slowdown_in_msd": 209.0897135765661
+  },
+  {
+   "gelation_steps": 40000000,
+   "lag_max_time": 2500.0,
+   "plateau_msd_R2": 0.26272977275668813,
+   "rms_displacement_R": 0.5125717244997895,
+   "free_diffusion_msd_R2": 64.29864739540031,
+   "free_diffusion_rms_R": 8.018643737902334,
+   "slowdown_in_msd": 244.7330073053683
+  },
+  {
+   "gelation_steps": 50000000,
+   "lag_max_time": 3120.0,
+   "plateau_msd_R2": 0.15665625866380953,
+   "rms_displacement_R": 0.3957982550034923,
+   "free_diffusion_msd_R2": 80.24471194945959,
+   "free_diffusion_rms_R": 8.957941278522627,
+   "slowdown_in_msd": 512.2343188449807
+  },
+  {
+   "gelation_steps": 60000000,
+   "lag_max_time": 3750.0,
+   "plateau_msd_R2": 0.1260246800778506,
+   "rms_displacement_R": 0.3549995494051374,
+   "free_diffusion_msd_R2": 96.44797109310046,
+   "free_diffusion_rms_R": 9.820792793512165,
+   "slowdown_in_msd": 765.3101839538145
+  },
+  {
+   "gelation_steps": 70000000,
+   "lag_max_time": 4370.0,
+   "plateau_msd_R2": 0.13141224852418304,
+   "rms_displacement_R": 0.36250827373203914,
+   "free_diffusion_msd_R2": 112.39403564715974,
+   "free_diffusion_rms_R": 10.601605333493591,
+   "slowdown_in_msd": 855.2782325041528
+  },
+  {
+   "gelation_steps": 80000000,
+   "lag_max_time": 5000.0,
+   "plateau_msd_R2": 0.11558388832523966,
+   "rms_displacement_R": 0.3399763055350176,
+   "free_diffusion_msd_R2": 128.59729479080062,
+   "free_diffusion_rms_R": 11.34007472597957,
+   "slowdown_in_msd": 1112.5884122269943
+  },
+  {
+   "gelation_steps": 90000000,
+   "lag_max_time": 5620.0,
+   "plateau_msd_R2": 0.1527685802785547,
+   "rms_displacement_R": 0.3908562143276664,
+   "free_diffusion_msd_R2": 144.5433593448599,
+   "free_diffusion_rms_R": 12.022618655886076,
+   "slowdown_in_msd": 946.1589489232857
+  },
+  {
+   "gelation_steps": 100000000,
+   "lag_max_time": 6250.0,
+   "plateau_msd_R2": 0.14654764718983448,
+   "rms_displacement_R": 0.3828154218286333,
+   "free_diffusion_msd_R2": 160.7466184885008,
+   "free_diffusion_rms_R": 12.67858897860881,
+   "slowdown_in_msd": 1096.889793667402
+  },
+  {
+   "gelation_steps": 125000000,
+   "lag_max_time": 7810.0,
+   "plateau_msd_R2": 0.0862491487486308,
+   "rms_displacement_R": 0.2936820538416176,
+   "free_diffusion_msd_R2": 200.8689744632306,
+   "free_diffusion_rms_R": 14.172825211059035,
+   "slowdown_in_msd": 2328.938631599183
+  },
+  {
+   "gelation_steps": 150000000,
+   "lag_max_time": 9370.0,
+   "plateau_msd_R2": 0.08206642178289447,
+   "rms_displacement_R": 0.2864723752526489,
+   "free_diffusion_msd_R2": 240.99133043796036,
+   "free_diffusion_rms_R": 15.523895465957002,
+   "slowdown_in_msd": 2936.540002627377
+  },
+  {
+   "gelation_steps": 175000000,
+   "lag_max_time": 10930.0,
+   "plateau_msd_R2": 0.09604961226464855,
+   "rms_displacement_R": 0.30991871880325095,
+   "free_diffusion_msd_R2": 281.1136864126902,
+   "free_diffusion_rms_R": 16.766445252726953,
+   "slowdown_in_msd": 2926.755036117467
+  },
+  {
+   "gelation_steps": 200000000,
+   "lag_max_time": 12500.0,
+   "plateau_msd_R2": 0.13337405239428002,
+   "rms_displacement_R": 0.3652041242843241,
+   "free_diffusion_msd_R2": 321.4932369770016,
+   "free_diffusion_rms_R": 17.930232485302625,
+   "slowdown_in_msd": 2410.463138861554
+  }
+ ],
+ "caveat": "the extrapolation is a straight line through six points spanning one decade of run length; it is meant only to say whether the threshold is one decade away or many"
+}

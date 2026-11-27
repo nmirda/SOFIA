@@ -1,0 +1,110 @@
+[
+ {
+  "tag": "pairx_kT1_dpdmorse_s0",
+  "kT": 1.0,
+  "seed": 5000,
+  "pair": "dpdmorse"
+ },
+ {
+  "tag": "pairx_kT1_dpdmorse_s1",
+  "kT": 1.0,
+  "seed": 5097,
+  "pair": "dpdmorse"
+ },
+ {
+  "tag": "pairx_kT1_dpdmorse_s2",
+  "kT": 1.0,
+  "seed": 5194,
+  "pair": "dpdmorse"
+ },
+ {
+  "tag": "pairx_kT1_dpd_s0",
+  "kT": 1.0,
+  "seed": 5000,
+  "pair": "dpd"
+ },
+ {
+  "tag": "pairx_kT1_dpd_s1",
+  "kT": 1.0,
+  "seed": 5097,
+  "pair": "dpd"
+ },
+ {
+  "tag": "pairx_kT1_dpd_s2",
+  "kT": 1.0,
+  "seed": 5194,
+  "pair": "dpd"
+ },
+ {
+  "tag": "pairx_kT0p01_dpdmorse_s0",
+  "kT": 0.01,
+  "seed": 5000,
+  "pair": "dpdmorse"
+ },
+ {
+  "tag": "pairx_kT0p01_dpdmorse_s1",
+  "kT": 0.01,
+  "seed": 5097,
+  "pair": "dpdmorse"
+ },
+ {
+  "tag": "pairx_kT0p01_dpdmorse_s2",
+  "kT": 0.01,
+  "seed": 5194,
+  "pair": "dpdmorse"
+ },
+ {
+  "tag": "pairx_kT0p01_dpd_s0",
+  "kT": 0.01,
+  "seed": 5000,
+  "pair": "dpd"
+ },
+ {
+  "tag": "pairx_kT0p01_dpd_s1",
+  "kT": 0.01,
+  "seed": 5097,
+  "pair": "dpd"
+ },
+ {
+  "tag": "pairx_kT0p01_dpd_s2",
+  "kT": 0.01,
+  "seed": 5194,
+  "pair": "dpd"
+ },
+ {
+  "tag": "pairx_kT0p0001_dpdmorse_s0",
+  "kT": 0.0001,
+  "seed": 5000,
+  "pair": "dpdmorse"
+ },
+ {
+  "tag": "pairx_kT0p0001_dpdmorse_s1",
+  "kT": 0.0001,
+  "seed": 5097,
+  "pair": "dpdmorse"
+ },
+ {
+  "tag": "pairx_kT0p0001_dpdmorse_s2",
+  "kT": 0.0001,
+  "seed": 5194,
+  "pair": "dpdmorse"
+ },
+ {
+  "tag": "pairx_kT0p0001_dpd_s0",
+  "kT": 0.0001,
+  "seed": 5000,
+  "pair": "dpd"
+ },
+ {
+  "tag": "pairx_kT0p0001_dpd_s1",
+  "kT": 0.0001,
+  "seed": 5097,
+  "pair": "dpd"
+ },
+ {
+  "tag": "pairx_kT0p0001_dpd_s2",
+  "kT": 0.0001,
+  "seed": 5194,
+  "pair": "dpd"
+ }
+]

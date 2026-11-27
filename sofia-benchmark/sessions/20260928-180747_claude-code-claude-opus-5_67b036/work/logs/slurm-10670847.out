@@ -1,0 +1,102 @@
+[mcp] node=c0654 job=10670847 start=2026-09-28T18:09:39-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/poresize.py --gsd outputs/Gelation-BD-part00.gsd --colloid-type A --R 1.0 --trials 8000000 --bg-samples 400000 --grids 64 96 128 176 --seed 7 --out outputs/poresize.json --npz outputs/poresize-samples.npz
+[poresize     0.1s] frame 10000 step 100000000: 500 colloids of 500 particles, L=27.564674, phi_colloid=0.100000
+[poresize     0.1s] closest colloid-colloid centre distance 1.984155 (2R = 2.0)
+[poresize     2.9s] void fraction 0.899857 +- 0.000106  (1 - phi = 0.900000, 1.34 sigma)
+[poresize     3.6s] 3209 periodic Voronoi vertices in the void; largest inscribed sphere radius 7.4153
+[poresize     3.7s] grid n=64 h=0.4307 rho=0.3730: 261704 cells
+[poresize    13.1s]     rebuild: 168164 live, d=5.654, candidate 4096/239222
+[poresize    16.7s]     rebuild: 81989 live, d=3.868, candidate 40960/239222
+[poresize    17.7s]     rebuild: 40343 live, d=2.287, candidate 110592/239222
+[poresize    18.0s]     rebuild: 19135 live, d=1.001, candidate 180224/239222
+[poresize    18.1s]     rebuild: 9506 live, d=0.200, candidate 225280/239222
+[poresize    18.1s]     rebuild: 2070 live, d=0.021, candidate 237568/239222
+[poresize    35.4s]   n=64: lower mean 5.3592 median 5.8886 p95 7.4153 | upper mean 6.5987 (32s)
+[poresize    35.6s] grid n=96 h=0.2871 rho=0.2487: 873559 cells
+[poresize    57.6s]     rebuild: 199353 live, d=5.906, candidate 8192/799360
+[poresize    68.8s]     rebuild: 99400 live, d=4.402, candidate 81920/799360
+[poresize    72.7s]     rebuild: 48996 live, d=2.713, candidate 299008/799360
+[poresize    74.0s]     rebuild: 24088 live, d=1.408, candidate 528384/799360
+[poresize    74.5s]     rebuild: 11773 live, d=0.498, candidate 696320/799360
+[poresize    74.7s]     rebuild: 5675 live, d=0.100, candidate 774144/799360
+[poresize    74.7s]     rebuild: 2674 live, d=0.034, candidate 790528/799360
+[poresize    74.7s]     rebuild: 252 live, d=0.002, candidate 798720/799360
+[poresize   118.6s]   n=96: lower mean 5.3812 median 5.9133 p95 7.4153 | upper mean 6.2308 (83s)
+[poresize   119.1s] grid n=128 h=0.2153 rho=0.1865: 2045506 cells
+[poresize   175.3s]     rebuild: 190809 live, d=5.877, candidate 20480/1890645
+[poresize   196.7s]     rebuild: 95190 live, d=4.349, candidate 204800/1890645
+[poresize   205.4s]     rebuild: 47556 live, d=2.667, candidate 724992/1890645
+[poresize   208.2s]     rebuild: 23605 live, d=1.410, candidate 1249280/1890645
+[poresize   209.3s]     rebuild: 11714 live, d=0.546, candidate 1626112/1890645
+[poresize   209.7s]     rebuild: 5831 live, d=0.154, candidate 1802240/1890645
+[poresize   209.8s]     rebuild: 2769 live, d=0.044, candidate 1863680/1890645
+[poresize   209.8s]     rebuild: 1357 live, d=0.017, candidate 1880064/1890645
+[poresize   209.8s]     rebuild: 331 live, d=0.004, candidate 1888256/1890645
+[poresize   304.9s]   n=128: lower mean 5.3953 median 5.9305 p95 7.4153 | upper mean 6.0430 (186s)
+[poresize   306.3s] grid n=176 h=0.1566 rho=0.1356: 5240883 cells
+[poresize   449.4s]     rebuild: 198241 live, d=5.914, candidate 49152/4909913
+[poresize   504.8s]     rebuild: 99119 live, d=4.445, candidate 479232/4909913
+[poresize   526.9s]     rebuild: 49547 live, d=2.790, candidate 1761280/4909913
+[poresize   534.6s]     rebuild: 24636 live, d=1.494, candidate 3149824/4909913
+[poresize   537.3s]     rebuild: 12280 live, d=0.633, candidate 4124672/4909913
+[poresize   538.2s]     rebuild: 5976 live, d=0.226, candidate 4591616/4909913
+[poresize   538.5s]     rebuild: 2952 live, d=0.072, candidate 4796416/4909913
+[poresize   538.6s]     rebuild: 1397 live, d=0.022, candidate 4874240/4909913
+[poresize   538.6s]     rebuild: 568 live, d=0.007, candidate 4898816/4909913
+[poresize   538.6s]     rebuild: 150 live, d=0.002, candidate 4907008/4909913
+[poresize   746.4s]   n=176: lower mean 5.4079 median 5.9305 p95 7.4153 | upper mean 5.8862 (440s)
+[poresize   746.8s] BG - Torquato: min 0.000e+00, violations 0, mean 3.1184
+[poresize   763.2s] cross-check vs 1799917 random void centres: min(BG_grid - BG_random) -0.5123, mean 0.0589, fraction improved by random 0.0844
+[poresize   765.1s] wrote outputs/poresize.json and outputs/poresize-samples.npz
+{
+ "checks": {
+  "void_fraction_sampled": 0.89985725,
+  "void_fraction_standard_error": 0.00010613327684004051,
+  "void_fraction_expected": 0.8999999967501457,
+  "void_fraction_abs_error": 0.0001427467501456947,
+  "void_fraction_error_in_sigma": 1.344976376832654,
+  "void_fraction_ok": true,
+  "bg_ge_torquato_min_difference": 0.0,
+  "bg_ge_torquato_n_violations": 0,
+  "bg_ge_torquato_ok": true,
+  "bg_ge_torquato_mean_gap": 3.118407350421371,
+  "xcheck_n_random_centres": 1799917,
+  "xcheck_n_points": 50000,
+  "xcheck_min_grid_minus_random": -0.5122708809897318,
+  "xcheck_mean_grid_minus_random": 0.05892931091866375,
+  "xcheck_fraction_random_better": 0.08444,
+  "min_colloid_centre_separation": 1.9841549434517796
+ },
+ "torquato": {
+  "mean": 2.2854959105500368,
+  "median": 2.123661879807056,
+  "p95": 4.983158616701255,
+  "max": 7.379772843882618,
+  "min": 1.0220718227316183e-07,
+  "n": 7198858
+ },
+ "bg": {
+  "mean": 5.407916981523256,
+  "median": 5.930505797444029,
+  "p95": 7.415315745703001,
+  "max": 7.415315745703001,
+  "min": 4.847599028856564e-06,
+  "n": 400000
+ },
+ "resolution": {
+  "n_trial_points": 8000000,
+  "n_void_samples_torquato": 7198858,
+  "n_void_samples_bg": 400000,
+  "candidate_grid_spacing_h_final": 0.15661746805364435,
+  "candidate_grid_n_final": 176,
+  "h_in_colloid_radii": 0.15661746805364435,
+  "rho_final": 0.13563470601085378,
+  "mc_se_of_mean_torquato": 0.0005620541658518865,
+  "mc_se_of_mean_bg": 0.0030050080610786313,
+  "note": "two numerical parameters: the Monte-Carlo sample count (both definitions) and the BG candidate-grid spacing h.  The h series is bracketed from below (valid spheres) and above (radii inflated by h*sqrt(3)), so the discretisation error is bounded, not merely extrapolated."
+ },
+ "largest_inscribed_sphere_radius": 7.415315745703001
+}
+[mcp] exit=0 wall_s=768 end=2026-09-28T18:22:38-04:00

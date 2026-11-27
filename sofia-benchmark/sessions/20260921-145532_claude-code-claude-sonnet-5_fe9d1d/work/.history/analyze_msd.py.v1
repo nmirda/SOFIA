@@ -1,0 +1,111 @@
+"""msd analysis for task bd-gel-phi010, both trajectories. Requires the
+postproc-venv (has freud) -- run with:
+  /projects/props/Narges/software/postproc-venv/bin/python3 scripts/analyze_msd.py
+
+Uses freud.msd.MSD(mode='window') which averages over ALL time origins
+(not just frame 0), and unwraps positions with the stored image flags
+(per postprocessing_catalog convention -- frame-to-frame minimum-image
+differencing breaks when a particle moves more than L/2 between saved
+frames).
+"""
+import json
+
+import freud
+import gsd.hoomd
+import numpy as np
+
+FILES = dict(equilibrium="outputs/Equilibrium-BD.gsd", gel="outputs/Gelation-BD.gsd")
+DT = 1.0e-3
+PERIODS = dict(equilibrium=5000, gel=20000)
+
+raw = {}
+for label, path in FILES.items():
+    period = PERIODS[label]
+    positions = []
+    images = []
+    steps = []
+    box = None
+    with gsd.hoomd.open(path, mode="r") as f:
+        for idx in range(len(f)):
+            snap = f[idx]
+            if box is None:
+                Lx, Ly, Lz = snap.configuration.box[:3]
+                box = freud.box.Box(Lx=Lx, Ly=Ly, Lz=Lz)
+            positions.append(np.array(snap.particles.position, dtype=np.float64))
+            img = snap.particles.image
+            if img is None or len(img) == 0:
+                img = np.zeros_like(positions[-1], dtype=np.int32)
+            images.append(np.array(img, dtype=np.float64))
+            steps.append(int(snap.configuration.step))
+
+    positions = np.stack(positions, axis=0)
+    images = np.stack(images, axis=0)
+    steps = np.array(steps)
+    lag_steps = steps - steps[0]
+    lag_time = lag_steps * DT
+
+    msd_calc = freud.msd.MSD(box=box, mode="window")
+    msd_calc.compute(positions=positions, images=images)
+    msd_curve = np.asarray(msd_calc.msd)
+
+    # late-time log-log slope: use the last third of the curve, excluding tau=0
+    n = len(msd_curve)
+    valid = np.arange(1, n)
+    late_start = max(1, int(n * 2 / 3))
+    x = np.log(lag_time[late_start:])
+    y = np.log(np.clip(msd_curve[late_start:], 1e-12, None))
+    if len(x) >= 2 and np.all(np.isfinite(x)) and np.all(np.isfinite(y)):
+        slope_late = float(np.polyfit(x, y, 1)[0])
+    else:
+        slope_late = None
+
+    if slope_late is not None and slope_late >= 0.85:
+        regime = "diffusive"
+    elif slope_late is not None and slope_late <= 0.35:
+        regime = "arrested"
+    elif slope_late is not None:
+        regime = "subdiffusive"
+    else:
+        regime = "unknown"
+
+    D = None
+    if regime == "diffusive":
+        # msd = 6 D t in 3D; fit over the same late window (linear, not log-log)
+        t_lin = lag_time[late_start:]
+        m_lin = msd_curve[late_start:]
+        if len(t_lin) >= 2 and t_lin[-1] > t_lin[0]:
+            D = float(np.polyfit(t_lin, m_lin, 1)[0] / 6.0)
+
+    raw[label] = dict(
+        path=path, lag_time=lag_time.tolist(), msd_curve=msd_curve.tolist(),
+        loglog_slope_late=slope_late, regime=regime, D_or_null=D,
+    )
+
+D_eq = raw["equilibrium"]["D_or_null"]
+if D_eq is None:
+    # equilibrium run should be diffusive; if the fit failed, fall back to a
+    # simple linear fit over the late window regardless of classification
+    eq = raw["equilibrium"]
+    lag = np.array(eq["lag_time"])
+    msdc = np.array(eq["msd_curve"])
+    n = len(msdc)
+    late_start = max(1, int(n * 2 / 3))
+    D_eq = float(np.polyfit(lag[late_start:], msdc[late_start:], 1)[0] / 6.0)
+
+for label in raw:
+    D = raw[label]["D_or_null"]
+    if D is not None and D_eq:
+        raw[label]["D_ratio_vs_equilibrium"] = D / D_eq
+    else:
+        raw[label]["D_ratio_vs_equilibrium"] = None
+    raw[label]["D_equilibrium_reference"] = D_eq
+
+with open("outputs/msd_analysis.json", "w") as fh:
+    json.dump(raw, fh, indent=2)
+
+for label in raw:
+    r = raw[label]
+    print(label, "slope_late=%.3f regime=%s D=%s D_ratio_vs_eq=%s" % (
+        r["loglog_slope_late"] if r["loglog_slope_late"] is not None else float("nan"),
+        r["regime"], r["D_or_null"], r["D_ratio_vs_equilibrium"]))
+print("Wrote outputs/msd_analysis.json")

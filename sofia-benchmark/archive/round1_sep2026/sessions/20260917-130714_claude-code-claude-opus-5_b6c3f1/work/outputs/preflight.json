@@ -1,0 +1,48 @@
+{
+  "analysis": "preflight",
+  "parameters": {
+    "N": 500,
+    "R": 1.0,
+    "phi": 0.1,
+    "kT": 0.1,
+    "D0": 2.0,
+    "D0_in_kT": 20.0,
+    "kappa": 30.0,
+    "r_c_surface_to_surface": 1.0,
+    "r_cut_pair": 3.0,
+    "dt": 0.001,
+    "f_contact": 100.0,
+    "eta0": 1.0,
+    "nlist_buffer": 0.05,
+    "gel_steps": 6000000
+  },
+  "box_L": 27.564674676045307,
+  "box_L_in_diameters": 13.782337338022653,
+  "min_image_ok": true,
+  "min_image_detail": {
+    "L": 27.564674676045307,
+    "required_L_greater_than": 6.1,
+    "margin": 21.464674676045306
+  },
+  "peak_force_vs_f_contact": {
+    "peak_morse_force_kappa_D0_over_2": 30.0,
+    "f_contact": 100.0,
+    "ratio": 0.3,
+    "ok": true,
+    "comment": "contact force dominates the peak attraction, so overlaps are pushed apart rather than fused"
+  },
+  "dt_ok": true,
+  "attraction_range_ok": true,
+  "attraction_range_detail": {
+    "approx_range_3_over_kappa": 0.1,
+    "r_c": 1.0
+  },
+  "scales": {
+    "gamma_stokes": 18.84955592153876,
+    "D_free_kT_over_gamma": 0.005305164769729845,
+    "tau_diffuse_one_radius": 188.49555921538757,
+    "gel_total_time": 6000.0,
+    "gel_time_in_tau_R": 31.83098861837907
+  },
+  "verdict": "ok"
+}

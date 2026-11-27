@@ -1,0 +1,16 @@
+{
+ "session_id": "20260928-180747_claude-code-claude-opus-5_67b036",
+ "agent_name": "claude-code",
+ "model": "claude-opus-5",
+ "task_id": "bd-gel-arrest",
+ "task_prompt": "",
+ "harness": "claude-code",
+ "notes": "CONTINUATION (3rd session record) of 20260928-153313_..._4070c2 -> 20260928-165620_..._8f0355. The MCP server drops the session whenever a long-running run_shell call dies (returncode 255), which happened twice while waiting on a 2h21m GPU job. No work lost. The 1e8-step gelation run COMPLETED; all analysis continues from the files on disk.",
+ "started_at": "2026-09-28T22:07:49+00:00",
+ "cluster": {
+  "host": "<user>@<cluster-host>",
+  "env_script": "/projects/props/Narges/software/hoomd_mod_env.sh",
+  "hoomd_pkg": "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd"
+ },
+ "server_version": "1.0.0"
+}

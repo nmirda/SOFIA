@@ -1,0 +1,16 @@
+{
+ "session_id": "20260921-190007_claude-code-claude-opus-5_78cffe",
+ "agent_name": "claude-code",
+ "model": "claude-opus-5",
+ "task_id": "bd-gel-phi010-figures",
+ "task_prompt": "Figure-quality pass on prior BD gel phi=0.10 work. Do NOT re-run any simulation. Regenerate all six required figures (fig_msd, fig_thermo, fig_structure, fig_clusters, fig_render, fig_percolation) to journal quality in the new session's figures/ directory, reusing existing analysis JSON and trajectories from the prior session at /projects/props/Narges/agent-benchmark/sessions/20260921-145537_claude-code-claude-opus-5_cd0c4b. Use view_figure() on every figure, inspect, and fix: no legend covering data or axis numbers, no overlapping annotations, nothing clipped, every axis labelled with units, no twin y-axes. Then report_usage() and end_session().",
+ "harness": "claude-code",
+ "notes": "Figure-quality-only pass; reuses analysis outputs from session 20260921-145537_claude-code-claude-opus-5_cd0c4b.",
+ "started_at": "2026-09-21T23:00:08+00:00",
+ "cluster": {
+  "host": "<user>@<cluster-host>",
+  "env_script": "/projects/props/Narges/software/hoomd_mod_env.sh",
+  "hoomd_pkg": "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd"
+ },
+ "server_version": "1.0.0"
+}

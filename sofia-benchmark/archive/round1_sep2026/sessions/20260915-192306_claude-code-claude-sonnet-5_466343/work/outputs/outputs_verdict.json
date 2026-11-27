@@ -1,0 +1,33 @@
+{
+  "verdict": "gelled",
+  "evidence": {
+    "box_size_in_particle_diameters": 13.782337338022653,
+    "gsd_health": {
+      "equilibrium": "OK",
+      "gelation": "OK"
+    },
+    "gel_largest_cluster_fraction_final": 0.946,
+    "gel_percolates_xyz": [
+      true,
+      true,
+      true
+    ],
+    "gel_mean_coordination_final": 5.956,
+    "gel_n_overlapping_pairs": 0,
+    "eq_largest_cluster_fraction_final": 0.006,
+    "eq_percolates": false,
+    "eq_n_overlapping_pairs": 0,
+    "gel_loglog_slope_late": 0.8720906707767346,
+    "eq_loglog_slope_late": 1.0162204631775889,
+    "D_ratio_gel_vs_equilibrium": 0.0865118936131081,
+    "gel_potential_energy_trend": "flat",
+    "eq_potential_energy_trend": "flat",
+    "gel_largest_cluster_fraction_plateaued_final_20pct": true,
+    "gel_last_significant_cluster_merge_at_step": 9000000,
+    "gel_coarsens_via_discrete_merge_events": "yes -- stepwise largest_cluster_fraction 0.006->0.10->0.55->0.64->0.66->0.74->0.95, with long flat plateaus between merges (see fig_structure.png)",
+    "criterion_a_met (slope<=0.35)": false,
+    "criterion_b_met (D_ratio<=0.1 & flat PE & plateaued cluster)": true
+  },
+  "recommended_next_step": "D0=20kT is already deep; the levers left are run length (a longer run would confirm whether the rare cluster-merge events seen here have truly stopped, since the last merge was at step 9000000) and phi (to map the gelation boundary at lower/higher volume fraction). Do NOT raise D0 further.",
+  "arrest_criterion_used": "b (D ratio>=10x + settled PE + plateaued largest cluster over final 20% of run)"
+}

@@ -1,0 +1,63 @@
+4.2.1
+Tesla V100-SXM2-32GB
+21:25:38 start 53 proto_kT1.5e-06_N300_dt0.01_s1
+{"kT": 1.5e-06, "seed": 1300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT1.5e-06_N300_dt0.01_s1.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 3.291193723678589, "tps": 30384.112390755698, "hoomd": "4.2.1"}
+kT=1.5e-06 N=300 T=1000 T/tau_s=0.0 kT_err=+0.15% PE/NkT=4.534 D_protocol=5.3626e-06 D_long=5.0733e-06 slope_long=0.98549
+21:25:50 start 54 proto_kT1.5e-06_N300_dt0.01_s2
+{"kT": 1.5e-06, "seed": 2300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT1.5e-06_N300_dt0.01_s2.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 3.2084782123565674, "tps": 31167.423738418303, "hoomd": "4.2.1"}
+kT=1.5e-06 N=300 T=1000 T/tau_s=0.0 kT_err=+0.36% PE/NkT=4.451 D_protocol=5.6741e-06 D_long=5.4948e-06 slope_long=1.0024
+21:26:00 start 55 proto_kT1.5e-06_N300_dt0.01_s3
+{"kT": 1.5e-06, "seed": 3300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT1.5e-06_N300_dt0.01_s3.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 3.012486457824707, "tps": 33195.169970061615, "hoomd": "4.2.1"}
+kT=1.5e-06 N=300 T=1000 T/tau_s=0.0 kT_err=-0.09% PE/NkT=4.539 D_protocol=5.5411e-06 D_long=5.4802e-06 slope_long=1.0185
+21:26:09 start 56 proto_kT1.5e-06_N300_dt0.01_s4
+{"kT": 1.5e-06, "seed": 4300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT1.5e-06_N300_dt0.01_s4.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 3.180995464324951, "tps": 31436.699964368327, "hoomd": "4.2.1"}
+kT=1.5e-06 N=300 T=1000 T/tau_s=0.0 kT_err=+0.89% PE/NkT=4.519 D_protocol=5.9893e-06 D_long=5.3814e-06 slope_long=0.95609
+21:26:18 start 57 proto_kT1.5e-06_N300_dt0.01_s5
+{"kT": 1.5e-06, "seed": 5300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT1.5e-06_N300_dt0.01_s5.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 3.1602978706359863, "tps": 31642.586899530375, "hoomd": "4.2.1"}
+kT=1.5e-06 N=300 T=1000 T/tau_s=0.0 kT_err=+0.62% PE/NkT=4.542 D_protocol=5.9568e-06 D_long=5.6458e-06 slope_long=0.98989
+21:26:27 start 58 proto_kT2.2e-06_N300_dt0.01_s1
+{"kT": 2.2e-06, "seed": 1300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT2.2e-06_N300_dt0.01_s1.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 3.173046827316284, "tps": 31515.45043051839, "hoomd": "4.2.1"}
+kT=2.2e-06 N=300 T=1000 T/tau_s=0.0 kT_err=-0.24% PE/NkT=4.598 D_protocol=8.2866e-06 D_long=6.9189e-06 slope_long=0.90268
+21:26:37 start 59 proto_kT2.2e-06_N300_dt0.01_s2
+{"kT": 2.2e-06, "seed": 2300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT2.2e-06_N300_dt0.01_s2.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 3.011190176010132, "tps": 33209.46009876446, "hoomd": "4.2.1"}
+kT=2.2e-06 N=300 T=1000 T/tau_s=0.0 kT_err=-0.56% PE/NkT=4.586 D_protocol=9.0326e-06 D_long=8.7333e-06 slope_long=1.0032
+21:26:47 start 60 proto_kT2.2e-06_N300_dt0.01_s3
+{"kT": 2.2e-06, "seed": 3300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT2.2e-06_N300_dt0.01_s3.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 2.8848018646240234, "tps": 34664.425736230936, "hoomd": "4.2.1"}
+kT=2.2e-06 N=300 T=1000 T/tau_s=0.0 kT_err=+0.58% PE/NkT=4.566 D_protocol=8.3214e-06 D_long=7.6126e-06 slope_long=0.96332
+21:26:56 start 61 proto_kT2.2e-06_N300_dt0.01_s4
+{"kT": 2.2e-06, "seed": 4300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT2.2e-06_N300_dt0.01_s4.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 2.9206700325012207, "tps": 34238.71881698372, "hoomd": "4.2.1"}
+kT=2.2e-06 N=300 T=1000 T/tau_s=0.0 kT_err=+0.31% PE/NkT=4.474 D_protocol=7.866e-06 D_long=6.9342e-06 slope_long=0.93894
+21:27:04 start 62 proto_kT2.2e-06_N300_dt0.01_s5
+{"kT": 2.2e-06, "seed": 5300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT2.2e-06_N300_dt0.01_s5.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 3.054136037826538, "tps": 32742.48388462897, "hoomd": "4.2.1"}
+kT=2.2e-06 N=300 T=1000 T/tau_s=0.0 kT_err=-0.86% PE/NkT=4.601 D_protocol=8.044e-06 D_long=7.7274e-06 slope_long=0.99826
+21:27:12 start 63 proto_kT3.2e-06_N300_dt0.01_s1
+{"kT": 3.2e-06, "seed": 1300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT3.2e-06_N300_dt0.01_s1.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 3.2062456607818604, "tps": 31189.126030852687, "hoomd": "4.2.1"}
+kT=3.2e-06 N=300 T=1000 T/tau_s=0.0 kT_err=+0.30% PE/NkT=4.460 D_protocol=1.153e-05 D_long=1.0397e-05 slope_long=0.95326
+21:27:20 start 64 proto_kT3.2e-06_N300_dt0.01_s2
+{"kT": 3.2e-06, "seed": 2300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT3.2e-06_N300_dt0.01_s2.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 2.8833088874816895, "tps": 34682.37497347743, "hoomd": "4.2.1"}
+kT=3.2e-06 N=300 T=1000 T/tau_s=0.0 kT_err=-0.41% PE/NkT=4.501 D_protocol=1.1122e-05 D_long=8.7237e-06 slope_long=0.85949
+21:27:28 start 65 proto_kT3.2e-06_N300_dt0.01_s3
+{"kT": 3.2e-06, "seed": 3300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT3.2e-06_N300_dt0.01_s3.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 3.08898663520813, "tps": 32373.07628987595, "hoomd": "4.2.1"}
+kT=3.2e-06 N=300 T=1000 T/tau_s=0.0 kT_err=-0.01% PE/NkT=4.493 D_protocol=1.1173e-05 D_long=8.8956e-06 slope_long=0.8698
+21:27:37 start 66 proto_kT3.2e-06_N300_dt0.01_s4
+{"kT": 3.2e-06, "seed": 4300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT3.2e-06_N300_dt0.01_s4.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 3.0631093978881836, "tps": 32646.564980324747, "hoomd": "4.2.1"}
+kT=3.2e-06 N=300 T=1000 T/tau_s=0.0 kT_err=+0.42% PE/NkT=4.525 D_protocol=1.1924e-05 D_long=1.0956e-05 slope_long=0.96471
+21:27:46 start 67 proto_kT3.2e-06_N300_dt0.01_s5
+{"kT": 3.2e-06, "seed": 5300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT3.2e-06_N300_dt0.01_s5.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 2.932072639465332, "tps": 34105.56704974238, "hoomd": "4.2.1"}
+kT=3.2e-06 N=300 T=1000 T/tau_s=0.0 kT_err=-0.80% PE/NkT=4.555 D_protocol=1.0732e-05 D_long=9.7168e-06 slope_long=0.95405
+21:27:54 start 68 proto_kT4.6e-06_N300_dt0.01_s1
+{"kT": 4.6e-06, "seed": 1300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT4.6e-06_N300_dt0.01_s1.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 2.9095048904418945, "tps": 34370.1089242067, "hoomd": "4.2.1"}
+kT=4.6e-06 N=300 T=1000 T/tau_s=0.0 kT_err=+0.26% PE/NkT=4.562 D_protocol=1.7185e-05 D_long=1.6192e-05 slope_long=0.981
+21:28:02 start 69 proto_kT4.6e-06_N300_dt0.01_s2
+{"kT": 4.6e-06, "seed": 2300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT4.6e-06_N300_dt0.01_s2.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 2.9814445972442627, "tps": 33540.787607601225, "hoomd": "4.2.1"}
+kT=4.6e-06 N=300 T=1000 T/tau_s=0.0 kT_err=+0.83% PE/NkT=4.589 D_protocol=1.5896e-05 D_long=1.3792e-05 slope_long=0.92213
+21:28:11 start 70 proto_kT4.6e-06_N300_dt0.01_s3
+{"kT": 4.6e-06, "seed": 3300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT4.6e-06_N300_dt0.01_s3.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 2.9707794189453125, "tps": 33661.19994041902, "hoomd": "4.2.1"}
+kT=4.6e-06 N=300 T=1000 T/tau_s=0.0 kT_err=-0.26% PE/NkT=4.508 D_protocol=1.6758e-05 D_long=1.4743e-05 slope_long=0.93459
+21:28:19 start 71 proto_kT4.6e-06_N300_dt0.01_s4
+{"kT": 4.6e-06, "seed": 4300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT4.6e-06_N300_dt0.01_s4.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 3.0324909687042236, "tps": 32976.19054170828, "hoomd": "4.2.1"}
+kT=4.6e-06 N=300 T=1000 T/tau_s=0.0 kT_err=-0.01% PE/NkT=4.550 D_protocol=1.7196e-05 D_long=1.6116e-05 slope_long=0.97728
+21:28:28 start 72 proto_kT4.6e-06_N300_dt0.01_s5
+{"kT": 4.6e-06, "seed": 5300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 1000.0, "write_tau": 10.0, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/proto_kT4.6e-06_N300_dt0.01_s5.gsd", "L": 4.641588833612778, "steps": 100000, "wall_s": 2.9074459075927734, "tps": 34394.44900379771, "hoomd": "4.2.1"}
+kT=4.6e-06 N=300 T=1000 T/tau_s=0.0 kT_err=+0.46% PE/NkT=4.525 D_protocol=1.4714e-05 D_long=1.3551e-05 slope_long=0.96851
+21:28:38 bundle done

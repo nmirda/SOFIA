@@ -1,0 +1,23 @@
+[mcp] node=c0622 job=10925841 start=2026-10-08T15:54:26-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/wait_for_equil.py --spec specs/sweep_5.json && python scripts/run_sweep.py --spec specs/sweep_5.json --outdir outputs/sweep --results outputs/sweep_res_5.json
+all 5 equilibrium starts present (waited 0s)
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x14964047c160>
+14 runs queued (shard 0/1)
+[1/14] sw_kT3p16228em06_s0: kT=3.162277660168379e-06 D=1.10008e-05 slope=1.115 kT_meas=3.1386626821745083e-06 (22.1s)
+[2/14] sw_kT5p62341em06_s3: kT=5.623413251903491e-06 D=2.04931e-05 slope=1.127 kT_meas=5.636938305864158e-06 (21.5s)
+[3/14] sw_kT1p77828em05_s1: kT=1.778279410038923e-05 D=5.38105e-05 slope=1.057 kT_meas=1.7673593391452743e-05 (21.5s)
+[4/14] sw_kT3p16228em05_s4: kT=3.1622776601683795e-05 D=9.79558e-05 slope=1.054 kT_meas=3.180297673170945e-05 (21.5s)
+[5/14] sw_kT0p0001_s2: kT=0.0001 D=0.000259268 slope=1.017 kT_meas=0.00010105950689602907 (21.9s)
+[6/14] sw_kT0p000316228_s0: kT=0.00031622776601683794 D=0.000758749 slope=1.049 kT_meas=0.00031664411448056694 (22.0s)
+[7/14] sw_kT0p000562341_s3: kT=0.0005623413251903491 D=0.00118836 slope=1.037 kT_meas=0.0005631118128682695 (22.2s)
+[8/14] sw_kT0p00177828_s1: kT=0.0017782794100389228 D=0.00319072 slope=1.030 kT_meas=0.0018039368726358977 (22.8s)
+[9/14] sw_kT0p00316228_s4: kT=0.0031622776601683794 D=0.00526479 slope=1.040 kT_meas=0.0031522227611279745 (23.3s)
+[10/14] sw_kT0p01_s2: kT=0.01 D=0.0132614 slope=1.038 kT_meas=0.009968735684291533 (25.6s)
+[11/14] sw_kT0p0316228_s0: kT=0.03162277660168379 D=0.0302967 slope=1.004 kT_meas=0.031584333104103544 (27.2s)
+[12/14] sw_kT0p1_s3: kT=0.1 D=0.0689005 slope=1.012 kT_meas=0.09966247863349333 (30.9s)
+[13/14] sw_kT1_s1: kT=1.0 D=0.286418 slope=1.010 kT_meas=1.0058843925881162 (43.2s)
+[14/14] sw_kT3p16228_s4: kT=3.1622776601683795 D=0.550906 slope=1.001 kT_meas=3.2008570799096367 (65.1s)
+all done in 393.0s, 14/14 ok -> outputs/sweep_res_5.json
+[mcp] exit=0 wall_s=396 end=2026-10-08T16:01:13-04:00

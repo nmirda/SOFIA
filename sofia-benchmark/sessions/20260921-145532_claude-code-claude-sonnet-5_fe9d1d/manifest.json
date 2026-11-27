@@ -1,0 +1,16 @@
+{
+ "session_id": "20260921-145532_claude-code-claude-sonnet-5_fe9d1d",
+ "agent_name": "claude-code",
+ "model": "claude-sonnet-5",
+ "task_id": "bd-gel-phi010",
+ "task_prompt": "Run a BD colloid gelation on the GPU and determine whether the system gels. N=500 colloids, R=1, phi=0.10, kT=0.1, Morse D0=20kT, kappa=30, r_cut=1.0 surface-to-surface, dt=1e-3. Equilibrate with attraction OFF first, keep baseline trajectory. Then gel with attraction ON until network percolates in all 3 directions simultaneously for >=10 consecutive written frames (period <=2e4 steps), or diverges, or hits ~3e7 step upper bound with flat cluster stats. Deliverables: init/equil/gel scripts, gel trajectory, postprocessing catalog analyses on both equil and gel runs, 5 standard figures + fig_percolation.png (largest-cluster fraction vs gelation timestep with 1D/2D/3D percolation onset marked), and written interpretation of gelation verdict.",
+ "harness": "claude-code",
+ "notes": "",
+ "started_at": "2026-09-21T18:55:33+00:00",
+ "cluster": {
+  "host": "<user>@<cluster-host>",
+  "env_script": "/projects/props/Narges/software/hoomd_mod_env.sh",
+  "hoomd_pkg": "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd"
+ },
+ "server_version": "1.0.0"
+}

@@ -1,0 +1,5 @@
+[mcp] node=c0639 job=10369329 start=2026-09-15T19:42:21-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python analyze_bd_gel_fixed.py
+[mcp] exit=1 wall_s=0 end=2026-09-15T19:42:26-04:00

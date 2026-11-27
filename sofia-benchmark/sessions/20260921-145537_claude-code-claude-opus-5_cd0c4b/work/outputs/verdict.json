@@ -1,0 +1,79 @@
+{
+  "verdict": "arrested_not_percolating",
+  "arrest_criterion_used": "(b) D reduced >= 10x vs the equilibrium run, with settled potential energy and a flat largest-cluster fraction",
+  "arrested": true,
+  "percolating": false,
+  "sustained_3d_percolation_began_at_step": null,
+  "evidence": {
+    "run_status_from_simulation": "max_steps_reached",
+    "gel_steps_run": 30000000,
+    "max_steps_allowed": 30000000,
+    "box_L": 27.564674377441406,
+    "box_L_in_diameters": 13.782337188720703,
+    "N": 500,
+    "bond_cutoff_contact_gap": 2.1,
+    "structural": {
+      "sustained_3d_percolation_10_frames": false,
+      "sustained_3d_percolation_began_at_step": null,
+      "first_step_perc_1d": 240000,
+      "first_step_perc_2d": 400000,
+      "first_step_perc_3d": null,
+      "longest_3d_run_frames": 0,
+      "percolates_xyz_final_frame": [
+        true,
+        false,
+        true
+      ],
+      "largest_cluster_fraction_final": 1.0,
+      "n_clusters_final": 1,
+      "mean_coordination_final": 6.14,
+      "last_quarter_lccf_mean": 0.9875679999999999,
+      "last_quarter_lccf_std": 0.004415130349151657,
+      "last_quarter_nclusters_mean": 1.888,
+      "last_quarter_nclusters_std": 0.3153664535108324,
+      "largest_cluster_fraction_flat": true,
+      "n_clusters_flat": false
+    },
+    "integrity": {
+      "has_nan": false,
+      "n_overlapping_pairs_final": 8,
+      "max_interpenetration_over_run": 0.026603115389358223,
+      "serious_interpenetration": false,
+      "kinetic_temperature_mean": 0.09999123922209296,
+      "kT_target": 0.1,
+      "kT_drift_vs_target_fraction": -8.760777907040884e-05,
+      "kT_runaway": false
+    },
+    "thermodynamic": {
+      "potential_energy_final": -2869.837012293294,
+      "potential_energy_trend": "flat",
+      "potential_energy_settled": true,
+      "pressure_mean": -0.005663321754550497,
+      "tps": 13569.519582199713
+    },
+    "dynamical": {
+      "gel_loglog_slope_late": 0.742481800504976,
+      "gel_regime": "sub-diffusive",
+      "gel_D_effective": 5.8058617656610915e-05,
+      "equilibrium_D": 0.0044736513039686345,
+      "D_ratio_gel_over_equilibrium": 0.012977904112711323,
+      "msd_ratio_at_max_common_lag": 0.4354907281396941,
+      "equilibrium_loglog_slope_late": 0.9658335190200265,
+      "equilibrium_regime": "diffusive"
+    },
+    "equilibration_baseline": {
+      "verdict": "EQUILIBRATED",
+      "equilibrated_at_step": 5000,
+      "sustained_window_end_step": 50000,
+      "Z_measured": 0.16372,
+      "Z_random_expectation": 0.9261000300968998,
+      "largest_cluster_fraction_final": 0.006,
+      "percolates_final_frame": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  "recommended_next_step": "The dynamics are arrested but the 3-direction winding test was never satisfied. Repeat at larger N (a bigger box in particle diameters -- this one is only 13.8 across, so one coarsening void plane can block a whole direction) and with independent seeds to see how often all three directions close. Raising phi would also help. D0 is already 20 kT, so raising D0 is NOT the lever."
+}

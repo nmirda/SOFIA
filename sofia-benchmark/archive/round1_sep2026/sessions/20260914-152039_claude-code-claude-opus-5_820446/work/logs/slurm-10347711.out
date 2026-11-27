@@ -1,0 +1,43 @@
+[mcp] node=d1022 job=10347711 start=2026-09-14T15:38:40-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python sim-init-BD.py --N 500 --R 1 --phi 0.10 --seed 42 --output_gsd init.gsd && python sim-eq-BD.py --input_gsd init.gsd --output_gsd Equilibrium.gsd --kT 0.1 --R 1 --kappa 30 --r_c 1.0 --f_contact 100 --steps 100000 --period 1000 --dt 0.001 --seed 50 --device gpu && python sim-gel-BD.py --input_gsd Equilibrium.gsd --output_gsd Gel.gsd --kT 0.1 --D0_kT 20 --R 1 --kappa 30 --r_c 1.0 --f_contact 100 --steps 500000 --period 1000 --dt 0.001 --seed 50 --device gpu
+{
+ "stage": "init",
+ "output": "init.gsd",
+ "N": 500,
+ "R": 1.0,
+ "phi_requested": 0.1,
+ "phi_check": 0.1,
+ "box_L": 27.5647,
+ "seed": 42
+}
+{
+ "stage": "equilibrium",
+ "output": "Equilibrium.gsd",
+ "steps": 100000,
+ "period": 1000,
+ "dt": 0.001,
+ "kT": 0.1,
+ "D0_kT": 0.0,
+ "r_cut": 3.0,
+ "bd_alpha": 9.42478,
+ "final_timestep": 100000,
+ "tps": 14817.3
+}
+{
+ "stage": "gelation",
+ "output": "Gel.gsd",
+ "steps": 500000,
+ "period": 1000,
+ "dt": 0.001,
+ "kT": 0.1,
+ "D0_kT": 20.0,
+ "D0_energy_units": 2.0,
+ "kappa": 30.0,
+ "r_cut": 3.0,
+ "f_contact": 100.0,
+ "final_timestep": 600000,
+ "tps": 15853.3
+}
+[mcp] exit=0 wall_s=41 end=2026-09-14T15:39:29-04:00

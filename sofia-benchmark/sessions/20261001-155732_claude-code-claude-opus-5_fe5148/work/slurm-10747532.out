@@ -1,0 +1,5 @@
+[mcp] node=c0652 job=10747532 start=2026-10-01T16:49:00-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: VENV=/projects/props/Narges/software/postproc-venv; export LD_LIBRARY_PATH=/gllibs:/shared/EL9/explorer/miniconda3/25.9.1/miniconda3/lib:/shared/EL9/explorer/OpenMPI/4.1.6/lib:/shared/EL9/explorer/OpenBLAS/0.3.29/lib:/shared/EL9/explorer/cuda/12.1.1/lib64:/home/<user>/lib:/home/<user>/lib:; /bin/python scripts/render_cohort.py
+[mcp] exit=1 wall_s=6 end=2026-10-01T16:49:09-04:00

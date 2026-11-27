@@ -1,0 +1,38 @@
+[
+ {
+  "tag": "long_kT1_s0",
+  "kT": 1.0,
+  "seed": 6000,
+  "steps": 1000000
+ },
+ {
+  "tag": "long_kT1_s2",
+  "kT": 1.0,
+  "seed": 6194,
+  "steps": 1000000
+ },
+ {
+  "tag": "long_kT0p01_s1",
+  "kT": 0.01,
+  "seed": 6097,
+  "steps": 1000000
+ },
+ {
+  "tag": "long_kT0p0001_s0",
+  "kT": 0.0001,
+  "seed": 6000,
+  "steps": 1000000
+ },
+ {
+  "tag": "long_kT0p0001_s2",
+  "kT": 0.0001,
+  "seed": 6194,
+  "steps": 1000000
+ },
+ {
+  "tag": "long_kT1em05_s1",
+  "kT": 1e-05,
+  "seed": 6097,
+  "steps": 1000000
+ }
+]

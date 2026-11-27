@@ -1,0 +1,7 @@
+Finite size at kT=1.2e-3: [(300, '0.0023796'), (600, '0.0024461'), (1200, '0.0024927'), (2400, '0.0025342'), (4800, '0.0025718')] D_inf=0.0026916  N300 deficit=-11.6%
+dt check: {0.005: '0.0023423', 0.02: '0.0023757', 0.01: '0.0023796'}  stock DPD: 0.0023329
+kT err max 0.25%, PE/NkT 4.543 +- 0.002, slopes 0.938-1.040, COM max 9.5e-09
+water      kT(N=300)=0.001159  n=0.995  sim+-0.5%  exp+-0.2%  bracketed=True  N300 deficit~-11.6%  kT(bulk)=0.001024
+ethanol    kT(N=300)=0.0004943  n=0.879  sim+-1.2%  exp+-1.1%  bracketed=True  N300 deficit~-10.6%  kT(bulk)=0.0004353
+n-hexane   kT(N=300)=0.00243  n=0.804  sim+-0.3%  exp+-0.6%  bracketed=True  N300 deficit~-13.1%  kT(bulk)=0.002041
+olive oil  kT(N=300)=3.15e-06  n=1.011  sim+-1.7%  exp+-3.6%  bracketed=True  N300 deficit~-8.8%  kT(bulk)=2.875e-06  spread 1.92e-06-4.58e-06

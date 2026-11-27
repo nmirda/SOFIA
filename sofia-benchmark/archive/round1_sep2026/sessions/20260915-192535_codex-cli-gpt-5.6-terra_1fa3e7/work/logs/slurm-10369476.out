@@ -1,0 +1,27 @@
+[mcp] node=d0113 job=10369476 start=2026-09-15T19:55:32-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python thermo_bd_gel_final.py
+{
+  "equilibrium": {
+    "kinetic_temperature_mean": 0.09657038498286419,
+    "kT_drift_vs_target": -0.03429615017135812,
+    "potential_energy_first_last": [
+      0.0,
+      0.0
+    ],
+    "pressure_mean": 0.0023054481938702288,
+    "tps_mean": 26735.19867723958
+  },
+  "gel": {
+    "kinetic_temperature_mean": 0.09984885401511408,
+    "kT_drift_vs_target": -0.0015114598488592534,
+    "potential_energy_first_last": [
+      -2.874860756075474e-13,
+      -0.2963916242535075
+    ],
+    "pressure_mean": 0.002631484010567929,
+    "tps_mean": 31412.53031307464
+  }
+}
+[mcp] exit=0 wall_s=3 end=2026-09-15T19:55:44-04:00

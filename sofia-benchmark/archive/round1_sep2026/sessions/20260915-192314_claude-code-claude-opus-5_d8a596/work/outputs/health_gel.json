@@ -1,0 +1,34 @@
+{
+ "file": "Gel.gsd",
+ "label": "gel",
+ "n_frames": 501,
+ "first_step": 5000000,
+ "last_step": 10000000,
+ "steps_covered": 5000000,
+ "N": 500,
+ "box_L": [
+  27.5647,
+  27.5647,
+  27.5647
+ ],
+ "has_image_flags": true,
+ "expected_frames": 501,
+ "frames_complete": true,
+ "frames_sampled": [
+  0,
+  45,
+  90,
+  136,
+  181,
+  227,
+  272,
+  318,
+  363,
+  409,
+  454,
+  500
+ ],
+ "frames_with_nan_or_inf": [],
+ "has_nan": false,
+ "verdict": "healthy"
+}

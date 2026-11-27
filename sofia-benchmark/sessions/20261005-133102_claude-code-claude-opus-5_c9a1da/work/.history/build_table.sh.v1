@@ -1,0 +1,60 @@
+#!/bin/bash
+# Rebuild the whole slope-against-steps extension table from whatever is on
+# disk, for BOTH runs, at a fixed list of cumulative gelation step counts.
+#
+# Why rebuild rather than append: every row must use the SAME equilibrium
+# baseline, otherwise the D_eq/D_gel column is not comparable from row to row.
+# The slope column -- the one the stopping condition is actually made of -- does
+# not involve the baseline at all, so an interim table built against a short
+# baseline still carries a correct slope history.
+#
+# Safe to run while the gelation jobs are still in the queue: the gelation
+# script flushes its GSD every 10 written frames, and checkpoints that the
+# trajectory has not reached yet simply fail and are skipped.
+#
+# Usage: bash scripts/build_table.sh [table.json]
+set -uo pipefail
+cd "$(dirname "$0")/.."
+TABLE="${1:-outputs/arrest-table.json}"
+
+# Prefer the long D0=0 baseline; fall back to the short equilibration run so an
+# interim table can still be built before the baseline job finishes.
+if [ -s outputs/RunA-EqBaseline.gsd ]; then EQA=outputs/RunA-EqBaseline.gsd
+else EQA=outputs/RefEquilibrium-BD.gsd; fi
+if [ -s outputs/RunB-EqBaseline.gsd ]; then EQB=outputs/RunB-EqBaseline.gsd
+else EQB=outputs/RunB-Equilibrium.gsd; fi
+echo "run A baseline: $EQA"
+echo "run B baseline: $EQB"
+echo "table         : $TABLE"
+
+GA=$(ls outputs/RunA-Gelation-part*.gsd 2>/dev/null | sort)
+GB=$(ls outputs/RunB-Gelation-part*.gsd 2>/dev/null | sort)
+CA=$(ls outputs/runA-live-part*.csv 2>/dev/null | sort)
+CB=$(ls outputs/runB-live-part*.csv 2>/dev/null | sort)
+echo "run A gsd     : $GA"
+echo "run B gsd     : $GB"
+
+rm -f "$TABLE"
+
+CKA="10000000 25000000 50000000 100000000 150000000 200000000 250000000 300000000"
+CKB="10000000 25000000 50000000 100000000 150000000 200000000"
+
+if [ -n "$GA" ]; then
+  for U in $CKA; do
+    echo "################ run A, up to $U ################"
+    python scripts/arrest_msd.py --run A --gel $GA --eq $EQA --live-csv $CA \
+      --upto "$U" --table "$TABLE" || echo "  (run A checkpoint $U not reached yet -- skipped)"
+  done
+fi
+
+if [ -n "$GB" ]; then
+  for U in $CKB; do
+    echo "################ run B, up to $U ################"
+    python scripts/arrest_msd.py --run B --gel $GB --eq $EQB --live-csv $CB \
+      --upto "$U" --table "$TABLE" || echo "  (run B checkpoint $U not reached yet -- skipped)"
+  done
+fi
+
+echo
+echo "================ FINAL TABLE ================"
+python scripts/show_table.py --table "$TABLE"

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20261001-155732_claude-code-claude-opus-5_fe5148/work/scripts/figures.py", line 454, in <module>
+    main()
+  File "/projects/props/Narges/agent-benchmark/sessions/20261001-155732_claude-code-claude-opus-5_fe5148/work/scripts/figures.py", line 303, in main
+    small_multiples(
+  File "/projects/props/Narges/agent-benchmark/sessions/20261001-155732_claude-code-claude-opus-5_fe5148/work/scripts/figures.py", line 119, in small_multiples
+    ax.plot(x, y, color=col(n), lw=1.6, zorder=3, label=first_label)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/matplotlib/axes/_axes.py", line 1777, in plot
+    lines = [*self._get_lines(self, *args, data=data, **kwargs)]
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/matplotlib/axes/_base.py", line 297, in __call__
+    yield from self._plot_args(
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/matplotlib/axes/_base.py", line 494, in _plot_args
+    raise ValueError(f"x and y must have same first dimension, but "
+ValueError: x and y must have same first dimension, but have shapes (1,) and (151,)

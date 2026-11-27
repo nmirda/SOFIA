@@ -1,0 +1,252 @@
+[mcp] node=d1007 job=10625167 start=2026-09-26T10:00:47-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/sim-gel-DPD.py --input outputs/Equilibrium-DPD.gsd --input-frame 13 --reset-timestep --steps 60000000 --wall-seconds 17400 --period 10000 --D0-kT 20.0 --kappa 30.0 --f-contact 100.0 --nlist tree --device gpu
+part 0: started from outputs/Equilibrium-DPD.gsd frame 13 at timestep 0
+--- DPDMorse parameters actually set ---
+    kT = <hoomd.variant.Constant object at 0x14774a17c2c0>
+    ('A', 'A'): r_cut(centre-centre) = 1.0
+         A0=2.5, D0=0.0, a1=0.0, a2=0.0, alpha=30.0, eta=0.0, f_contact=0.0, gamma=4.5, r0=0.0, rcut=1.0, scaled_D0=False, sys_kT=0.1
+    ('A', 'B'): r_cut(centre-centre) = 1.2599210498948732
+         A0=1.9842513149602492, D0=0.0, a1=0.0, a2=0.0, alpha=30.0, eta=0.0, f_contact=0.0, gamma=4.5, r0=0.0, rcut=0.2599210498948732, scaled_D0=False, sys_kT=0.1
+    ('B', 'B'): r_cut(centre-centre) = 3.0
+         A0=0.0, D0=2.0, a1=0.0, a2=0.0, alpha=30.0, eta=0.3, f_contact=100.0, gamma=4.5, r0=0.0, rcut=1.0, scaled_D0=False, sys_kT=0.1
+N_total=57048  N_colloid=500  N_solvent=56548  L=[27.56467438 27.56467438 27.56467438]  D0=2.0 (20.0 kT)  period=10000
+step      10000  nclust= 481 lccf=0.004 Z=0.076  perc=0d consec=0  ov=0 kT(col)=0.0960 PE=24155.4 tps=5053
+step      20000  nclust= 415 lccf=0.008 Z=0.340  perc=0d consec=0  ov=0 kT(col)=0.0996 PE=24062.0 tps=6194
+step      30000  nclust= 367 lccf=0.010 Z=0.536  perc=0d consec=0  ov=0 kT(col)=0.0893 PE=23948.4 tps=6119
+step      40000  nclust= 314 lccf=0.016 Z=0.760  perc=0d consec=0  ov=0 kT(col)=0.0932 PE=23863.4 tps=6086
+step      50000  nclust= 258 lccf=0.020 Z=0.996  perc=0d consec=0  ov=0 kT(col)=0.0924 PE=23767.7 tps=6134
+step      60000  nclust= 219 lccf=0.026 Z=1.236  perc=0d consec=0  ov=0 kT(col)=0.0951 PE=23626.3 tps=6108
+step      70000  nclust= 195 lccf=0.038 Z=1.384  perc=0d consec=0  ov=0 kT(col)=0.1015 PE=23569.4 tps=6097
+step      80000  nclust= 174 lccf=0.038 Z=1.548  perc=0d consec=0  ov=0 kT(col)=0.0946 PE=23519.7 tps=6097
+step      90000  nclust= 155 lccf=0.046 Z=1.700  perc=0d consec=0  ov=0 kT(col)=0.1012 PE=23407.6 tps=6091
+step     100000  nclust= 142 lccf=0.046 Z=1.868  perc=0d consec=0  ov=0 kT(col)=0.0990 PE=23397.7 tps=6061
+step     110000  nclust= 133 lccf=0.058 Z=1.968  perc=0d consec=0  ov=0 kT(col)=0.0944 PE=23375.8 tps=6051
+step     120000  nclust= 127 lccf=0.098 Z=2.032  perc=0d consec=0  ov=0 kT(col)=0.0928 PE=23313.4 tps=6045
+step     130000  nclust= 111 lccf=0.122 Z=2.148  perc=0d consec=0  ov=0 kT(col)=0.0992 PE=23276.0 tps=6059
+step     140000  nclust= 102 lccf=0.124 Z=2.268  perc=0d consec=0  ov=0 kT(col)=0.0967 PE=23193.4 tps=6065
+step     150000  nclust=  95 lccf=0.124 Z=2.368  perc=0d consec=0  ov=0 kT(col)=0.0965 PE=23196.9 tps=6027
+step     160000  nclust=  84 lccf=0.156 Z=2.512  perc=0d consec=0  ov=0 kT(col)=0.0924 PE=23098.7 tps=6036
+step     170000  nclust=  77 lccf=0.160 Z=2.644  perc=0d consec=0  ov=0 kT(col)=0.0972 PE=23045.4 tps=6054
+step     180000  nclust=  69 lccf=0.160 Z=2.756  perc=0d consec=0  ov=0 kT(col)=0.1001 PE=23000.2 tps=6040
+step     190000  nclust=  66 lccf=0.160 Z=2.840  perc=0d consec=0  ov=0 kT(col)=0.0947 PE=22922.8 tps=6030
+step     200000  nclust=  65 lccf=0.160 Z=2.956  perc=0d consec=0  ov=0 kT(col)=0.0945 PE=22886.2 tps=6069
+step     210000  nclust=  61 lccf=0.228 Z=3.060  perc=0d consec=0  ov=0 kT(col)=0.1004 PE=22848.3 tps=6071
+step     220000  nclust=  59 lccf=0.228 Z=3.148  perc=0d consec=0  ov=0 kT(col)=0.1026 PE=22844.7 tps=6043
+step     230000  nclust=  58 lccf=0.228 Z=3.212  perc=0d consec=0  ov=0 kT(col)=0.0888 PE=22800.8 tps=6061
+step     240000  nclust=  52 lccf=0.228 Z=3.328  perc=0d consec=0  ov=0 kT(col)=0.1028 PE=22747.2 tps=6043
+step     250000  nclust=  51 lccf=0.240 Z=3.356  perc=0d consec=0  ov=0 kT(col)=0.0947 PE=22739.7 tps=6045
+step     260000  nclust=  48 lccf=0.248 Z=3.428  perc=0d consec=0  ov=0 kT(col)=0.1019 PE=22685.3 tps=6070
+step     270000  nclust=  45 lccf=0.274 Z=3.492  perc=0d consec=0  ov=0 kT(col)=0.1025 PE=22659.3 tps=6058
+step     280000  nclust=  44 lccf=0.274 Z=3.592  perc=0d consec=0  ov=0 kT(col)=0.0981 PE=22593.0 tps=6086
+step     290000  nclust=  42 lccf=0.312 Z=3.652  perc=0d consec=0  ov=0 kT(col)=0.0880 PE=22596.5 tps=6051
+step     300000  nclust=  42 lccf=0.312 Z=3.728  perc=0d consec=0  ov=0 kT(col)=0.1044 PE=22574.5 tps=6062
+step     310000  nclust=  42 lccf=0.312 Z=3.808  perc=0d consec=0  ov=0 kT(col)=0.0948 PE=22537.8 tps=6045
+step     320000  nclust=  40 lccf=0.568 Z=3.892  perc=0d consec=0  ov=0 kT(col)=0.0994 PE=22505.1 tps=5412
+step     330000  nclust=  39 lccf=0.568 Z=3.972  perc=0d consec=0  ov=0 kT(col)=0.0962 PE=22445.7 tps=6029
+step     340000  nclust=  37 lccf=0.632 Z=4.052  perc=0d consec=0  ov=0 kT(col)=0.0969 PE=22471.6 tps=6032
+step     350000  nclust=  34 lccf=0.640 Z=4.148  perc=1dx consec=0  ov=0 kT(col)=0.1018 PE=22371.7 tps=6047
+step     360000  nclust=  30 lccf=0.646 Z=4.256  perc=1dx consec=0  ov=0 kT(col)=0.0955 PE=22379.2 tps=5995
+step     370000  nclust=  30 lccf=0.646 Z=4.304  perc=1dx consec=0  ov=0 kT(col)=0.0943 PE=22367.1 tps=6000
+step     380000  nclust=  29 lccf=0.652 Z=4.352  perc=1dx consec=0  ov=0 kT(col)=0.0977 PE=22302.5 tps=6010
+step     390000  nclust=  29 lccf=0.652 Z=4.416  perc=1dx consec=0  ov=0 kT(col)=0.0948 PE=22304.7 tps=5995
+step     400000  nclust=  29 lccf=0.652 Z=4.456  perc=1dx consec=0  ov=0 kT(col)=0.0959 PE=22242.6 tps=5986
+step     410000  nclust=  29 lccf=0.652 Z=4.516  perc=1dx consec=0  ov=0 kT(col)=0.0976 PE=22185.5 tps=5989
+step     420000  nclust=  29 lccf=0.652 Z=4.556  perc=1dx consec=0  ov=0 kT(col)=0.1013 PE=22206.8 tps=5957
+step     430000  nclust=  27 lccf=0.652 Z=4.620  perc=1dx consec=0  ov=0 kT(col)=0.1041 PE=22172.3 tps=5967
+step     440000  nclust=  25 lccf=0.652 Z=4.640  perc=1dx consec=0  ov=0 kT(col)=0.0948 PE=22187.1 tps=5967
+step     450000  nclust=  25 lccf=0.652 Z=4.688  perc=1dx consec=0  ov=0 kT(col)=0.1012 PE=22095.7 tps=5970
+step     460000  nclust=  24 lccf=0.652 Z=4.744  perc=1dx consec=0  ov=0 kT(col)=0.1000 PE=22105.0 tps=6006
+step     470000  nclust=  22 lccf=0.654 Z=4.784  perc=1dx consec=0  ov=0 kT(col)=0.1060 PE=22101.9 tps=6021
+step     480000  nclust=  20 lccf=0.674 Z=4.812  perc=1dx consec=0  ov=0 kT(col)=0.0939 PE=22069.5 tps=5986
+step     490000  nclust=  20 lccf=0.674 Z=4.880  perc=1dx consec=0  ov=0 kT(col)=0.1023 PE=22066.6 tps=5989
+step     500000  nclust=  18 lccf=0.686 Z=4.916  perc=1dx consec=0  ov=0 kT(col)=0.1015 PE=22077.6 tps=5953
+step     510000  nclust=  17 lccf=0.688 Z=4.936  perc=1dx consec=0  ov=0 kT(col)=0.0986 PE=22069.0 tps=6009
+step     520000  nclust=  17 lccf=0.688 Z=4.968  perc=1dx consec=0  ov=0 kT(col)=0.0931 PE=22012.0 tps=5987
+step     530000  nclust=  15 lccf=0.700 Z=5.000  perc=1dx consec=0  ov=0 kT(col)=0.0980 PE=22058.1 tps=5999
+step     540000  nclust=  15 lccf=0.700 Z=5.040  perc=1dx consec=0  ov=0 kT(col)=0.0982 PE=22026.6 tps=5980
+step     550000  nclust=  15 lccf=0.700 Z=5.056  perc=1dx consec=0  ov=0 kT(col)=0.1053 PE=21958.0 tps=5991
+step     560000  nclust=  15 lccf=0.700 Z=5.092  perc=1dx consec=0  ov=0 kT(col)=0.1012 PE=22012.0 tps=6000
+step     570000  nclust=  15 lccf=0.700 Z=5.120  perc=1dx consec=0  ov=0 kT(col)=0.0987 PE=21917.8 tps=5992
+step     580000  nclust=  14 lccf=0.700 Z=5.140  perc=1dx consec=0  ov=0 kT(col)=0.1036 PE=21956.1 tps=6014
+step     590000  nclust=  14 lccf=0.700 Z=5.172  perc=1dx consec=0  ov=0 kT(col)=0.0936 PE=21925.3 tps=5990
+step     600000  nclust=  13 lccf=0.716 Z=5.192  perc=1dx consec=0  ov=0 kT(col)=0.0962 PE=21876.3 tps=6016
+step     610000  nclust=  13 lccf=0.716 Z=5.228  perc=1dx consec=0  ov=0 kT(col)=0.1040 PE=21822.8 tps=6006
+step     620000  nclust=  12 lccf=0.718 Z=5.256  perc=1dx consec=0  ov=0 kT(col)=0.1007 PE=21906.1 tps=5986
+step     630000  nclust=  12 lccf=0.718 Z=5.272  perc=1dx consec=0  ov=0 kT(col)=0.1019 PE=21919.3 tps=5994
+step     640000  nclust=  12 lccf=0.718 Z=5.280  perc=1dx consec=0  ov=0 kT(col)=0.1002 PE=21874.3 tps=6004
+step     650000  nclust=  11 lccf=0.722 Z=5.300  perc=1dx consec=0  ov=0 kT(col)=0.1086 PE=21913.6 tps=5429
+step     660000  nclust=  11 lccf=0.722 Z=5.324  perc=1dx consec=0  ov=0 kT(col)=0.1020 PE=21928.7 tps=5989
+step     670000  nclust=  11 lccf=0.722 Z=5.368  perc=1dx consec=0  ov=0 kT(col)=0.0994 PE=21869.4 tps=5969
+step     680000  nclust=  11 lccf=0.722 Z=5.388  perc=1dx consec=0  ov=0 kT(col)=0.0986 PE=21791.0 tps=5977
+step     690000  nclust=  11 lccf=0.722 Z=5.404  perc=1dx consec=0  ov=0 kT(col)=0.1010 PE=21801.3 tps=5980
+step     700000  nclust=  11 lccf=0.722 Z=5.408  perc=1dx consec=0  ov=0 kT(col)=0.0955 PE=21848.5 tps=5972
+step     710000  nclust=  11 lccf=0.722 Z=5.424  perc=1dx consec=0  ov=0 kT(col)=0.0914 PE=21814.4 tps=5976
+step     720000  nclust=  11 lccf=0.722 Z=5.448  perc=1dx consec=0  ov=0 kT(col)=0.0977 PE=21840.4 tps=5990
+step     730000  nclust=  11 lccf=0.722 Z=5.472  perc=1dx consec=0  ov=0 kT(col)=0.0936 PE=21775.8 tps=5998
+step     740000  nclust=  10 lccf=0.740 Z=5.492  perc=1dx consec=0  ov=0 kT(col)=0.1035 PE=21785.0 tps=5985
+step     750000  nclust=  10 lccf=0.740 Z=5.524  perc=1dx consec=0  ov=0 kT(col)=0.0972 PE=21778.4 tps=6030
+step     760000  nclust=   9 lccf=0.750 Z=5.548  perc=1dx consec=0  ov=0 kT(col)=0.1003 PE=21801.1 tps=5985
+step     770000  nclust=   9 lccf=0.750 Z=5.560  perc=1dx consec=0  ov=0 kT(col)=0.1011 PE=21730.8 tps=6016
+step     780000  nclust=   8 lccf=0.750 Z=5.584  perc=1dx consec=0  ov=0 kT(col)=0.0965 PE=21707.1 tps=6002
+step     790000  nclust=   8 lccf=0.750 Z=5.596  perc=1dx consec=0  ov=0 kT(col)=0.1019 PE=21777.9 tps=5998
+step     800000  nclust=   8 lccf=0.750 Z=5.616  perc=1dx consec=0  ov=0 kT(col)=0.0977 PE=21758.8 tps=5955
+step     810000  nclust=   8 lccf=0.750 Z=5.620  perc=1dx consec=0  ov=0 kT(col)=0.1000 PE=21748.5 tps=5977
+step     820000  nclust=   8 lccf=0.750 Z=5.636  perc=1dx consec=0  ov=0 kT(col)=0.0969 PE=21750.9 tps=5968
+step     830000  nclust=   8 lccf=0.750 Z=5.640  perc=1dx consec=0  ov=0 kT(col)=0.0977 PE=21733.2 tps=5972
+step     840000  nclust=   8 lccf=0.750 Z=5.656  perc=1dx consec=0  ov=0 kT(col)=0.0993 PE=21716.8 tps=5955
+step     850000  nclust=   8 lccf=0.750 Z=5.652  perc=1dx consec=0  ov=0 kT(col)=0.0930 PE=21780.1 tps=5951
+step     860000  nclust=   8 lccf=0.750 Z=5.660  perc=1dx consec=0  ov=0 kT(col)=0.0984 PE=21738.0 tps=5959
+step     870000  nclust=   7 lccf=0.750 Z=5.664  perc=1dx consec=0  ov=0 kT(col)=0.1045 PE=21747.9 tps=5976
+step     880000  nclust=   7 lccf=0.750 Z=5.664  perc=1dx consec=0  ov=0 kT(col)=0.0977 PE=21747.5 tps=5919
+step     890000  nclust=   7 lccf=0.750 Z=5.668  perc=1dx consec=0  ov=0 kT(col)=0.1054 PE=21685.3 tps=5947
+step     900000  nclust=   7 lccf=0.750 Z=5.676  perc=1dx consec=0  ov=0 kT(col)=0.0909 PE=21718.4 tps=5907
+step     910000  nclust=   7 lccf=0.750 Z=5.676  perc=1dx consec=0  ov=0 kT(col)=0.1018 PE=21697.8 tps=5959
+step     920000  nclust=   7 lccf=0.750 Z=5.692  perc=1dx consec=0  ov=0 kT(col)=0.0950 PE=21733.1 tps=5937
+step     930000  nclust=   7 lccf=0.750 Z=5.696  perc=1dx consec=0  ov=0 kT(col)=0.1005 PE=21725.6 tps=5970
+step     940000  nclust=   7 lccf=0.750 Z=5.700  perc=1dx consec=0  ov=0 kT(col)=0.0962 PE=21665.3 tps=5965
+step     950000  nclust=   6 lccf=0.826 Z=5.704  perc=1dx consec=0  ov=0 kT(col)=0.1011 PE=21711.0 tps=5936
+step     960000  nclust=   6 lccf=0.826 Z=5.720  perc=1dx consec=0  ov=0 kT(col)=0.0942 PE=21735.2 tps=5955
+step     970000  nclust=   6 lccf=0.826 Z=5.720  perc=1dx consec=0  ov=0 kT(col)=0.0987 PE=21717.4 tps=5958
+step     980000  nclust=   6 lccf=0.826 Z=5.728  perc=1dx consec=0  ov=0 kT(col)=0.0976 PE=21642.4 tps=5119
+step     990000  nclust=   6 lccf=0.826 Z=5.736  perc=1dx consec=0  ov=0 kT(col)=0.1019 PE=21683.3 tps=5918
+step    1000000  nclust=   6 lccf=0.826 Z=5.736  perc=1dx consec=0  ov=0 kT(col)=0.1098 PE=21706.8 tps=5919
+step    1010000  nclust=   6 lccf=0.826 Z=5.740  perc=1dx consec=0  ov=0 kT(col)=0.0991 PE=21716.6 tps=5859
+step    1020000  nclust=   6 lccf=0.826 Z=5.756  perc=1dx consec=0  ov=0 kT(col)=0.0978 PE=21666.2 tps=5882
+step    1030000  nclust=   6 lccf=0.826 Z=5.756  perc=1dx consec=0  ov=0 kT(col)=0.1010 PE=21665.3 tps=5894
+step    1040000  nclust=   6 lccf=0.826 Z=5.756  perc=1dx consec=0  ov=0 kT(col)=0.1003 PE=21679.2 tps=5873
+step    1050000  nclust=   6 lccf=0.826 Z=5.764  perc=1dx consec=0  ov=0 kT(col)=0.0967 PE=21675.9 tps=5886
+step    1060000  nclust=   5 lccf=0.828 Z=5.768  perc=1dx consec=0  ov=0 kT(col)=0.0992 PE=21697.7 tps=5889
+step    1070000  nclust=   5 lccf=0.828 Z=5.780  perc=1dx consec=0  ov=0 kT(col)=0.0961 PE=21728.6 tps=5927
+step    1080000  nclust=   5 lccf=0.828 Z=5.788  perc=1dx consec=0  ov=0 kT(col)=0.1028 PE=21664.8 tps=5979
+step    1090000  nclust=   5 lccf=0.828 Z=5.800  perc=1dx consec=0  ov=0 kT(col)=0.0997 PE=21693.9 tps=5976
+step    1100000  nclust=   4 lccf=0.974 Z=5.796  perc=1dx consec=0  ov=0 kT(col)=0.0965 PE=21694.7 tps=5978
+step    1110000  nclust=   4 lccf=0.974 Z=5.804  perc=1dx consec=0  ov=0 kT(col)=0.1019 PE=21675.0 tps=5926
+step    1120000  nclust=   4 lccf=0.974 Z=5.808  perc=1dx consec=0  ov=0 kT(col)=0.0950 PE=21654.1 tps=5914
+step    1130000  nclust=   4 lccf=0.974 Z=5.804  perc=1dx consec=0  ov=0 kT(col)=0.0990 PE=21682.3 tps=5945
+step    1140000  nclust=   4 lccf=0.974 Z=5.812  perc=1dx consec=0  ov=0 kT(col)=0.0939 PE=21632.2 tps=5949
+step    1150000  nclust=   4 lccf=0.974 Z=5.816  perc=1dx consec=0  ov=0 kT(col)=0.1021 PE=21621.4 tps=5964
+step    1160000  nclust=   4 lccf=0.974 Z=5.824  perc=1dx consec=0  ov=0 kT(col)=0.1021 PE=21587.0 tps=5937
+step    1170000  nclust=   4 lccf=0.974 Z=5.824  perc=1dx consec=0  ov=0 kT(col)=0.0975 PE=21621.7 tps=5993
+step    1180000  nclust=   4 lccf=0.974 Z=5.840  perc=1dx consec=0  ov=0 kT(col)=0.1019 PE=21678.9 tps=5950
+step    1190000  nclust=   4 lccf=0.974 Z=5.836  perc=1dx consec=0  ov=0 kT(col)=0.0944 PE=21627.4 tps=5974
+step    1200000  nclust=   4 lccf=0.974 Z=5.848  perc=1dx consec=0  ov=0 kT(col)=0.1000 PE=21612.7 tps=5948
+step    1210000  nclust=   4 lccf=0.974 Z=5.860  perc=1dx consec=0  ov=0 kT(col)=0.1079 PE=21610.4 tps=5949
+step    1220000  nclust=   4 lccf=0.974 Z=5.868  perc=1dx consec=0  ov=0 kT(col)=0.1068 PE=21602.0 tps=5945
+step    1230000  nclust=   4 lccf=0.974 Z=5.864  perc=1dx consec=0  ov=0 kT(col)=0.1015 PE=21647.0 tps=5929
+step    1240000  nclust=   4 lccf=0.974 Z=5.872  perc=1dx consec=0  ov=0 kT(col)=0.0972 PE=21633.9 tps=5956
+step    1250000  nclust=   4 lccf=0.974 Z=5.880  perc=1dx consec=0  ov=0 kT(col)=0.1007 PE=21654.6 tps=5963
+step    1260000  nclust=   4 lccf=0.974 Z=5.876  perc=1dx consec=0  ov=0 kT(col)=0.1027 PE=21590.6 tps=5939
+step    1270000  nclust=   4 lccf=0.974 Z=5.872  perc=1dx consec=0  ov=0 kT(col)=0.1024 PE=21664.7 tps=5983
+step    1280000  nclust=   4 lccf=0.974 Z=5.872  perc=1dx consec=0  ov=0 kT(col)=0.0940 PE=21669.3 tps=6000
+step    1290000  nclust=   4 lccf=0.974 Z=5.872  perc=1dx consec=0  ov=0 kT(col)=0.0973 PE=21617.8 tps=5955
+step    1300000  nclust=   3 lccf=0.984 Z=5.884  perc=1dx consec=0  ov=0 kT(col)=0.1013 PE=21624.2 tps=5952
+step    1310000  nclust=   3 lccf=0.984 Z=5.892  perc=1dx consec=0  ov=0 kT(col)=0.0915 PE=21624.3 tps=5413
+step    1320000  nclust=   3 lccf=0.984 Z=5.892  perc=1dx consec=0  ov=0 kT(col)=0.1024 PE=21635.7 tps=5969
+step    1330000  nclust=   3 lccf=0.984 Z=5.892  perc=1dx consec=0  ov=0 kT(col)=0.0979 PE=21619.0 tps=5945
+step    1340000  nclust=   3 lccf=0.984 Z=5.896  perc=1dx consec=0  ov=0 kT(col)=0.0995 PE=21643.0 tps=6001
+step    1350000  nclust=   3 lccf=0.984 Z=5.896  perc=1dx consec=0  ov=0 kT(col)=0.0952 PE=21652.5 tps=5951
+step    1360000  nclust=   3 lccf=0.984 Z=5.924  perc=1dx consec=0  ov=0 kT(col)=0.0941 PE=21620.1 tps=5920
+step    1370000  nclust=   3 lccf=0.984 Z=5.920  perc=1dx consec=0  ov=0 kT(col)=0.1015 PE=21580.6 tps=5923
+step    1380000  nclust=   3 lccf=0.984 Z=5.924  perc=1dx consec=0  ov=0 kT(col)=0.1011 PE=21571.6 tps=5920
+step    1390000  nclust=   3 lccf=0.984 Z=5.928  perc=1dx consec=0  ov=0 kT(col)=0.1018 PE=21599.0 tps=5935
+step    1400000  nclust=   3 lccf=0.984 Z=5.932  perc=1dx consec=0  ov=0 kT(col)=0.0982 PE=21607.6 tps=5932
+step    1410000  nclust=   3 lccf=0.984 Z=5.932  perc=1dx consec=0  ov=0 kT(col)=0.1008 PE=21630.9 tps=5905
+step    1420000  nclust=   3 lccf=0.984 Z=5.932  perc=1dx consec=0  ov=0 kT(col)=0.0995 PE=21565.7 tps=5947
+step    1430000  nclust=   3 lccf=0.984 Z=5.940  perc=1dx consec=0  ov=0 kT(col)=0.1032 PE=21612.3 tps=5937
+step    1440000  nclust=   3 lccf=0.984 Z=5.944  perc=1dx consec=0  ov=0 kT(col)=0.0945 PE=21653.2 tps=5945
+step    1450000  nclust=   3 lccf=0.984 Z=5.932  perc=1dx consec=0  ov=0 kT(col)=0.0966 PE=21596.3 tps=5946
+step    1460000  nclust=   2 lccf=0.996 Z=5.940  perc=1dx consec=0  ov=0 kT(col)=0.1017 PE=21587.8 tps=5980
+step    1470000  nclust=   2 lccf=0.996 Z=5.952  perc=1dx consec=0  ov=0 kT(col)=0.1007 PE=21591.8 tps=6008
+step    1480000  nclust=   2 lccf=0.996 Z=5.952  perc=1dx consec=0  ov=0 kT(col)=0.0975 PE=21600.7 tps=5994
+step    1490000  nclust=   2 lccf=0.996 Z=5.980  perc=1dx consec=0  ov=0 kT(col)=0.0951 PE=21564.5 tps=5972
+step    1500000  nclust=   1 lccf=1.000 Z=5.984  perc=1dx consec=0  ov=0 kT(col)=0.1020 PE=21566.0 tps=5909
+step    1510000  nclust=   1 lccf=1.000 Z=5.976  perc=1dx consec=0  ov=0 kT(col)=0.1050 PE=21570.4 tps=5913
+step    1520000  nclust=   1 lccf=1.000 Z=5.976  perc=1dx consec=0  ov=0 kT(col)=0.0945 PE=21531.4 tps=5880
+step    1530000  nclust=   1 lccf=1.000 Z=5.984  perc=1dx consec=0  ov=0 kT(col)=0.0974 PE=21552.7 tps=5914
+step    1540000  nclust=   1 lccf=1.000 Z=5.984  perc=1dx consec=0  ov=0 kT(col)=0.1004 PE=21626.9 tps=5951
+step    1550000  nclust=   1 lccf=1.000 Z=5.988  perc=1dx consec=0  ov=0 kT(col)=0.0937 PE=21593.9 tps=5955
+step    1560000  nclust=   1 lccf=1.000 Z=5.988  perc=1dx consec=0  ov=0 kT(col)=0.0983 PE=21603.6 tps=5960
+step    1570000  nclust=   1 lccf=1.000 Z=5.996  perc=1dx consec=0  ov=0 kT(col)=0.1015 PE=21594.1 tps=5944
+step    1580000  nclust=   1 lccf=1.000 Z=5.996  perc=1dx consec=0  ov=0 kT(col)=0.1037 PE=21547.7 tps=5952
+step    1590000  nclust=   1 lccf=1.000 Z=5.992  perc=1dx consec=0  ov=0 kT(col)=0.0973 PE=21632.0 tps=5947
+step    1600000  nclust=   1 lccf=1.000 Z=5.996  perc=1dx consec=0  ov=0 kT(col)=0.0967 PE=21552.7 tps=5954
+step    1610000  nclust=   1 lccf=1.000 Z=6.004  perc=1dx consec=0  ov=0 kT(col)=0.0997 PE=21617.4 tps=5982
+step    1620000  nclust=   1 lccf=1.000 Z=6.000  perc=1dx consec=0  ov=0 kT(col)=0.0946 PE=21551.2 tps=5986
+step    1630000  nclust=   1 lccf=1.000 Z=6.000  perc=1dx consec=0  ov=0 kT(col)=0.1038 PE=21536.0 tps=5985
+step    1640000  nclust=   1 lccf=1.000 Z=6.004  perc=1dx consec=0  ov=0 kT(col)=0.0954 PE=21585.9 tps=5579
+step    1650000  nclust=   1 lccf=1.000 Z=6.004  perc=1dx consec=0  ov=0 kT(col)=0.1012 PE=21605.9 tps=5960
+step    1660000  nclust=   1 lccf=1.000 Z=6.000  perc=1dx consec=0  ov=0 kT(col)=0.1002 PE=21529.6 tps=5974
+step    1670000  nclust=   1 lccf=1.000 Z=6.008  perc=1dx consec=0  ov=0 kT(col)=0.0962 PE=21613.4 tps=5983
+step    1680000  nclust=   1 lccf=1.000 Z=6.000  perc=1dx consec=0  ov=0 kT(col)=0.1031 PE=21507.2 tps=5985
+step    1690000  nclust=   1 lccf=1.000 Z=6.012  perc=1dx consec=0  ov=0 kT(col)=0.1006 PE=21584.0 tps=5975
+step    1700000  nclust=   1 lccf=1.000 Z=6.008  perc=1dx consec=0  ov=0 kT(col)=0.0959 PE=21572.8 tps=5961
+step    1710000  nclust=   1 lccf=1.000 Z=6.016  perc=1dx consec=0  ov=0 kT(col)=0.0987 PE=21570.1 tps=5990
+step    1720000  nclust=   1 lccf=1.000 Z=6.028  perc=1dx consec=0  ov=0 kT(col)=0.0962 PE=21546.5 tps=5978
+step    1730000  nclust=   1 lccf=1.000 Z=6.024  perc=1dx consec=0  ov=0 kT(col)=0.0983 PE=21567.8 tps=5965
+step    1740000  nclust=   1 lccf=1.000 Z=6.032  perc=1dx consec=0  ov=0 kT(col)=0.0984 PE=21553.2 tps=5969
+step    1750000  nclust=   1 lccf=1.000 Z=6.028  perc=1dx consec=0  ov=0 kT(col)=0.1023 PE=21597.9 tps=5964
+step    1760000  nclust=   1 lccf=1.000 Z=6.024  perc=1dx consec=0  ov=0 kT(col)=0.1005 PE=21548.8 tps=5973
+step    1770000  nclust=   1 lccf=1.000 Z=6.032  perc=1dx consec=0  ov=0 kT(col)=0.1095 PE=21508.7 tps=6001
+step    1780000  nclust=   1 lccf=1.000 Z=6.032  perc=1dx consec=0  ov=0 kT(col)=0.1017 PE=21598.0 tps=6001
+step    1790000  nclust=   1 lccf=1.000 Z=6.032  perc=1dx consec=0  ov=0 kT(col)=0.0989 PE=21541.4 tps=5986
+step    1800000  nclust=   1 lccf=1.000 Z=6.040  perc=1dx consec=0  ov=0 kT(col)=0.0966 PE=21519.0 tps=5968
+step    1810000  nclust=   1 lccf=1.000 Z=6.044  perc=1dx consec=0  ov=0 kT(col)=0.1001 PE=21552.8 tps=5982
+step    1820000  nclust=   1 lccf=1.000 Z=6.068  perc=1dx consec=0  ov=0 kT(col)=0.0982 PE=21593.4 tps=5967
+step    1830000  nclust=   1 lccf=1.000 Z=6.068  perc=3dxyz consec=1  ov=0 kT(col)=0.0990 PE=21619.0 tps=5975
+step    1840000  nclust=   1 lccf=1.000 Z=6.072  perc=3dxyz consec=2  ov=0 kT(col)=0.0950 PE=21559.8 tps=5970
+step    1850000  nclust=   1 lccf=1.000 Z=6.076  perc=3dxyz consec=3  ov=0 kT(col)=0.0942 PE=21538.5 tps=5956
+step    1860000  nclust=   1 lccf=1.000 Z=6.088  perc=3dxyz consec=4  ov=0 kT(col)=0.1021 PE=21526.8 tps=5970
+step    1870000  nclust=   1 lccf=1.000 Z=6.088  perc=3dxyz consec=5  ov=0 kT(col)=0.0917 PE=21532.3 tps=5980
+step    1880000  nclust=   1 lccf=1.000 Z=6.092  perc=3dxyz consec=6  ov=0 kT(col)=0.1033 PE=21505.4 tps=5969
+step    1890000  nclust=   1 lccf=1.000 Z=6.092  perc=3dxyz consec=7  ov=0 kT(col)=0.0952 PE=21556.6 tps=5982
+step    1900000  nclust=   1 lccf=1.000 Z=6.088  perc=3dxyz consec=8  ov=0 kT(col)=0.1008 PE=21539.9 tps=5973
+step    1910000  nclust=   1 lccf=1.000 Z=6.088  perc=3dxyz consec=9  ov=0 kT(col)=0.1024 PE=21547.0 tps=5975
+step    1920000  nclust=   1 lccf=1.000 Z=6.088  perc=3dxyz consec=10  ov=0 kT(col)=0.0982 PE=21535.4 tps=5956
+{
+  "done": true,
+  "reason": "percolated_3d_sustained",
+  "parts": [
+    "outputs/Gelation-DPD-part00.gsd"
+  ],
+  "last_step": 1920000,
+  "consecutive_3d_frames": 10,
+  "diverged": null,
+  "first_step_perc": {
+    "1": 350000,
+    "2": 1830000,
+    "3": 1830000
+  },
+  "sustained_3d_start_step": 1830000,
+  "total_wall_seconds": 328.51603746414185,
+  "params": {
+    "dt": 0.001,
+    "period": 10000,
+    "kT": 0.1,
+    "D0_kT": 20.0,
+    "D0": 2.0,
+    "kappa": 30.0,
+    "r_c": 1.0,
+    "f_contact": 100.0,
+    "gamma": 4.5,
+    "eta0": 0.3,
+    "bond_gap": 0.1,
+    "R": 1.0,
+    "nlist": "tree",
+    "nlist_buffer": 0.05,
+    "sustain_frames": 10,
+    "global_step_cap": 60000000,
+    "N_total": 57048,
+    "N_colloid": 500,
+    "N_solvent": 56548,
+    "box_L": [
+      27.564674377441406,
+      27.564674377441406,
+      27.564674377441406
+    ]
+  },
+  "steps_this_part": 1920000,
+  "tps_this_part": 5850.165374796478
+}
+[mcp] exit=0 wall_s=330 end=2026-09-26T10:06:25-04:00

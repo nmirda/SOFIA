@@ -1,0 +1,42 @@
+gsd_health: 294 files checked, 0 problems
+
+VERDICT: matched_with_caveat
+  caveat: a 10x longer run changes D by up to 16.3%, more than the 1.2% seed scatter
+  caveat: halving or doubling dt changes D by up to 2.6%
+  caveat: the Yeh-Hummer 1/L correction at N=300 is up to 11.9%, far larger than the seed scatter
+  caveat: the MSD log-log slope reaches 1.157 at the lowest kT, so the fixed 10-250 tau window there is still inside the hydrodynamic short-time regime, not the asymptotic one
+{
+ "n_sweep_runs": 115,
+ "n_temperatures": 23,
+ "kT_range": [
+  1e-06,
+  10.0
+ ],
+ "worst_kT_error_percent": 1.0927381888770225,
+ "min_loglog_slope": 0.9991867474319427,
+ "max_loglog_slope": 1.1565010267532292,
+ "all_diffusive": true,
+ "worst_com_effect_on_D_percent": 3.6183983350189044e-14,
+ "max_com_displacement_over_L": 9.222517141666117e-10,
+ "PE_over_NkT_mean": 4.543473129093143,
+ "PE_over_NkT_spread_percent": 0.7564282850794284,
+ "typical_seed_sem_percent": 1.1930583695968433,
+ "single_power_law_worst_error_percent": 151.3808998197178,
+ "cubic_fit_worst_error_percent": 7.146991367453692,
+ "timestep_effect_percent_halving_or_doubling": 2.6120353739539826,
+ "finite_size_correction_percent": {
+  "0.0001": -1.7036226337715121,
+  "0.01": 11.919560016256888,
+  "1": 5.267317195713323
+ },
+ "eta_from_YH": {
+  "0.0001": null,
+  "0.01": 0.1909503481926857,
+  "1": 2.893834867165351
+ },
+ "dpdmorse_vs_dpd_max_difference_percent": 1.1157408544421767,
+ "long_run_max_difference_percent": 16.292107763847252,
+ "equilibration_protocol_max_difference_percent": 2.973974579675275,
+ "all_targets_bracketed": true
+}
+-> outputs/verdict.json

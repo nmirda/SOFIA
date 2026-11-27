@@ -1,0 +1,8 @@
+[mcp] node=c0669 job=10493810 start=2026-09-21T15:37:17-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: /projects/props/Narges/software/postproc-venv/bin/python3 scripts/analyze_msd.py
+equilibrium slope_late=0.894 regime=diffusive D=0.003990006947030348 D_ratio_vs_eq=1.0
+gel slope_late=2.410 regime=diffusive D=0.0007613728673390692 D_ratio_vs_eq=0.19081993526495938
+Wrote outputs/msd_analysis.json
+[mcp] exit=0 wall_s=7 end=2026-09-21T15:37:44-04:00

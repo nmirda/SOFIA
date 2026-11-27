@@ -1,0 +1,10 @@
+[mcp] node=c0586 job=10671337 start=2026-09-28T18:59:17-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/run_combine.sh
+combined -> figures/fig_render.png
+combined -> figures/fig_render_with_solvent.png
+=== done
+-rw-rw----+ 1 <user> sjamali 1289573 Sep 28 18:59 figures/fig_render.png
+-rw-rw----+ 1 <user> sjamali 1656930 Sep 28 18:59 figures/fig_render_with_solvent.png
+[mcp] exit=0 wall_s=6 end=2026-09-28T18:59:30-04:00

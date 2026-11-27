@@ -1,0 +1,28 @@
+############ seed101
+  ext 1e7: slope 0.848 (13 pts, 189 origins)  Z 6.00  perc 3  6s
+  ext 2e7: slope 0.864 (11 pts, 376 origins)  Z 6.08  perc 3  6s
+  ext 3e7: slope 0.626 (11 pts, 564 origins)  Z 6.10  perc 3  6s
+  ext 5e7: slope 0.498 (10 pts, 939 origins)  Z 6.13  perc 3  6s
+  ext 7e7: slope 0.492 (9 pts, 1314 origins)  Z 6.14  perc 3  7s
+  ext 10e7: slope 0.399 (9 pts, 1876 origins)  Z 6.16  perc 3  7s
+  D ratio 2300.9  -> /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed101.json  (282s)
+############ seed202
+  ext 1e7: slope 0.911 (13 pts, 189 origins)  Z 6.06  perc 2  5s
+  ext 2e7: slope 0.751 (11 pts, 376 origins)  Z 6.10  perc 2  5s
+  ext 3e7: slope 0.774 (11 pts, 564 origins)  Z 6.15  perc 3  5s
+  ext 5e7: slope 0.137 (10 pts, 939 origins)  Z 6.18  perc 3  6s
+  ext 7e7: slope 0.353 (9 pts, 1314 origins)  Z 6.18  perc 3  6s
+  ext 10e7: slope 0.271 (9 pts, 1876 origins)  Z 6.18  perc 3  7s
+  D ratio 3311.3  -> /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed202.json  (375s)
+############ seed303
+  ext 1e7: slope 0.920 (13 pts, 189 origins)  Z 5.99  perc 3  6s
+  ext 2e7: slope 0.660 (11 pts, 376 origins)  Z 6.07  perc 3  6s
+  ext 3e7: slope 0.805 (11 pts, 564 origins)  Z 6.08  perc 3  6s
+  ext 5e7: slope 0.288 (10 pts, 939 origins)  Z 6.09  perc 3  7s
+  ext 7e7: slope 0.691 (9 pts, 1314 origins)  Z 6.12  perc 3  7s
+  ext 10e7: slope 0.481 (9 pts, 1876 origins)  Z 6.15  perc 3  8s
+  D ratio 1471.6  -> /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed303.json  (311s)
+ALL DONE
+-rw-rw----+ 1 <user> sjamali 2995 Oct  2 12:03 /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed101.json
+-rw-rw----+ 1 <user> sjamali 2998 Oct  2 12:10 /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed202.json
+-rw-rw----+ 1 <user> sjamali 2999 Oct  2 12:15 /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed303.json

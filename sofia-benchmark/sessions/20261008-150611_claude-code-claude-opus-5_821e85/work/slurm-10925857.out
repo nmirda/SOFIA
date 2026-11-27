@@ -1,0 +1,23 @@
+[mcp] node=c0667 job=10925857 start=2026-10-08T15:54:26-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/wait_for_equil.py --spec specs/sweep_7.json && python scripts/run_sweep.py --spec specs/sweep_7.json --outdir outputs/sweep --results outputs/sweep_res_7.json
+all 5 equilibrium starts present (waited 0s)
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x149bc0c74160>
+14 runs queued (shard 0/1)
+[1/14] sw_kT3p16228em06_s2: kT=3.162277660168379e-06 D=1.17566e-05 slope=1.136 kT_meas=3.1392135460996396e-06 (23.9s)
+[2/14] sw_kT1em05_s0: kT=1e-05 D=3.0197e-05 slope=1.060 kT_meas=9.907264051395703e-06 (23.7s)
+[3/14] sw_kT1p77828em05_s3: kT=1.778279410038923e-05 D=5.39397e-05 slope=1.046 kT_meas=1.7953468934247538e-05 (22.8s)
+[4/14] sw_kT5p62341em05_s1: kT=5.623413251903491e-05 D=0.000148123 slope=1.021 kT_meas=5.607367542470956e-05 (23.6s)
+[5/14] sw_kT0p0001_s4: kT=0.0001 D=0.000248178 slope=1.009 kT_meas=9.940210819500347e-05 (24.0s)
+[6/14] sw_kT0p000316228_s2: kT=0.00031622776601683794 D=0.000740927 slope=1.054 kT_meas=0.00031398856473925467 (23.6s)
+[7/14] sw_kT0p001_s0: kT=0.001 D=0.0020943 slope=1.057 kT_meas=0.0009904900243536143 (24.4s)
+[8/14] sw_kT0p00177828_s3: kT=0.0017782794100389228 D=0.00331508 slope=1.046 kT_meas=0.0017830086108250323 (24.8s)
+[9/14] sw_kT0p00562341_s1: kT=0.005623413251903491 D=0.00835473 slope=1.038 kT_meas=0.005604008553669198 (25.4s)
+[10/14] sw_kT0p01_s4: kT=0.01 D=0.013594 slope=1.037 kT_meas=0.010049543283479954 (26.9s)
+[11/14] sw_kT0p0316228_s2: kT=0.03162277660168379 D=0.0303522 slope=1.003 kT_meas=0.031679774951451765 (28.4s)
+[12/14] sw_kT0p316228_s0: kT=0.31622776601683794 D=0.149364 slope=1.021 kT_meas=0.31804989046763765 (37.8s)
+[13/14] sw_kT1_s3: kT=1.0 D=0.279995 slope=0.991 kT_meas=0.997659770226356 (45.5s)
+[14/14] sw_kT10_s1: kT=10.0 D=1.01412 slope=0.998 kT_meas=10.066792631136927 (66.8s)
+all done in 428.7s, 14/14 ok -> outputs/sweep_res_7.json
+[mcp] exit=0 wall_s=435 end=2026-10-08T16:01:55-04:00

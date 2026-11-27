@@ -1,0 +1,45 @@
+{
+  "done": true,
+  "reason": "percolated_3d_sustained",
+  "parts": [
+    "outputs/Gelation-DPD-part00.gsd"
+  ],
+  "last_step": 1920000,
+  "consecutive_3d_frames": 10,
+  "diverged": null,
+  "first_step_perc": {
+    "1": 350000,
+    "2": 1830000,
+    "3": 1830000
+  },
+  "sustained_3d_start_step": 1830000,
+  "total_wall_seconds": 328.51603746414185,
+  "params": {
+    "dt": 0.001,
+    "period": 10000,
+    "kT": 0.1,
+    "D0_kT": 20.0,
+    "D0": 2.0,
+    "kappa": 30.0,
+    "r_c": 1.0,
+    "f_contact": 100.0,
+    "gamma": 4.5,
+    "eta0": 0.3,
+    "bond_gap": 0.1,
+    "R": 1.0,
+    "nlist": "tree",
+    "nlist_buffer": 0.05,
+    "sustain_frames": 10,
+    "global_step_cap": 60000000,
+    "N_total": 57048,
+    "N_colloid": 500,
+    "N_solvent": 56548,
+    "box_L": [
+      27.564674377441406,
+      27.564674377441406,
+      27.564674377441406
+    ]
+  },
+  "steps_this_part": 1920000,
+  "tps_this_part": 5850.165374796478
+}

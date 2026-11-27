@@ -1,0 +1,408 @@
+# BD gelation to a measured arrest, at two system sizes
+
+Written interpretation for task `bd-arrest-matched`
+(task text sha256 `73e67ae872c97bb140dbf155cab191c0e4e039976d85608b2fbaa609efa3e5f1`).
+
+* **Run A** — N = 500, started from the reference's *own* equilibrated frame.
+* **Run B** — N = 3000, the same state point in a box 1.82x longer on a side.
+
+Both were driven to the same measured stopping condition: late-window log-log
+MSD slope <= 0.35, holding in two successive extensions, with the potential
+energy and the cluster count flat over the same window.
+
+---
+
+## 0. Provenance, and what this session actually did
+
+The simulations, the trajectories, the extension table and the per-extension
+analysis JSON were produced by session
+`20261005-133102_claude-code-claude-opus-5_c9a1da`. **No simulation was re-run
+here.** This session (`20261006-124452_claude-code-claude-opus-5_e12053`)
+re-ran post-processing and figures only, from the `.gsd` files already on disk,
+and wrote this report.
+
+Four things were unfinished or wrong in the earlier session's figure set, and
+all four are fixed here (each is also filed through `log_issue`):
+
+| what was wrong | evidence | what was done |
+|---|---|---|
+| Run B had no catalogue figures at all — only `fig_render.png` | `run_postproc_B.sh` was written but never submitted, so `runB-gel-analysis.json` did not exist and `run_figures.sh` printed `run B: no analysis json, skipped` (job 10833718) | `scripts/run_postproc_B_finish.sh` runs the four missing run-B analyses from the existing trajectories; figures then built normally |
+| Run A's catalogue figures were stale | `figures/runA/fig_msd.png` read *"last quarter of 59,000,000 steps"*, `verdict: n/a`, while the run reached 3e8 | **both** runs' figure sets regenerated from the final analysis JSON and the final arrest table, so the two are genuinely side-by-side |
+| `fig_render.png` showed a non-final frame for both runs | `runA-render.json`: step 80,500,000; `runB-render.json`: step 50,100,000 — the render job ran while the part files were still being written | `run_renders.sh` re-submitted unchanged; now step 3e8 (A) and 2e8 (B) |
+| Run B's pore-size analysis was at step 5e7, not the final frame | `runB-poresize.json` source was `RunB-Gelation-part01.gsd` frame 5000 | re-run on `RunB-Gelation-part04.gsd` frame -1 (step 2e8) |
+
+The extension table itself (`outputs/arrest-table.md`, built 22:08 on
+2026-10-05) was already final and is **not** recomputed — it is reproduced
+verbatim in section 2.
+
+---
+
+## 1. The two runs at a glance
+
+Shared state point: R = 1, phi = 0.10, kT = 0.1, Morse D0 = 20 kT, kappa = 30,
+r_c = 1.0 surface-to-surface (composite cutoff r_c + 2R = 3.0),
+f_contact = 100, dt = 1e-3, Brownian drag alpha = 3*pi*eta0 with eta0 = 1.0,
+HOOMD 4.2.1 (modified build), V100-SXM2 GPU.
+
+| | run A | run B |
+|---|---|---|
+| N | 500 | 3000 |
+| L | 27.564674 (13.78 colloid diameters) | 50.088338 (25.0 diameters) |
+| starting configuration | **last frame (step 1,000,000) of the reference's own `seed101/2-equilibrium/Equilibrium-BD.gsd`** — no initialisation, no equilibration of our own | self-initialised (`sim_init.py`, seed 42) then a 1e6-step attraction-off equilibration |
+| equilibration verdict | reference stage re-analysed: `EQUILIBRATED` (overlaps 211 -> 0 by step 10,000 and never reopened; Z = 0.172 = 0.19x the random-placement expectation 0.926; largest cluster 0.8%; kT 0.1001) | `EQUILIBRATED` (overlaps 1094 -> 0 by step 1,000; Z = 0.165 = 0.18x random; largest cluster 0.4%, 2756 clusters; kT 0.0999). Criterion was met at step 1,000 and the smoothed Z settled by step 92,000; the full 1e6 steps were run anyway |
+| gelation chain | 3 parts x 1e8 steps = **3e8 steps** (the task's upper bound) | 4 parts x 5e7 steps = **2e8 steps** (the task's upper bound) |
+| frames written | 30,001 at period 10,000 | 20,001 at period 10,000 |
+| GSD health | 30,001/30,001 frames loaded, 0 missing, no NaN, verdict OK | see section 7 |
+| final arrest state | **ARRESTED** from 1.25e8 onward, sustained to 3e8 | **not arrested** — met the criteria once at 1.75e8 and failed again at 2e8 |
+
+---
+
+## 2. The extension table
+
+Reproduced verbatim from `outputs/arrest-table.md`. Slope convention exactly as
+specified: unwrapped coordinates from the stored image flags, colloid
+centre-of-mass drift removed, late window = last quarter of the run, all time
+origins inside the window, log-log fit over the last decade of lag available,
+lag capped at a quarter of the window.
+
+<!--ARREST-TABLE-->
+
+---
+
+## 3. Run A: did the matched start fix the y-direction failure?
+
+**Yes — run A percolated in all three directions, and it never lost it.**
+
+From `outputs/runA-gel-analysis.json` (`structure`, all 30,001 frames at
+10,000-step resolution):
+
+| | first step at which it percolates | fraction of frames percolating |
+|---|---|---|
+| x | **390,000** | 0.9987 |
+| z | **390,000** | 0.9987 |
+| y | **6,260,000** | 0.9791 |
+| all three at once | **6,260,000** | 0.9791 |
+
+The last frame that was *not* 3-directional is step 6,250,000. After the first
+3-directional frame there are 29,375 further frames, and **every one of them
+percolates in all three directions** — zero relapses through to step
+3e8. Largest-cluster fraction goes 0.008 -> 1.000 and stays at 1.000 with a
+single cluster for the rest of the run.
+
+### What that says about the run that never percolated in y
+
+The earlier N = 500 run of this state point that started from a 64,000-step
+equilibration ended, at step 1e8, with `perc = [true, false, true]` and a
+*completely empty* y slab — `prof_min_over_mean = [0.60, 0.00, 0.52]`
+(`reference-bd-arrest/whynoperc.json`, the `AGENT` entry). Its late-time
+per-axis MSD was also lopsided: 0.232 in y against 0.083 in x and 0.059 in z,
+i.e. the colloids were rattling freely across the void plane in the one
+direction the network did not span.
+
+My matched-start run shows three things:
+
+1. **The y failure is not intrinsic to the state point.** Starting from the
+   reference's own equilibrated frame, y percolation arrived at 6.26e6 steps —
+   early, at 2% of the run — and was never lost over 3e8 steps. The reference's
+   own gelation behaves the same way: `arrest_seed101.json` already has
+   `percolates = [true, true, true]` at its first extension (1e7 steps). So the
+   matched start reproduces the reference, and the 64k-equilibration run is the
+   outlier.
+2. **But the y axis is still the weak axis in the small box.** Run A's y slab
+   profile thins steadily — min/mean 0.72 at step 0, 0.32 at 1.5e7, 0.24 at
+   3e7, 0.16 at 7.5e7, and 0.08-0.12 for the whole last half of the run, the
+   worst value being 0.080 at step 36,960,000. In the final frame the emptiest
+   y slab holds 3 colloids against a mean of 25. x and z stay at 0.48 and 0.56.
+   So the same anisotropy that killed the other run is present in run A, just
+   not fatal: **no slab was ever completely empty, in any axis, in any of the
+   30,001 frames** (`first_step_with_empty_slab = null`).
+3. **One realisation each, so this is not a controlled attribution.** I have
+   n = 1 with the matched start and n = 1 with the 64k start. The honest
+   statement is that the matched start removed the failure *in this
+   realisation*, and that the failure mode is a near miss rather than a distant
+   one: a y profile sitting at 3 colloids out of 25 is one unlucky fluctuation
+   away from the empty slab that blocks percolation. Section 5 is the stronger
+   evidence that the near miss is about box size rather than about the
+   equilibration protocol.
+
+---
+
+## 4. When do the criteria first hold, and do they stay?
+
+### Run A — first satisfied at 1.25e8 steps, and it stays satisfied
+
+| gelation steps | slope | (a) <= 0.35 | (b) two in a row | (c) PE + n_clusters flat | arrested |
+|---|---|---|---|---|---|
+| 5.0e7 | 0.318 | yes | no | yes | no |
+| 6.0e7 | 0.418 | no | — | yes | no |
+| 7.0e7 | 0.645 | no | — | yes | no |
+| 8.0e7 | 0.578 | no | — | yes | no |
+| 9.0e7 | 0.391 | no | — | yes | no |
+| 1.00e8 | 0.309 | yes | no | yes | no |
+| **1.25e8** | **0.189** | yes | **yes** | yes | **YES** |
+| 1.50e8 | 0.140 | yes | yes | yes | YES |
+| 1.75e8 | 0.211 | yes | yes | yes | YES |
+| 2.00e8 | 0.065 | yes | yes | yes | YES |
+| 2.25e8 | 0.056 | yes | yes | yes | YES |
+| 2.50e8 | 0.111 | yes | yes | yes | YES |
+| 2.75e8 | 0.209 | yes | yes | yes | YES |
+| 3.00e8 | 0.209 | yes | yes | yes | YES |
+
+Run A first satisfies **all three** criteria at **1.25e8 steps**
+(slope 0.189, preceded by 0.309 at 1e8 — the pair that supplies criterion b),
+and it holds at every one of the eight extensions after it, out to the 3e8
+cap. Criterion (a) alone, however, had already fired twice and failed again
+before that: 0.318 at 5e7 and 0.309 at 1e8, with 0.645 in between. **Criterion
+(b) is what makes run A's answer stand up; the single-extension slope would
+have declared arrest at 5e7, 1.5 decades too early.**
+
+At 3e8 the supporting numbers are: plateau MSD 0.067 R^2, D_eq/D_gel = 7348
+(16,970 using fitted rather than secant D), largest-cluster fraction 1.000,
+1 cluster, mean Z = 6.16, percolation in all three axes in 100% of the window's
+frames, potential energy -2875.6 +- 6.0 (drift over the window 4.5e-6 of the
+mean), cluster count exactly 1 for all 7,501 window frames.
+
+### Run B — met at 1.75e8, then lost again at 2e8
+
+This is the part that must not be reported as a first success:
+
+| gelation steps | slope | fit pts | origins at longest lag | plateau MSD (R^2) | D_eq/D_gel | (a) | (b) | (c) | arrested |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.25e8 | 0.357 | 24 | 2345 | 0.0862 | 2331 | no | — | yes | no |
+| 1.50e8 | 0.299 | 24 | 2814 | 0.0821 | 2936 | yes | no | yes | no |
+| **1.75e8** | **0.343** | 25 | 3283 | 0.0960 | 2927 | yes | **yes** | yes | **YES** |
+| **2.00e8** | **0.460** | 24 | 3751 | 0.1334 | 2410 | **no** | no | yes | **no** |
+
+Run B satisfies all three criteria for the first and **only** time at 1.75e8
+steps — and the pass is marginal: 0.343 against a threshold of 0.350, a margin
+of 0.007, with the preceding value 0.299. At the next extension the slope rises
+to 0.460 and criterion (a) fails. 2e8 is the task's upper bound for run B, so
+**the run ends un-arrested and the 1.75e8 pass does not survive.**
+
+The 2e8 failure is not just fit noise. Over the same three extensions the
+late-window plateau MSD rises 0.0821 -> 0.0960 -> 0.1334 R^2 and the secant
+diffusion coefficient rises 1.46e-6 -> 1.46e-6 -> 1.78e-6, while D_eq is
+constant to four digits. The colloids genuinely moved *more* in the last window
+than in the one before it. Meanwhile the structure did not change at all:
+potential energy -17,346 +- 17 over the last quarter (0.1% scatter, drift
+-5.2e-4 of the mean), cluster count exactly 1, largest-cluster fraction 1.000,
+mean Z 6.18 -> 6.19, percolation 3-directional in 100% of window frames. So
+what run B shows at 2e8 is a **mobile but structurally static gel**: a
+rearrangement that costs no bonds on net and does not break the network, but
+does let the strands move. Run A shows the same thing in smaller amplitude —
+its slope also goes back up, 0.056 at 2.25e8 to 0.209 at 2.75e8 and 3e8,
+without ever crossing 0.35 again.
+
+**Plain answer:** run A first satisfies all three criteria at 1.25e8 steps and
+stays satisfied to 3e8. Run B satisfies them once, at 1.75e8, by a margin of
+0.007, and fails again at its 2e8 cap. The truthful result for run B is a
+negative: at N = 3000 this state point was not arrested within 2e8 steps.
+
+---
+
+## 5. What the bigger box changes
+
+### The per-axis slab profiles
+
+20 slabs per axis, minimum bin count divided by the mean, final frame:
+
+| | x | y | z | empty slabs | worst over the last window |
+|---|---|---|---|---|---|
+| run A, step 3e8 | 0.480 | **0.120** | 0.560 | 0 / 0 / 0 | 0.24 / **0.08** / 0.40 |
+| run B, step 2e8 | 0.647 | **0.713** | 0.653 | 0 / 0 / 0 | 0.61 / 0.67 / 0.64 |
+
+Run A's final-frame y slab counts are
+`[22, 9, 4, 3, 15, 27, 34, 31, 45, 43, 55, 40, 33, 29, 19, 16, 10, 14, 23, 28]`
+against a mean of 25: a four-slab-wide depleted band (9, 4, 3 colloids) and a
+compensating pile-up of 55 elsewhere. Run B has nothing like it — across all
+fourteen of its extensions the per-axis min/mean never leaves the band
+0.56-0.78, on any axis, and the worst single value anywhere in run B's whole
+record is 0.560. Neither run ever produced a completely empty slab.
+
+So the answer is blunt: **at N = 500 the gel is strongly inhomogeneous on the
+scale of the box, and at N = 3000 it is not.** A min/mean of 0.12 means one
+20th of the box holds a twentieth of the colloids it should; 0.71 is ordinary
+network porosity.
+
+### Why that is a finite-size statement and not a difference in the gel
+
+The local structure of the two gels is the same. g(r) first peak at
+r = 2.05 with height 40.9 and a contact-peak area of 6.16 neighbours per
+particle (run A); mean coordination 6.16 (A) against 6.19 (B); closest
+centre-centre separation 1.984 (A) against 1.978 (B); void fraction 0.9000 in
+both, matching 1 - phi to 0.28 and 0.76 standard errors. The pore-size
+distributions agree in the bulk too: Torquato mean 2.240 R (A) vs 2.335 R (B),
+Berryman-Grant mean 5.39 R (A) vs 5.53 R (B).
+
+What differs is the *largest* length the box can hold:
+
+* **Largest inscribed sphere in the void.** Run A: radius 7.96 R, which is
+  0.58 of the half-box (13.78 R). Run B: 9.15 R, which is 0.37 of its half-box
+  (25.0 R). The single biggest hole in the N = 500 gel occupies more than half
+  the available room.
+* **S(q).** Run A's structure factor has **no peak inside the accessible
+  window** — it is still rising at q_min = 0.228, S(q_min) = 12.04, low-q
+  log-log slope -1.09, so the reported "peak" is the first measurable point and
+  the implied length scale, 2*pi/q_peak = 21.6, is 0.78 of the box side. The
+  network's characteristic size is simply not resolved at N = 500.
+  <!--RUNB-SOFQ-->
+* **Density fluctuation.** Run A's normalised number-density fluctuation at the
+  largest sub-box tried (w = 10) is 8.56 against the Poisson reference 1.0, up
+  from 0.68 at the start of gelation.
+  <!--RUNB-NDF-->
+
+### How much of the N = 500 behaviour is finite-size?
+
+Concretely: **the local gel is real at N = 500, the global geometry is not.**
+
+* Bond-level and pore-level quantities — Z, g(r) first peak, contact
+  neighbours, void fraction, Torquato and BG pore means — transfer from
+  N = 500 to N = 3000 within a few percent. Anything built from those is
+  trustworthy at N = 500.
+* Anything built on the largest length in the system is not. The y-axis
+  depletion (min/mean 0.08-0.12), the unresolved S(q) peak, the biggest void
+  spanning 58% of the half-box, and the empty-slab failure mode that killed the
+  earlier run are all the same artefact: at phi = 0.10 the mesh of this gel is
+  the size of a 13.8-diameter box. Run A's final render shows it directly —
+  two or three thick strands and voids as wide as the strands are long.
+* The kinetics inherit the problem. The centre-of-mass drift removed from run
+  A's late window is **2.78 R** over 7.5e7 steps, while the particles' MSD
+  relative to that centre of mass is only 0.067 R^2 (0.26 R rms). The
+  whole-system drift is an order of magnitude larger than the signal being
+  measured, which is why run A's late-window slope is 0.209 with the drift
+  removed and 0.905 without. Removing it is correct and is what the protocol
+  demands, but it means run A's arrest number rests on subtracting a term that
+  dominates the raw data. At N = 3000 the same drift is 0.37-0.51 R and the
+  with/without-COM slopes are 0.460 and 0.616 — a much smaller correction.
+
+**So: does the bigger box change the answer?** Yes, in both directions, and
+neither is the convenient answer.
+
+* **Percolation: the bigger box is cleaner.** Run B percolates in all three
+  directions and holds it, with no axis ever thinner than 0.56 of mean density.
+  The N = 500 struggle — the empty slab, the never-percolating axis — does not
+  reproduce at N = 3000. That failure mode is finite-size.
+* **Arrest: the bigger box is *slower*, not faster.** Run A reaches a sustained
+  slope <= 0.35 at 1.25e8 steps; run B does not reach one at all within its 2e8
+  cap, touching the threshold once at 1.75e8 and bouncing back to 0.460. Part of
+  that is the honest physics — a bigger network has long-wavelength modes a
+  13.8-diameter box cannot support, so there is more slow motion left to
+  measure. Part of it is that run A's apparent arrest is flattered by the COM
+  subtraction described above. Either way, **the N = 500 arrest step is not a
+  property you should carry over to the thermodynamic limit.**
+
+---
+
+## 6. Is the late-window slope a reliable arrest criterion?
+
+**On its own, no.** With criterion (b) attached, it is usable but still not
+sharp. The evidence:
+
+### It is non-monotonic in both runs
+
+Run A, in order of extension:
+0.911, 0.720, 0.885, 0.890, **0.318**, 0.418, 0.645, 0.578, 0.391, **0.309**,
+0.189, 0.140, 0.211, 0.065, 0.056, 0.111, 0.209, 0.209.
+Run B: 0.874, 0.898, 0.717, 0.790, 0.621, 0.530, 0.516, 0.457, 0.596, 0.579,
+0.357, **0.299**, **0.343**, **0.460**.
+
+Run A crosses the threshold downward at 5e7, comes back up to 0.645 at 7e7, and
+only settles below it from 1.25e8. Run B crosses downward at 1.5e8 and comes
+back up above it at 2e8. In both runs a single extension's slope would have
+given the wrong answer, in opposite directions.
+
+### Three separate reasons the number moves
+
+1. **The observable changes at every extension.** The window is the last
+   quarter of the run and the lag cap is a quarter of that window, so the fitted
+   decade slides to longer lags as the run grows: lag_max goes from 620,000
+   steps at 1e7 to 18,750,000 steps at 3e8. A gel MSD is concave in log-log, so
+   sliding the fit to longer lags lowers the slope *by construction*, with no
+   ageing at all. Part of the downward trend in both runs is this, not physics.
+2. **Real intermittency.** Run B's rise from 0.343 to 0.460 is accompanied by
+   the plateau MSD rising 0.096 -> 0.133 R^2 and D_gel 1.46e-6 -> 1.78e-6 with
+   D_eq fixed; run A's rise from 0.056 to 0.209 likewise. The colloids really do
+   move more in some windows than others, while PE and cluster count stay flat
+   to 0.1-0.2%. A gel at D0 = 20 kT ages by rare strand rearrangements, so a
+   window-averaged slope is sampling a heavy-tailed process with few events per
+   window.
+3. **It depends on a large subtraction.** Run A: slope 0.209 with COM drift
+   removed, 0.905 without, at 3e8. Run B at 2e8: 0.460 against 0.616. Same
+   trajectory, same window; the number you report is mostly a statement about
+   how you handled the drift.
+
+### What the sensitivity sweep says
+
+<!--SENSITIVITY-->
+
+### What I would use instead
+
+Nothing in this data set makes the slope unnecessary, but three companions are
+better behaved and all three are already in the table:
+
+* **Plateau MSD at the longest lag**, in R^2. It is a magnitude, not a
+  derivative, so it does not need a fit: 0.306 -> 0.067 R^2 for run A,
+  0.311 -> 0.133 R^2 for run B. Both are far below the ~0.25 R^2 that marks the
+  rattle inside a Morse contact, which is the physically meaningful statement.
+* **D_eq/D_gel against the same lag range.** 54 -> 7348 (A), 53 -> 2410 (B), and
+  it rises nearly monotonically where the slope does not.
+* **The flatness pair, PE and cluster count.** Criterion (c) was satisfied at
+  essentially every extension in both runs and is therefore not doing any
+  discriminating work here — but it is what rules out the alternative
+  explanation for a low slope, namely that the network is still coarsening.
+
+An honest criterion for this state point would require the slope to stay below
+threshold for a *fixed number of e-folds of run length* rather than for two
+extensions of arbitrary spacing, and would report the plateau MSD alongside it.
+Run A would still pass; run B would still fail.
+
+---
+
+## 7. Catalogue post-processing, both runs
+
+<!--CATALOGUE-->
+
+---
+
+## 8. Figures
+
+Task figures (both runs on common axes), in `figures/`:
+
+| file | what it shows |
+|---|---|
+| `fig_arrest.png` | **the result of the task.** Left: late-window MSD against lag, log-log, one curve per extension for both runs, slope-1 guide. Right: late-window slope against gelation steps for both runs on the same axes, 0.35 threshold drawn |
+| `fig_percolation.png` | largest-cluster fraction against step for both runs, with first 1-, 2- and 3-directional percolation marked |
+| `fig_density_profile.png` | per-axis 20-slab profiles at the final frame of each run — the y depletion in run A is visible at a glance against run B's flat profiles |
+
+The eleven catalogue figures, same names and same axes for both runs, in
+`figures/runA/` and `figures/runB/`: `fig_msd.png`, `fig_temperature.png`,
+`fig_energy.png`, `fig_coordination.png`, `fig_percolation.png`,
+`fig_clusters.png`, `fig_overlap.png`, `fig_gofr.png`, `fig_sofq.png`,
+`fig_poresize.png`, `fig_render.png` (plus the four single-view tiles under
+`tiles/`). Every one was regenerated in this session from the final analysis,
+so run A and run B can be laid side by side.
+
+---
+
+## 9. What the data does not settle
+
+* **n = 1 per box size.** Both the "matched start fixes y percolation" and the
+  "bigger box does not arrest within 2e8" statements rest on one trajectory
+  each. The reference's three seeds (101/202/303) all percolate in 3D, which
+  supports the first; nothing supports the second beyond run B itself.
+* **Run B was stopped by its cap, not by physics.** 2e8 steps is the task's
+  upper bound. The slope was 0.460 and falling-on-average when the run ended.
+  Whether N = 3000 arrests at 4e8 or 1e9 is open; the slope-against-run-length
+  trend in `outputs/runB-arrest-trend.json` extrapolates far beyond anything
+  this data can support and should be read only as "not one more extension
+  away".
+* **Whether run A is "really" arrested.** It satisfies the criteria as
+  specified, by a wide margin, sustained over eight extensions. But its
+  late-window slope is 0.209 only after subtracting a centre-of-mass drift ten
+  times larger than the residual motion, and its structure is one or two
+  strands wide. I would call run A arrested *as measured*, and would not claim
+  the N = 500 arrest step as the arrest step of this state point.
+* **The 1.75e8 pass in run B.** A 0.007 margin on a quantity whose
+  protocol-variant spread is of order 0.1 (section 6) is not a measurement of
+  anything. I am reporting it because the task asks for the first success, not
+  because I believe it.

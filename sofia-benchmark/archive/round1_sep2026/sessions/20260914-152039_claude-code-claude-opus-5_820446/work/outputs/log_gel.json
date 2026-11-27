@@ -1,0 +1,76 @@
+{
+ "file": "Gel.gsd",
+ "label": "gel",
+ "n_frames": 501,
+ "step_range": [
+  100000,
+  600000
+ ],
+ "logged_quantities_available": [
+  "Simulation/timestep",
+  "Simulation/tps",
+  "md/compute/ThermodynamicQuantities/kinetic_energy",
+  "md/compute/ThermodynamicQuantities/kinetic_temperature",
+  "md/compute/ThermodynamicQuantities/potential_energy",
+  "md/compute/ThermodynamicQuantities/pressure"
+ ],
+ "kinetic_temperature": {
+  "key": "md/compute/ThermodynamicQuantities/kinetic_temperature",
+  "mean": 0.099956,
+  "std": 0.003694,
+  "first": 0.098997,
+  "last": 0.100019,
+  "mean_second_half": 0.100189
+ },
+ "potential_energy": {
+  "key": "md/compute/ThermodynamicQuantities/potential_energy",
+  "mean": -1516.479539,
+  "std": 444.832007,
+  "first": -50.146099,
+  "last": -2078.297778,
+  "mean_second_half": -1874.845204
+ },
+ "kinetic_energy": {
+  "key": "md/compute/ThermodynamicQuantities/kinetic_energy",
+  "mean": 74.967181,
+  "std": 2.77023,
+  "first": 74.247649,
+  "last": 75.013943,
+  "mean_second_half": 75.141498
+ },
+ "pressure": {
+  "key": "md/compute/ThermodynamicQuantities/pressure",
+  "mean": -0.005637,
+  "std": 0.043001,
+  "first": 0.002363,
+  "last": -0.035247,
+  "mean_second_half": -0.009205
+ },
+ "tps": {
+  "key": "Simulation/tps",
+  "mean": 15283.93603,
+  "std": 1443.728588,
+  "first": 0.0,
+  "last": 15853.442117,
+  "mean_second_half": 15798.059629
+ },
+ "missing": [],
+ "checks": [
+  {
+   "check": "kT_held",
+   "pass": true,
+   "requested_kT": 0.1,
+   "measured_kT": 0.100189,
+   "relative_drift": 0.0019
+  },
+  {
+   "check": "potential_energy_settled",
+   "pass": false,
+   "early_mean": -876.7135,
+   "late_mean": -1994.0057,
+   "dropped": true,
+   "tail_relative_change": 0.09636
+  }
+ ],
+ "verdict": "still_evolving"
+}

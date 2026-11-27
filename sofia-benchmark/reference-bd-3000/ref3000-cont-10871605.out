@@ -1,0 +1,7 @@
+hoomd 4.2.1
+### ref3000 continuation 1e8 -> 2e8  (Tue Oct  6 01:51:58 PM EDT 2026)  node d1013
+Brownian Dynamics equilibrium state is being brought to quasi-steady state gelation
+New Brownian Dyanmics gelation state (Gelation-BD.gsd) created.
+### done Tue Oct  6 05:02:37 PM EDT 2026
+-rw-rw----+ 1 <user> users 1.3G Oct  5 16:35 /projects/props/Narges/agent-benchmark/reference-bd-3000/ref3000/3-gelation/Gelation-BD.gsd
+-rw-rw----+ 1 <user> users 1.3G Oct  6 17:02 /projects/props/Narges/agent-benchmark/reference-bd-3000/ref3000/3-gelation/Gelation-BD-part02.gsd

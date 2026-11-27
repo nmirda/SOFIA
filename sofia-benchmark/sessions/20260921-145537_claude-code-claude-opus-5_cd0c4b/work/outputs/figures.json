@@ -1,0 +1,18 @@
+{
+  "figure_paths": {
+    "fig_msd.png": "figures/fig_msd.png",
+    "fig_thermo.png": "figures/fig_thermo.png",
+    "fig_structure.png": "figures/fig_structure.png",
+    "fig_clusters.png": "figures/fig_clusters.png",
+    "fig_percolation.png": "figures/fig_percolation.png"
+  },
+  "fig_render.png": "figures/fig_render.png",
+  "first_percolation_steps_1d_2d_3d": [
+    240000,
+    400000,
+    null
+  ],
+  "sustained_3d_start_step": null,
+  "sustained_3d_run_frames": 0,
+  "sustained_3d_stopping_rule_satisfied": false
+}

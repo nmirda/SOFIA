@@ -1,0 +1,15 @@
+[mcp] node=c0625 job=10347825 start=2026-09-14T15:50:05-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: set -x
+python analyze_gsd_health.py --input_gsd Gel.gsd --expected_steps 500000 --period 1000 > health_gel.json
+python analyze_gsd_health.py --input_gsd Equilibrium.gsd --expected_steps 100000 --period 1000 > health_eq.json
+python analyze_log.py --input_gsd Gel.gsd --kT 0.1 --label gel > log_gel.json
+python analyze_log.py --input_gsd Equilibrium.gsd --kT 0.1 --label equilibrium > log_eq.json
+python analyze_msd.py --input_gsd Gel.gsd --dt 0.001 --period 1000 --plot_file msd_gel.png --label gel > msd_gel.json
+python analyze_msd.py --input_gsd Equilibrium.gsd --dt 0.001 --period 1000 --plot_file msd_eq.png --label equilibrium > msd_eq.json
+python analyze_structure.py --input_gsd Gel.gsd --R 1 --label gel > structure_gel.json
+python analyze_structure.py --input_gsd Equilibrium.gsd --R 1 --label equilibrium > structure_eq.json
+echo ALL_ANALYSES_DONE
+ALL_ANALYSES_DONE
+[mcp] exit=0 wall_s=8 end=2026-09-14T15:50:20-04:00

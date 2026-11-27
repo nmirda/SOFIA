@@ -1,0 +1,13 @@
+# Secrets: never commit the server's real environment file
+.env
+
+# Raw trajectories: 18.9 GB, deposited separately (see README)
+*.gsd
+
+# Intermediate sample arrays, regenerable from the trajectories
+*.npz
+
+# Build and OS noise
+__pycache__/
+*.pyc
+.DS_Store

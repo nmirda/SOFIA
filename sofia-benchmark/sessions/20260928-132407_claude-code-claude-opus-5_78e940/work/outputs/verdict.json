@@ -1,0 +1,79 @@
+{
+ "task_id": "dpd-gel-phi010",
+ "session_id": "20260928-132407_claude-code-claude-opus-5_78e940",
+ "simulation_session_id": "20260925-191016_claude-code-claude-opus-5_b0243c",
+ "verdict": "gelled",
+ "solvent_verdict": "solvent_ok",
+ "arrest_criterion_used": "(b) D reduced by >= 10x vs the equilibrium run (D0 = 0), with settled potential energy and a flat largest-cluster fraction. Criterion (a), late-time MSD log-log slope <= 0.35, is NOT satisfied (measured slope 1.315 over the last 500 tau): the network is arrested but still coarsening.",
+ "evidence": {
+  "structural": {
+   "n_clusters_final": 1,
+   "largest_cluster_fraction_final": 1.0,
+   "largest_cluster_fraction_last_quarter": "0.9993 +- 0.0025",
+   "mean_coordination_final": 6.088,
+   "mean_coordination_last_quarter": "6.019 +- 0.042",
+   "Z_random_placement_expectation": 0.9261,
+   "bond_definition": "centre separation < 2R + 0.1 = 2.1 (contact gap)",
+   "percolation_test": "winding test (cluster connects to its own periodic image)",
+   "first_step_perc_1d": 350000,
+   "first_step_perc_2d": 1830000,
+   "first_step_perc_3d": 1830000,
+   "sustained_3d_start_step": 1830000,
+   "sustained_3d_frames": 10,
+   "last_step": 1920000,
+   "box_L_in_colloid_diameters": 13.782
+  },
+  "integrator_health": {
+   "n_overlapping_pairs_max_over_gel_run": 0,
+   "max_interpenetration": 0.0,
+   "closest_colloid_pair_final_frame": 1.99505,
+   "has_nan": false,
+   "kT_all_mean": 0.100019,
+   "kT_colloid_mean": 0.098777,
+   "kT_target": 0.1,
+   "frames": 193,
+   "frames_missing": 0
+  },
+  "dynamical": {
+   "window_tau": 500,
+   "com_drift_removed": true,
+   "D_equilibrium_run": 0.01533,
+   "D_gel_late": 0.00091945,
+   "D_ratio": 16.68,
+   "msd_gel_late_at_500tau": 3.074,
+   "msd_equilibrium_at_500tau": 45.303,
+   "loglog_slope_gel_late": 1.315,
+   "loglog_slope_equilibrium": 1.064,
+   "potential_energy_last_quarter_mean": 21566.1,
+   "potential_energy_mid_run_mean": 21706.4,
+   "potential_energy_trend": "flat"
+  },
+  "equilibration_baseline": {
+   "verdict": "EQUILIBRATED",
+   "equilibrated_at_step": 13000,
+   "Z_measured": 0.0,
+   "largest_cluster_fraction": 0.002,
+   "n_clusters": 500,
+   "percolates_xyz": [false, false, false],
+   "overlaps_cleared_by_step": 1000
+  },
+  "pore_size_final_frame": {
+   "reported_quantity": "RADIUS in units of R = 1",
+   "torquato": {"mean": 2.1232, "median": 1.9821, "p95": 4.5873},
+   "bhattacharya_gubbins": {"mean": 5.0453, "median": 5.5023, "p95": 7.1340},
+   "largest_inscribed_sphere_radius": 7.134,
+   "void_fraction_sampled": 0.899922,
+   "void_fraction_expected": 0.9,
+   "void_fraction_error_sigma": 0.74,
+   "bg_ge_torquato_violations": 0,
+   "resolution": "8e6 MC trial points; BG candidate grid h = 0.1566 R, converged to <1% (cross-checked against 1.8e6 random void centres)"
+  }
+ },
+ "recommended_next_step": "Repeat at N = 4000 colloids (box ~27.6 colloid diameters) before quoting pore sizes as bulk values: the largest cavity here has radius 7.13 R, more than half the box edge. Also extend the gel run well past the 10-frame stopping rule to check that 3-D percolation stays closed and to follow the coarsening. D0 is already 20 kT, so deepening the well is not the lever.",
+ "limitations": [
+  "single realisation, single seed, no error bars across runs",
+  "box only 13.78 colloid diameters across; percolation and pore-size statistics carry finite-size error",
+  "2-D and 3-D percolation first occurred in the same frame and the run stopped 10 frames later: the stopping rule was met exactly, not comfortably",
+  "late-window MSD slope 1.32 shows the network is still coarsening"
+ ]
+}

@@ -1,0 +1,9 @@
+[mcp] node=c0609 job=10925279 start=2026-10-08T15:40:20-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/run_sweep.py --spec specs/sweep_7.json --outdir outputs/sweep --results outputs/sweep_res_7.json
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x151124707ac0>
+14 runs queued (shard 0/1)
+[1/14] sw_kT3p16228em06_seed2194: kT=3.162278e-06 D=1.85306e-05 slope=1.273 kT_meas=3.1595189055340126e-06 (27.4s)
+[2/14] sw_kT1em05_seed2000: kT=1e-05 D=4.12904e-05 slope=1.115 kT_meas=1.0034529306802448e-05 (27.2s)
+[3/14] sw_kT1p77828em05_seed2291: kT=1.7782794e-05 D=6.20287e-05 slope=1.078 kT_meas=1.741160829781784e-05 (26.6s)

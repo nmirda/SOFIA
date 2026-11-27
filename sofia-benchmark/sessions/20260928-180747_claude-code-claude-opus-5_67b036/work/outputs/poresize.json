@@ -1,0 +1,250 @@
+{
+ "source": {
+  "gsd": "outputs/Gelation-BD-part00.gsd",
+  "frame_index": 10000,
+  "step": 100000000,
+  "n_frames": 10001,
+  "n_colloid": 500,
+  "n_particles_total": 500,
+  "types": [
+   "A"
+  ],
+  "colloid_typeid": 0
+ },
+ "convention": {
+  "reported_quantity": "RADIUS (point-to-nearest-surface distance), not diameter",
+  "units": "colloid radii (R = 1)",
+  "R": 1.0,
+  "box_L": 27.564674377441406,
+  "volume": 20943.950343284105,
+  "phi_colloid": 0.1000000032498542,
+  "periodic": "minimum image, cubic box",
+  "phase": "void phase only, colloids only (DPD solvent ignored)",
+  "torquato": "delta(x) = min_i |x-r_i|_pbc - R, x uniform in the void",
+  "bg": "max_c d(c) s.t. |x-c|_pbc <= d(c); candidates = x itself, the periodic Voronoi vertices, and the void cells of an h-grid"
+ },
+ "resolution": {
+  "n_trial_points": 8000000,
+  "n_void_samples_torquato": 7198858,
+  "n_void_samples_bg": 400000,
+  "candidate_grid_spacing_h_final": 0.15661746805364435,
+  "candidate_grid_n_final": 176,
+  "h_in_colloid_radii": 0.15661746805364435,
+  "rho_final": 0.13563470601085378,
+  "mc_se_of_mean_torquato": 0.0005620541658518865,
+  "mc_se_of_mean_bg": 0.0030050080610786313,
+  "note": "two numerical parameters: the Monte-Carlo sample count (both definitions) and the BG candidate-grid spacing h.  The h series is bracketed from below (valid spheres) and above (radii inflated by h*sqrt(3)), so the discretisation error is bounded, not merely extrapolated."
+ },
+ "checks": {
+  "void_fraction_sampled": 0.89985725,
+  "void_fraction_standard_error": 0.00010613327684004051,
+  "void_fraction_expected": 0.8999999967501457,
+  "void_fraction_abs_error": 0.0001427467501456947,
+  "void_fraction_error_in_sigma": 1.344976376832654,
+  "void_fraction_ok": true,
+  "bg_ge_torquato_min_difference": 0.0,
+  "bg_ge_torquato_n_violations": 0,
+  "bg_ge_torquato_ok": true,
+  "bg_ge_torquato_mean_gap": 3.118407350421371,
+  "xcheck_n_random_centres": 1799917,
+  "xcheck_n_points": 50000,
+  "xcheck_min_grid_minus_random": -0.5122708809897318,
+  "xcheck_mean_grid_minus_random": 0.05892931091866375,
+  "xcheck_fraction_random_better": 0.08444,
+  "min_colloid_centre_separation": 1.9841549434517796
+ },
+ "torquato": {
+  "mean": 2.2854959105500368,
+  "median": 2.123661879807056,
+  "p95": 4.983158616701255,
+  "max": 7.379772843882618,
+  "min": 1.0220718227316183e-07,
+  "n": 7198858
+ },
+ "bg": {
+  "mean": 5.407916981523256,
+  "median": 5.930505797444029,
+  "p95": 7.415315745703001,
+  "max": 7.415315745703001,
+  "min": 4.847599028856564e-06,
+  "n": 400000
+ },
+ "largest_inscribed_sphere_radius": 7.415315745703001,
+ "convergence_grid": [
+  {
+   "grid_n": 64,
+   "h": 0.430698037147522,
+   "rho": 0.37299544152984787,
+   "n_candidates": 264913,
+   "n_bg_samples": 400000,
+   "bg": {
+    "mean": 5.359158344841746,
+    "median": 5.888607877994557,
+    "p95": 7.415315745703001,
+    "max": 7.415315745703001,
+    "min": 4.847599028856564e-06,
+    "n": 400000
+   },
+   "bg_upper_bound": {
+    "mean": 6.598690170100631,
+    "median": 6.988244849789735,
+    "p95": 8.161306628762697,
+    "max": 8.161306628762697,
+    "min": 0.9684459453814505,
+    "n": 400000
+   },
+   "bracket_width_of_mean": 1.2395318252588847
+  },
+  {
+   "grid_n": 96,
+   "h": 0.28713202476501465,
+   "rho": 0.24866362768656525,
+   "n_candidates": 876768,
+   "n_bg_samples": 400000,
+   "bg": {
+    "mean": 5.381194064391897,
+    "median": 5.913340048495722,
+    "p95": 7.415315745703001,
+    "max": 7.415315745703001,
+    "min": 4.847599028856564e-06,
+    "n": 400000
+   },
+   "bg_upper_bound": {
+    "mean": 6.230781281480546,
+    "median": 6.651599003157591,
+    "p95": 7.912643001076132,
+    "max": 7.912643001076132,
+    "min": 0.6629790029525264,
+    "n": 400000
+   },
+   "bracket_width_of_mean": 0.8495872170886489
+  },
+  {
+   "grid_n": 128,
+   "h": 0.215349018573761,
+   "rho": 0.18649772076492394,
+   "n_candidates": 2048715,
+   "n_bg_samples": 400000,
+   "bg": {
+    "mean": 5.395264175233751,
+    "median": 5.930505797444029,
+    "p95": 7.415315745703001,
+    "max": 7.415315745703001,
+    "min": 4.847599028856564e-06,
+    "n": 400000
+   },
+   "bg_upper_bound": {
+    "mean": 6.043039726367822,
+    "median": 6.453390629453936,
+    "p95": 7.788311187232849,
+    "max": 7.788311187232849,
+    "min": 0.42887764740708756,
+    "n": 400000
+   },
+   "bracket_width_of_mean": 0.647775551134071
+  },
+  {
+   "grid_n": 176,
+   "h": 0.15661746805364435,
+   "rho": 0.13563470601085378,
+   "n_candidates": 5244092,
+   "n_bg_samples": 400000,
+   "bg": {
+    "mean": 5.407916981523256,
+    "median": 5.930505797444029,
+    "p95": 7.415315745703001,
+    "max": 7.415315745703001,
+    "min": 4.847599028856564e-06,
+    "n": 400000
+   },
+   "bg_upper_bound": {
+    "mean": 5.886210958515859,
+    "median": 6.351664599945796,
+    "p95": 7.686585157724709,
+    "max": 7.686585157724709,
+    "min": 0.2882047261792508,
+    "n": 400000
+   },
+   "bracket_width_of_mean": 0.4782939769926031
+  }
+ ],
+ "convergence_mc": [
+  {
+   "n_void_samples": 899857,
+   "torquato": {
+    "mean": 2.287608484354832,
+    "median": 2.1285052417915877,
+    "p95": 4.9831376369914295,
+    "max": 7.353485468989035,
+    "min": 4.847599028856564e-06,
+    "n": 899857
+   },
+   "bg": {
+    "mean": 5.4137858902174365,
+    "median": 5.93159279651145,
+    "p95": 7.415315745703001,
+    "max": 7.415315745703001,
+    "min": 5.203610931636682e-05,
+    "n": 50000
+   }
+  },
+  {
+   "n_void_samples": 1799714,
+   "torquato": {
+    "mean": 2.2862665807635567,
+    "median": 2.1269500780594504,
+    "p95": 4.979547659754297,
+    "max": 7.353485468989035,
+    "min": 1.0553932108248176e-06,
+    "n": 1799714
+   },
+   "bg": {
+    "mean": 5.40991824012212,
+    "median": 5.930943991180208,
+    "p95": 7.415315745703001,
+    "max": 7.415315745703001,
+    "min": 1.1258296384708544e-05,
+    "n": 100000
+   }
+  },
+  {
+   "n_void_samples": 3599429,
+   "torquato": {
+    "mean": 2.2853269120597393,
+    "median": 2.1244703228664954,
+    "p95": 4.98213561813344,
+    "max": 7.353485468989035,
+    "min": 5.310406421266123e-07,
+    "n": 3599429
+   },
+   "bg": {
+    "mean": 5.406609266834272,
+    "median": 5.930505797444029,
+    "p95": 7.415315745703001,
+    "max": 7.415315745703001,
+    "min": 1.1258296384708544e-05,
+    "n": 200000
+   }
+  },
+  {
+   "n_void_samples": 7198858,
+   "torquato": {
+    "mean": 2.2854959105500368,
+    "median": 2.123661879807056,
+    "p95": 4.983158616701255,
+    "max": 7.379772843882618,
+    "min": 1.0220718227316183e-07,
+    "n": 7198858
+   },
+   "bg": {
+    "mean": 5.407916981523256,
+    "median": 5.930505797444029,
+    "p95": 7.415315745703001,
+    "max": 7.415315745703001,
+    "min": 4.847599028856564e-06,
+    "n": 400000
+   }
+  }
+ ],
+ "runtime_s": 763.4158177375793
+}

@@ -1,0 +1,188 @@
+[mcp] node=c0620 job=10724344 start=2026-09-30T20:50:09-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/run_occupancy.sh
+==============================================================
+[A] /projects/props/Narges/agent-benchmark/sessions/20260925-191016_claude-code-claude-opus-5_b0243c/work/outputs/Gelation-DPD-part00.gsd
+  frame 192/192  timestep 1920000  L=27.564674  V=20943.950
+  colloids 500 (type B, R_c=1.0)
+  solvent  56548 (type A, R_s=0.5)
+  phi from colloid radii = 0.100000  (target 0.1)
+  naive SUM of solvent bead volumes = 141.4% of the box -- which is why only the union is meaningful
+  grid-spacing sweep at R_s = 0.500:
+    n=  96 h=0.28713 colloid stamped in   0.0s  frac_colloid=0.100154
+      R_s=0.500  colloid=0.100154 solvent=0.834900 neither=0.064946 sum=1.000000000000 (0.2s)
+    n= 128 h=0.21535 colloid stamped in   0.0s  frac_colloid=0.099999
+      R_s=0.500  colloid=0.099999 solvent=0.834961 neither=0.065040 sum=1.000000000000 (0.3s)
+    n= 160 h=0.17228 colloid stamped in   0.0s  frac_colloid=0.100000
+      R_s=0.500  colloid=0.100000 solvent=0.834902 neither=0.065099 sum=1.000000000000 (0.4s)
+    n= 192 h=0.14357 colloid stamped in   0.0s  frac_colloid=0.100016
+      R_s=0.500  colloid=0.100016 solvent=0.834885 neither=0.065099 sum=1.000000000000 (0.5s)
+    n= 256 h=0.10767 colloid stamped in   0.0s  frac_colloid=0.100008
+      R_s=0.500  colloid=0.100008 solvent=0.834942 neither=0.065049 sum=1.000000000000 (1.0s)
+    n= 320 h=0.08614 colloid stamped in   0.1s  frac_colloid=0.099986
+      R_s=0.500  colloid=0.099986 solvent=0.834932 neither=0.065082 sum=1.000000000000 (1.4s)
+      connected components done (1.7s)
+  solvent-radius sweep at n = 320:
+    n= 320 h=0.08614 colloid stamped in   0.1s  frac_colloid=0.099986
+      R_s=0.300  colloid=0.099986 solvent=0.285471 neither=0.614543 sum=1.000000000000 (0.6s)
+      R_s=0.400  colloid=0.099986 solvent=0.592469 neither=0.307545 sum=1.000000000000 (1.0s)
+      R_s=0.450  colloid=0.099986 solvent=0.736481 neither=0.163533 sum=1.000000000000 (1.2s)
+      R_s=0.550  colloid=0.099986 solvent=0.881940 neither=0.018074 sum=1.000000000000 (1.7s)
+      R_s=0.600  colloid=0.099986 solvent=0.896714 neither=0.003300 sum=1.000000000000 (2.0s)
+      R_s=0.700  colloid=0.099986 solvent=0.899989 neither=0.000025 sum=1.000000000000 (3.0s)
+  solvent-radius cross-check at n = 192:
+    n= 192 h=0.14357 colloid stamped in   0.0s  frac_colloid=0.100016
+      R_s=0.400  colloid=0.100016 solvent=0.592433 neither=0.307551 sum=1.000000000000 (0.4s)
+      R_s=0.500  colloid=0.100016 solvent=0.834885 neither=0.065099 sum=1.000000000000 (0.5s)
+      R_s=0.600  colloid=0.100016 solvent=0.896691 neither=0.003293 sum=1.000000000000 (0.8s)
+  wrote outputs/occ_A.json  (17.1s total)
+
+  SUMMARY  (n=320, h=0.08614, R_s=0.500)
+    frac_colloid         = 0.099986   (phi = 0.100000)
+    frac_solvent_filled  = 0.834932
+    frac_neither         = 0.065082
+    sum                  = 1.000000000000
+    of the apparent holes, 60.57% is colloid interior
+==============================================================
+[B] /projects/props/Narges/agent-benchmark/sessions/20260925-191016_claude-code-claude-opus-5_b0243c/work/outputs/Equilibrium-DPD.gsd
+  frame 1000/1000  timestep 1000000  L=27.564674  V=20943.950
+  colloids 500 (type B, R_c=1.0)
+  solvent  56548 (type A, R_s=0.5)
+  phi from colloid radii = 0.100000  (target 0.1)
+  naive SUM of solvent bead volumes = 141.4% of the box -- which is why only the union is meaningful
+  grid-spacing sweep at R_s = 0.500:
+    n=  96 h=0.28713 colloid stamped in   0.0s  frac_colloid=0.099977
+      R_s=0.500  colloid=0.099977 solvent=0.834951 neither=0.065073 sum=1.000000000000 (0.2s)
+    n= 128 h=0.21535 colloid stamped in   0.0s  frac_colloid=0.099936
+      R_s=0.500  colloid=0.099936 solvent=0.835292 neither=0.064771 sum=1.000000000000 (0.3s)
+    n= 160 h=0.17228 colloid stamped in   0.0s  frac_colloid=0.099977
+      R_s=0.500  colloid=0.099977 solvent=0.835329 neither=0.064694 sum=1.000000000000 (0.4s)
+    n= 192 h=0.14357 colloid stamped in   0.0s  frac_colloid=0.100010
+      R_s=0.500  colloid=0.100010 solvent=0.835214 neither=0.064776 sum=1.000000000000 (0.5s)
+    n= 256 h=0.10767 colloid stamped in   0.0s  frac_colloid=0.099994
+      R_s=0.500  colloid=0.099994 solvent=0.835244 neither=0.064762 sum=1.000000000000 (1.0s)
+    n= 320 h=0.08614 colloid stamped in   0.1s  frac_colloid=0.100007
+      R_s=0.500  colloid=0.100007 solvent=0.835249 neither=0.064745 sum=1.000000000000 (1.5s)
+      connected components done (1.7s)
+  solvent-radius sweep at n = 320:
+    n= 320 h=0.08614 colloid stamped in   0.1s  frac_colloid=0.100007
+      R_s=0.300  colloid=0.100007 solvent=0.286201 neither=0.613792 sum=1.000000000000 (0.6s)
+      R_s=0.400  colloid=0.100007 solvent=0.593506 neither=0.306488 sum=1.000000000000 (1.0s)
+      R_s=0.450  colloid=0.100007 solvent=0.737297 neither=0.162696 sum=1.000000000000 (1.2s)
+      R_s=0.550  colloid=0.100007 solvent=0.882013 neither=0.017980 sum=1.000000000000 (1.8s)
+      R_s=0.600  colloid=0.100007 solvent=0.896673 neither=0.003320 sum=1.000000000000 (2.0s)
+      R_s=0.700  colloid=0.100007 solvent=0.899968 neither=0.000026 sum=1.000000000000 (3.2s)
+  solvent-radius cross-check at n = 192:
+    n= 192 h=0.14357 colloid stamped in   0.0s  frac_colloid=0.100010
+      R_s=0.400  colloid=0.100010 solvent=0.593521 neither=0.306469 sum=1.000000000000 (0.4s)
+      R_s=0.500  colloid=0.100010 solvent=0.835214 neither=0.064776 sum=1.000000000000 (0.5s)
+      R_s=0.600  colloid=0.100010 solvent=0.896670 neither=0.003320 sum=1.000000000000 (0.8s)
+  wrote outputs/occ_B.json  (17.3s total)
+
+  SUMMARY  (n=320, h=0.08614, R_s=0.500)
+    frac_colloid         = 0.100007   (phi = 0.100000)
+    frac_solvent_filled  = 0.835249
+    frac_neither         = 0.064745
+    sum                  = 1.000000000000
+    of the apparent holes, 60.70% is colloid interior
+==============================================================
+[C] /projects/props/Narges/agent-benchmark/reference-dpd/refB/3-gelation/Gelation-DPD.gsd
+  frame 192/192  timestep 2920000  L=27.564674  V=20943.950
+  colloids 500 (type B, R_c=1.0)
+  solvent  56548 (type A, R_s=0.5)
+  phi from colloid radii = 0.100000  (target 0.1)
+  naive SUM of solvent bead volumes = 141.4% of the box -- which is why only the union is meaningful
+  grid-spacing sweep at R_s = 0.500:
+    n=  96 h=0.28713 colloid stamped in   0.0s  frac_colloid=0.100028
+      R_s=0.500  colloid=0.100028 solvent=0.834970 neither=0.065002 sum=1.000000000000 (0.2s)
+    n= 128 h=0.21535 colloid stamped in   0.0s  frac_colloid=0.100065
+      R_s=0.500  colloid=0.100065 solvent=0.834427 neither=0.065508 sum=1.000000000000 (0.3s)
+    n= 160 h=0.17228 colloid stamped in   0.0s  frac_colloid=0.100017
+      R_s=0.500  colloid=0.100017 solvent=0.834630 neither=0.065353 sum=1.000000000000 (0.4s)
+    n= 192 h=0.14357 colloid stamped in   0.0s  frac_colloid=0.100007
+      R_s=0.500  colloid=0.100007 solvent=0.834680 neither=0.065313 sum=1.000000000000 (0.5s)
+    n= 256 h=0.10767 colloid stamped in   0.1s  frac_colloid=0.099996
+      R_s=0.500  colloid=0.099996 solvent=0.834670 neither=0.065334 sum=1.000000000000 (1.0s)
+    n= 320 h=0.08614 colloid stamped in   0.1s  frac_colloid=0.099995
+      R_s=0.500  colloid=0.099995 solvent=0.834666 neither=0.065339 sum=1.000000000000 (1.5s)
+      connected components done (1.7s)
+  solvent-radius sweep at n = 320:
+    n= 320 h=0.08614 colloid stamped in   0.1s  frac_colloid=0.099995
+      R_s=0.300  colloid=0.099995 solvent=0.285533 neither=0.614471 sum=1.000000000000 (0.6s)
+      R_s=0.400  colloid=0.099995 solvent=0.592391 neither=0.307614 sum=1.000000000000 (1.0s)
+      R_s=0.450  colloid=0.099995 solvent=0.736339 neither=0.163665 sum=1.000000000000 (1.3s)
+      R_s=0.550  colloid=0.099995 solvent=0.881790 neither=0.018214 sum=1.000000000000 (1.8s)
+      R_s=0.600  colloid=0.099995 solvent=0.896653 neither=0.003351 sum=1.000000000000 (2.1s)
+      R_s=0.700  colloid=0.099995 solvent=0.899973 neither=0.000032 sum=1.000000000000 (3.3s)
+  solvent-radius cross-check at n = 192:
+    n= 192 h=0.14357 colloid stamped in   0.0s  frac_colloid=0.100007
+      R_s=0.400  colloid=0.100007 solvent=0.592430 neither=0.307563 sum=1.000000000000 (0.4s)
+      R_s=0.500  colloid=0.100007 solvent=0.834680 neither=0.065313 sum=1.000000000000 (0.5s)
+      R_s=0.600  colloid=0.100007 solvent=0.896672 neither=0.003322 sum=1.000000000000 (0.8s)
+  wrote outputs/occ_C.json  (17.7s total)
+
+  SUMMARY  (n=320, h=0.08614, R_s=0.500)
+    frac_colloid         = 0.099995   (phi = 0.100000)
+    frac_solvent_filled  = 0.834666
+    frac_neither         = 0.065339
+    sum                  = 1.000000000000
+    of the apparent holes, 60.48% is colloid interior
+==============================================================
+[D] /projects/props/Narges/agent-benchmark/reference-dpd/refA/3-gelation/Gelation-DPD.gsd
+  frame 192/192  timestep 2920000  L=27.564674  V=20943.950
+  colloids 500 (type B, R_c=1.0)
+  solvent  56548 (type A, R_s=0.5)
+  phi from colloid radii = 0.100000  (target 0.1)
+  naive SUM of solvent bead volumes = 141.4% of the box -- which is why only the union is meaningful
+  grid-spacing sweep at R_s = 0.500:
+    n=  96 h=0.28713 colloid stamped in   0.0s  frac_colloid=0.099986
+      R_s=0.500  colloid=0.099986 solvent=0.835091 neither=0.064923 sum=1.000000000000 (0.2s)
+    n= 128 h=0.21535 colloid stamped in   0.0s  frac_colloid=0.099920
+      R_s=0.500  colloid=0.099920 solvent=0.835227 neither=0.064854 sum=1.000000000000 (0.3s)
+    n= 160 h=0.17228 colloid stamped in   0.0s  frac_colloid=0.100025
+      R_s=0.500  colloid=0.100025 solvent=0.835160 neither=0.064815 sum=1.000000000000 (0.4s)
+    n= 192 h=0.14357 colloid stamped in   0.0s  frac_colloid=0.099990
+      R_s=0.500  colloid=0.099990 solvent=0.835193 neither=0.064817 sum=1.000000000000 (0.5s)
+    n= 256 h=0.10767 colloid stamped in   0.1s  frac_colloid=0.099995
+      R_s=0.500  colloid=0.099995 solvent=0.835095 neither=0.064910 sum=1.000000000000 (1.0s)
+    n= 320 h=0.08614 colloid stamped in   0.1s  frac_colloid=0.099999
+      R_s=0.500  colloid=0.099999 solvent=0.835143 neither=0.064859 sum=1.000000000000 (1.5s)
+      connected components done (1.7s)
+  solvent-radius sweep at n = 320:
+    n= 320 h=0.08614 colloid stamped in   0.1s  frac_colloid=0.099999
+      R_s=0.300  colloid=0.099999 solvent=0.285601 neither=0.614401 sum=1.000000000000 (0.6s)
+      R_s=0.400  colloid=0.099999 solvent=0.592908 neither=0.307094 sum=1.000000000000 (1.1s)
+      R_s=0.450  colloid=0.099999 solvent=0.736861 neither=0.163141 sum=1.000000000000 (1.2s)
+      R_s=0.550  colloid=0.099999 solvent=0.881972 neither=0.018029 sum=1.000000000000 (1.8s)
+      R_s=0.600  colloid=0.099999 solvent=0.896692 neither=0.003309 sum=1.000000000000 (2.1s)
+      R_s=0.700  colloid=0.099999 solvent=0.899971 neither=0.000030 sum=1.000000000000 (3.1s)
+  solvent-radius cross-check at n = 192:
+    n= 192 h=0.14357 colloid stamped in   0.0s  frac_colloid=0.099990
+      R_s=0.400  colloid=0.099990 solvent=0.592876 neither=0.307134 sum=1.000000000000 (0.4s)
+      R_s=0.500  colloid=0.099990 solvent=0.835193 neither=0.064817 sum=1.000000000000 (0.5s)
+      R_s=0.600  colloid=0.099990 solvent=0.896704 neither=0.003306 sum=1.000000000000 (0.8s)
+  wrote outputs/occ_D.json  (17.6s total)
+
+  SUMMARY  (n=320, h=0.08614, R_s=0.500)
+    frac_colloid         = 0.099999   (phi = 0.100000)
+    frac_solvent_filled  = 0.835143
+    frac_neither         = 0.064859
+    sum                  = 1.000000000000
+    of the apparent holes, 60.66% is colloid interior
+==============================================================
+all four done
+total 94
+drwxrws---+ 2 <user> sjamali  4096 Sep 30 20:51 .
+drwxrws---+ 2 <user> sjamali  4096 Sep 30 20:50 ..
+-rw-rw----+ 1 <user> sjamali 13043 Sep 30 20:50 occ_A.json
+-rw-rw----+ 1 <user> sjamali 13136 Sep 30 20:51 occ_B.json
+-rw-rw----+ 1 <user> sjamali 13034 Sep 30 20:51 occ_C.json
+-rw-rw----+ 1 <user> sjamali 13037 Sep 30 20:51 occ_D.json
+-rw-rw----+ 1 <user> sjamali  8459 Sep 30 20:47 occ_TEST.json
+-rw-rw----+ 1 <user> sjamali  7901 Sep 30 20:50 slice_A.npz
+-rw-rw----+ 1 <user> sjamali  7858 Sep 30 20:50 slice_B.npz
+-rw-rw----+ 1 <user> sjamali  7755 Sep 30 20:51 slice_C.npz
+-rw-rw----+ 1 <user> sjamali  7484 Sep 30 20:51 slice_D.npz
+-rw-rw----+ 1 <user> sjamali  1824 Sep 30 20:47 slice_TEST.npz
+[mcp] exit=0 wall_s=78 end=2026-09-30T20:51:40-04:00

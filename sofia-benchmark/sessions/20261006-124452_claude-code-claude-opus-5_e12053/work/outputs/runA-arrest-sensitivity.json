@@ -1,0 +1,223 @@
+{
+ "gel_first_step": 0,
+ "gel_last_step": 300000000,
+ "windows": [
+  {
+   "window_fraction": 0.5,
+   "window_name": "last half",
+   "window_steps": [
+    150000000,
+    300000000
+   ],
+   "window_n_frames": 15001,
+   "variants": [
+    {
+     "lag_fraction_of_window": 0.5,
+     "lag_max_frames": 7500,
+     "lag_max_time": 75000.0,
+     "n_decades_fitted": 1.0,
+     "fit_range_time": [
+      7500.0,
+      75000.0
+     ],
+     "n_points": 25,
+     "n_origins_at_lag_max": 7501,
+     "loglog_slope": 0.13158989509523242,
+     "msd_at_lag_max": 0.06382354073633456,
+     "com_drift_removed": true
+    },
+    {
+     "lag_fraction_of_window": 0.25,
+     "lag_max_frames": 3750,
+     "lag_max_time": 37500.0,
+     "n_decades_fitted": 1.0,
+     "fit_range_time": [
+      3750.0,
+      37500.0
+     ],
+     "n_points": 25,
+     "n_origins_at_lag_max": 11251,
+     "loglog_slope": 0.1538008208622416,
+     "msd_at_lag_max": 0.06376200899139382,
+     "com_drift_removed": true
+    },
+    {
+     "lag_fraction_of_window": 0.125,
+     "lag_max_frames": 1875,
+     "lag_max_time": 18750.0,
+     "n_decades_fitted": 1.0,
+     "fit_range_time": [
+      1875.0,
+      18750.0
+     ],
+     "n_points": 25,
+     "n_origins_at_lag_max": 13126,
+     "loglog_slope": 0.14867083446829477,
+     "msd_at_lag_max": 0.057037471160727236,
+     "com_drift_removed": true
+    }
+   ]
+  },
+  {
+   "window_fraction": 0.25,
+   "window_name": "last quarter (the task)",
+   "window_steps": [
+    225000000,
+    300000000
+   ],
+   "window_n_frames": 7501,
+   "variants": [
+    {
+     "lag_fraction_of_window": 0.5,
+     "lag_max_frames": 3750,
+     "lag_max_time": 37500.0,
+     "n_decades_fitted": 1.0,
+     "fit_range_time": [
+      3750.0,
+      37500.0
+     ],
+     "n_points": 25,
+     "n_origins_at_lag_max": 3751,
+     "loglog_slope": 0.2070601424737428,
+     "msd_at_lag_max": 0.07559346855809862,
+     "com_drift_removed": true
+    },
+    {
+     "lag_fraction_of_window": 0.25,
+     "lag_max_frames": 1875,
+     "lag_max_time": 18750.0,
+     "n_decades_fitted": 1.0,
+     "fit_range_time": [
+      1875.0,
+      18750.0
+     ],
+     "n_points": 25,
+     "n_origins_at_lag_max": 5626,
+     "loglog_slope": 0.20927443722898167,
+     "msd_at_lag_max": 0.06704603588646957,
+     "com_drift_removed": true
+    },
+    {
+     "lag_fraction_of_window": 0.125,
+     "lag_max_frames": 937,
+     "lag_max_time": 9370.0,
+     "n_decades_fitted": 1.0,
+     "fit_range_time": [
+      937.0,
+      9370.0
+     ],
+     "n_points": 24,
+     "n_origins_at_lag_max": 6564,
+     "loglog_slope": 0.17128269693512635,
+     "msd_at_lag_max": 0.05463261202900637,
+     "com_drift_removed": true
+    },
+    {
+     "lag_fraction_of_window": 0.25,
+     "lag_max_frames": 1875,
+     "lag_max_time": 18750.0,
+     "n_decades_fitted": 1.0,
+     "fit_range_time": [
+      1875.0,
+      18750.0
+     ],
+     "n_points": 25,
+     "n_origins_at_lag_max": 5626,
+     "loglog_slope": 0.9046857105181788,
+     "msd_at_lag_max": 1.1071316143309684,
+     "com_drift_removed": false
+    },
+    {
+     "lag_fraction_of_window": 0.25,
+     "lag_max_frames": 1875,
+     "lag_max_time": 18750.0,
+     "n_decades_fitted": 0.5,
+     "fit_range_time": [
+      5929.270612815711,
+      18750.0
+     ],
+     "n_points": 13,
+     "n_origins_at_lag_max": 5626,
+     "loglog_slope": 0.2387159698329916,
+     "msd_at_lag_max": 0.06704603588646957,
+     "com_drift_removed": true
+    },
+    {
+     "lag_fraction_of_window": 0.25,
+     "lag_max_frames": 1875,
+     "lag_max_time": 18750.0,
+     "n_decades_fitted": 2.0,
+     "fit_range_time": [
+      187.5,
+      18750.0
+     ],
+     "n_points": 49,
+     "n_origins_at_lag_max": 5626,
+     "loglog_slope": 0.1950101287237336,
+     "msd_at_lag_max": 0.06704603588646957,
+     "com_drift_removed": true
+    }
+   ]
+  },
+  {
+   "window_fraction": 0.125,
+   "window_name": "last eighth",
+   "window_steps": [
+    262500000,
+    300000000
+   ],
+   "window_n_frames": 3751,
+   "variants": [
+    {
+     "lag_fraction_of_window": 0.5,
+     "lag_max_frames": 1875,
+     "lag_max_time": 18750.0,
+     "n_decades_fitted": 1.0,
+     "fit_range_time": [
+      1875.0,
+      18750.0
+     ],
+     "n_points": 25,
+     "n_origins_at_lag_max": 1876,
+     "loglog_slope": 0.14854461791413925,
+     "msd_at_lag_max": 0.06466243065861994,
+     "com_drift_removed": true
+    },
+    {
+     "lag_fraction_of_window": 0.25,
+     "lag_max_frames": 937,
+     "lag_max_time": 9370.0,
+     "n_decades_fitted": 1.0,
+     "fit_range_time": [
+      937.0,
+      9370.0
+     ],
+     "n_points": 24,
+     "n_origins_at_lag_max": 2814,
+     "loglog_slope": 0.17235103195372783,
+     "msd_at_lag_max": 0.05531454045852448,
+     "com_drift_removed": true
+    },
+    {
+     "lag_fraction_of_window": 0.125,
+     "lag_max_frames": 468,
+     "lag_max_time": 4680.0,
+     "n_decades_fitted": 1.0,
+     "fit_range_time": [
+      468.0,
+      4680.0
+     ],
+     "n_points": 25,
+     "n_origins_at_lag_max": 3283,
+     "loglog_slope": 0.17769009349170367,
+     "msd_at_lag_max": 0.054242037130278815,
+     "com_drift_removed": true
+    }
+   ]
+  }
+ ],
+ "slope_min": 0.13158989509523242,
+ "slope_max": 0.9046857105181788,
+ "any_variant_below_0.35": true,
+ "conclusion": "at least one window/lag choice falls to or below 0.35, so the answer DOES depend on the protocol choices and must be reported that way"
+}

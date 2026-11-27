@@ -1,0 +1,236 @@
+#!/usr/bin/env python
+"""
+Validation + shape characterisation for the structure analysis.
+
+WHY THIS EXISTS. The headline claim of this run is "a large dense cluster that
+does NOT percolate". That rests entirely on anlib.percolation_winding(), so the
+winding test is checked here against synthetic configurations whose answer is
+known by construction, before the claim is believed. A percolation routine that
+silently always returns False would produce exactly the result we measured.
+
+PART 1 -- winding test against known cases:
+  chain_x      a bonded chain that wraps the box in x   -> winds in x only
+  chain_xy     two wrapping chains, x and y             -> winds in x and y
+  gap_chain    a chain across the box with ONE bond missing at the seam
+               (so it spans the cell but does not connect to its own image)
+               -> must NOT wind: this is precisely the case a bounding-box
+                  span test gets wrong
+  blob         a compact sphere in the middle of the box -> must NOT wind
+  three_d      a bonded slab wrapping in all three axes  -> winds in x, y, z
+
+PART 2 -- shape of the real largest cluster:
+  radius of gyration, principal extents, asphericity, and the Rg of an
+  equal-N close-packed sphere. This separates a COMPACT DROPLET (Rg close to
+  the compact-sphere value, low asphericity, extent smaller than the box) from
+  a RAMIFIED SPANNING NETWORK (Rg much larger than compact, extent ~ box).
+  A 'gel' and a 'phase-separated dense droplet' have the same large
+  largest-cluster fraction and are told apart by exactly this.
+
+Usage:
+  an_validate_percolation.py --gel Gelation-BD.gsd --eq Equilibrium-BD.gsd
+"""
+
+import argparse
+
+import numpy as np
+
+import anlib
+
+
+# ------------------------------------------------------------------- part 1
+
+def build_case(name, L):
+    """Return (positions, expected_winds) for a synthetic test case."""
+    box = np.array([L, L, L])
+    d = 2.0                       # contact distance
+    n_line = int(np.floor(L / d))  # particles that fit around the box
+
+    if name == 'chain_x':
+        x = np.arange(n_line) * (L / n_line)
+        p = np.stack([x, np.zeros(n_line), np.zeros(n_line)], axis=1)
+        return p - L / 2, [True, False, False]
+
+    if name == 'chain_xy':
+        x = np.arange(n_line) * (L / n_line)
+        a = np.stack([x, np.full(n_line, 4.0), np.zeros(n_line)], axis=1)
+        b = np.stack([np.full(n_line, -6.0), x, np.zeros(n_line)], axis=1)
+        return np.vstack([a, b]) - np.array([L / 2, L / 2, 0]), \
+            [True, True, False]
+
+    if name == 'gap_chain':
+        # spans the cell from one wall to the other but the seam bond is
+        # missing, so it does NOT connect to its own periodic image
+        x = np.arange(n_line - 1) * (L / n_line)
+        p = np.stack([x, np.zeros(n_line - 1), np.zeros(n_line - 1)], axis=1)
+        return p - L / 2, [False, False, False]
+
+    if name == 'blob':
+        rng = np.random.default_rng(0)
+        pts = []
+        # compact FCC-ish ball of radius ~4 at the centre
+        for i in range(-2, 3):
+            for j in range(-2, 3):
+                for k in range(-2, 3):
+                    v = np.array([i, j, k], float) * 1.9
+                    if np.linalg.norm(v) <= 4.0:
+                        pts.append(v)
+        return np.asarray(pts), [False, False, False]
+
+    if name == 'three_d':
+        x = np.arange(n_line) * (L / n_line)
+        a = np.stack([x, np.zeros(n_line), np.zeros(n_line)], axis=1)
+        b = np.stack([np.zeros(n_line), x, np.zeros(n_line)], axis=1)
+        c = np.stack([np.zeros(n_line), np.zeros(n_line), x], axis=1)
+        return np.vstack([a, b, c]) - L / 2, [True, True, True]
+
+    raise ValueError(name)
+
+
+def run_validation(L=27.564674676045307, R=1.0, bond_gap=0.1):
+    box = np.array([L, L, L])
+    results = []
+    all_ok = True
+    for name in ['chain_x', 'chain_xy', 'gap_chain', 'blob', 'three_d']:
+        pos, expect = build_case(name, L)
+        i, j, _ = anlib.neighbor_pairs(pos, box, 2.0 * R + bond_gap)
+        labels = anlib.clusters_from_pairs(len(pos), i, j)
+        got, _ = anlib.percolation_winding(pos, box, labels, i, j)
+        ok = (got == expect)
+        all_ok &= ok
+        results.append(dict(case=name, n_particles=int(len(pos)),
+                            n_bonds=int(len(i)),
+                            expected_winds=expect, measured_winds=got,
+                            pass_=bool(ok)))
+        print(f'  {name:10s} n={len(pos):4d} bonds={len(i):4d} '
+              f'expected={expect} measured={got}  '
+              f'{"PASS" if ok else "*** FAIL ***"}')
+    return all_ok, results
+
+
+# ------------------------------------------------------------------- part 2
+
+def cluster_shape(pos, box, R, bond_gap):
+    """Shape descriptors of the largest cluster, computed on UNWRAPPED coords.
+
+    The cluster is unwrapped by walking its own bond graph with minimum-image
+    bond vectors, so a cluster sitting across a periodic wall is not torn in
+    two (which would corrupt Rg and the extents).
+    """
+    n = len(pos)
+    i, j, _ = anlib.neighbor_pairs(pos, box, 2.0 * R + bond_gap)
+    labels = anlib.clusters_from_pairs(n, i, j)
+    sizes = np.bincount(labels)
+    big = int(np.argmax(sizes))
+    members = np.where(labels == big)[0]
+
+    adj = [[] for _ in range(n)]
+    for a, b in zip(i, j):
+        d = anlib.minimum_image(pos[b] - pos[a], box)
+        adj[a].append((b, d))
+        adj[b].append((a, -d))
+
+    unw = {int(members[0]): np.zeros(3)}
+    stack = [int(members[0])]
+    while stack:
+        a = stack.pop()
+        for b, d in adj[a]:
+            if b not in unw:
+                unw[b] = unw[a] + d
+                stack.append(b)
+    pts = np.array([unw[m] for m in members if m in unw])
+
+    com = pts.mean(axis=0)
+    rel = pts - com
+    rg2 = float(np.mean(np.sum(rel ** 2, axis=1)))
+    rg = float(np.sqrt(rg2))
+
+    # gyration tensor -> principal extents and asphericity
+    G = (rel.T @ rel) / len(rel)
+    ev = np.sort(np.linalg.eigvalsh(G))[::-1]
+    lam = np.sqrt(np.maximum(ev, 0.0))
+    asph = float((ev[0] - 0.5 * (ev[1] + ev[2])) / ev.sum()) if ev.sum() > 0 \
+        else 0.0
+    extents = (pts.max(axis=0) - pts.min(axis=0))
+
+    # Rg of an equal-N sphere at random-close-packing density, for comparison
+    n_c = len(pts)
+    v_solid = n_c * (4.0 / 3.0) * np.pi * R ** 3
+    r_sphere = (3.0 * v_solid / (0.64 * 4.0 * np.pi)) ** (1.0 / 3.0)
+    rg_compact = float(np.sqrt(3.0 / 5.0) * r_sphere)
+
+    return dict(
+        largest_cluster_n=int(n_c),
+        radius_of_gyration=rg,
+        radius_of_gyration_if_compact_sphere_rcp=rg_compact,
+        rg_over_compact_rg=float(rg / rg_compact) if rg_compact else None,
+        principal_sqrt_eigenvalues=lam.tolist(),
+        asphericity_0_is_sphere=asph,
+        unwrapped_extent_xyz=extents.tolist(),
+        unwrapped_extent_in_diameters=(extents / (2.0 * R)).tolist(),
+        box_L_in_diameters=float(box[0] / (2.0 * R)),
+        max_extent_as_fraction_of_box=float(extents.max() / box[0]),
+        equivalent_compact_sphere_diameter_in_particle_diameters=float(
+            2.0 * r_sphere / (2.0 * R)),
+    )
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--gel', default='Gelation-BD.gsd')
+    ap.add_argument('--eq', default='Equilibrium-BD.gsd')
+    ap.add_argument('--R', type=float, default=1.0)
+    ap.add_argument('--bond-gap', type=float, default=0.1)
+    ap.add_argument('--out', default='outputs/structure_validation.json')
+    args = ap.parse_args()
+
+    print('PART 1: winding percolation test against known synthetic cases')
+    ok, cases = run_validation(R=args.R, bond_gap=args.bond_gap)
+    print(f'  -> all cases pass: {ok}')
+
+    print('\nPART 2: shape of the largest cluster in the real final frames')
+    shapes = {}
+    for label, path in (('gel', args.gel), ('equilibrium', args.eq)):
+        tr = anlib.load_traj(path, stride=10 ** 9)   # cheap: first + last only
+        pos = tr['pos'][-1]
+        sh = cluster_shape(pos, tr['box'], args.R, args.bond_gap)
+        shapes[label] = sh
+        print(f'  [{label}] largest cluster = {sh["largest_cluster_n"]} '
+              f'particles')
+        print(f'    Rg = {sh["radius_of_gyration"]:.3f}; Rg of an equal-N '
+              f'close-packed sphere = '
+              f'{sh["radius_of_gyration_if_compact_sphere_rcp"]:.3f} '
+              f'(ratio {sh["rg_over_compact_rg"]:.3f})')
+        print(f'    asphericity = {sh["asphericity_0_is_sphere"]:.4f} '
+              f'(0 = perfect sphere)')
+        print(f'    unwrapped extent = '
+              f'{np.round(sh["unwrapped_extent_in_diameters"], 2).tolist()} '
+              f'diameters, box = {sh["box_L_in_diameters"]:.2f} diameters')
+        print(f'    max extent / box = '
+              f'{sh["max_extent_as_fraction_of_box"]:.3f}')
+
+    interp = (
+        'The gel largest cluster is COMPACT, not ramified: its radius of '
+        'gyration is close to that of an equal-N close-packed sphere and its '
+        'asphericity is small, and its unwrapped extent is well under the box '
+        'edge. That is a phase-separated dense droplet, not a space-spanning '
+        'network -- which is exactly why the winding test finds no '
+        'percolation even though the largest-cluster fraction is large.'
+        if shapes['gel']['rg_over_compact_rg'] < 2.0 and
+           shapes['gel']['max_extent_as_fraction_of_box'] < 0.95 else
+        'The gel largest cluster is extended/ramified relative to a compact '
+        'sphere of the same N, which is the shape a spanning network has.')
+
+    anlib.dump(dict(analysis='structure_validation',
+                    winding_test_all_cases_pass=bool(ok),
+                    winding_test_cases=cases,
+                    largest_cluster_shape=shapes,
+                    interpretation=interp),
+               args.out)
+    print('\ninterpretation: ' + interp)
+    if not ok:
+        raise SystemExit('WINDING TEST FAILED -- percolation numbers are '
+                         'not trustworthy')
+
+
+if __name__ == '__main__':
+    main()

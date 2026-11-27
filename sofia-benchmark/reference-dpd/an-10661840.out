@@ -1,0 +1,34 @@
+###### fix the non-ASCII apostrophes that break f2py (COMMENTS ONLY, lines 839-840)
+  replaced 2 U+2019 characters with ASCII apostrophes (comment text only)
+###### compile
+  BUILD FAILED
+    setup(ext_modules=[ext])
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/distutils/core.py", line 169, in setup
+    return old_setup(**new_attr)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/__init__.py", line 117, in setup
+    return distutils.core.setup(**attrs)  # type: ignore[return-value]
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/core.py", line 186, in setup
+    return run_commands(dist)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/core.py", line 202, in run_commands
+    dist.run_commands()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 1000, in run_commands
+    self.run_command(cmd)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/dist.py", line 1107, in run_command
+    super().run_command(command)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 1019, in run_command
+    cmd_obj.run()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/distutils/command/build.py", line 62, in run
+    old_build.run(self)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/command/build.py", line 135, in run
+    self.run_command(cmd_name)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/cmd.py", line 341, in run_command
+    self.distribution.run_command(command)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/dist.py", line 1107, in run_command
+    super().run_command(command)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 1019, in run_command
+    cmd_obj.run()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/distutils/command/build_ext.py", line 135, in run
+    self.compiler = new_compiler(compiler=compiler_type,
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/distutils/ccompiler.py", line 792, in new_compiler
+    compiler = klass(None, dry_run, force)
+TypeError: Compiler.__init__() takes from 1 to 3 positional arguments but 4 were given

@@ -1,0 +1,8 @@
+hoomd 4.2.1
+################ seed303  (Thu Oct  1 04:27:57 PM EDT 2026)  node c0670  CPU
+Initialization file already exists. No new files created.
+---- equilibrium (D0 = 0)
+Equilibrium file already exists. No new files created.
+---- gelation 1e8 steps (D0 = 20 kT)
+Brownian Dynamics equilibrium state is being brought to quasi-steady state gelation
+---- done Thu Oct  1 04:28:00 PM EDT 2026

@@ -1,0 +1,17 @@
+hoomd 4.2.1
+### ref3000  N=3000 phi=0.10  L=50.0883  (Mon Oct  5 01:30:25 PM EDT 2026)  node d1017
+New Brownian Dynamics initialization file is being created
+New Brownian dynamics initialization file (init-BD.gsd) created.
+
+Seed for Random Number Generator: 3001
+Simulation volume: L_X = 50.088337989, L_Y = 50.088337989, L_Z = 50.088337989
+Volume fraction: 0.1
+
+Total number of particles: 3000
+Total number of colloid particles: 3000
+Brownian Dynamics initialization state is being brought to equilibrium
+New Brownian Dynamics equilibrium state (Equilibrium-BD.gsd) created.
+Brownian Dynamics equilibrium state is being brought to quasi-steady state gelation
+New Brownian Dyanmics gelation state (Gelation-BD.gsd) created.
+### done Mon Oct  5 04:35:21 PM EDT 2026
+-rw-rw----+ 1 <user> users 1.3G Oct  5 16:35 /projects/props/Narges/agent-benchmark/reference-bd-3000/ref3000/3-gelation/Gelation-BD.gsd

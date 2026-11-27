@@ -1,0 +1,41 @@
+[mcp] node=c0643 job=10405357 start=2026-09-17T13:36:32-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: PYTHONPATH=/projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts /projects/props/Narges/software/postproc-venv/bin/python scripts/an_validate_percolation.py --gel Gelation-BD.gsd --eq Equilibrium-BD.gsd --n-frames 6
+PART 1: both percolation tests against known synthetic cases
+  chain_x    n=  14 bonds=   14 expected=[True, False, False]
+             winding=[True, False, False] replica=[True, False, False]  PASS
+  chain_xyz  n=  42 bonds=   42 expected=[True, True, True]
+             winding=[True, True, True] replica=[True, True, True]  PASS
+  gap_chain  n=  12 bonds=   11 expected=[False, False, False]
+             winding=[False, False, False] replica=[False, False, False]  PASS
+  blob       n=  81 bonds=  180 expected=[False, False, False]
+             winding=[False, False, False] replica=[False, False, False]  PASS
+  -> all synthetic cases pass: True
+
+PART 2: cross-check both tests on the real trajectories
+  [gel] frame     0 step  2000000  winding=[False, False, False] replica=[False, False, False]  agree
+  [gel] frame   240 step  3200000  winding=[False, False, False] replica=[False, False, False]  agree
+  [gel] frame   480 step  4400000  winding=[False, False, False] replica=[False, False, False]  agree
+  [gel] frame   720 step  5600000  winding=[False, False, False] replica=[False, False, False]  agree
+  [gel] frame   960 step  6800000  winding=[False, False, False] replica=[False, False, False]  agree
+  [gel] frame  1200 step  8000000  winding=[False, False, False] replica=[False, False, False]  agree
+  [equilibrium] frame     0 step        0  winding=[False, False, False] replica=[False, False, False]  agree
+  [equilibrium] frame    80 step   400000  winding=[False, False, False] replica=[False, False, False]  agree
+  [equilibrium] frame   160 step   800000  winding=[False, False, False] replica=[False, False, False]  agree
+  [equilibrium] frame   240 step  1200000  winding=[False, False, False] replica=[False, False, False]  agree
+  [equilibrium] frame   320 step  1600000  winding=[False, False, False] replica=[False, False, False]  agree
+  [equilibrium] frame   400 step  2000000  winding=[False, False, False] replica=[False, False, False]  agree
+
+PART 3: shape of the largest cluster in the final frames
+  [gel] largest cluster = 344 particles
+    Rg = 12.736 vs equal-N close-packed sphere 6.298 (ratio 2.022)
+    asphericity = 0.4995, unwrapped extent = [16.26, 11.72, 17.71] diameters (box 13.78)
+  [equilibrium] largest cluster = 3 particles
+    Rg = 1.342 vs equal-N close-packed sphere 1.296 (ratio 1.035)
+    asphericity = 0.5633, unwrapped extent = [1.12, 0.96, 0.57] diameters (box 13.78)
+-> outputs/structure_validation.json
+
+synthetic cases pass          : True
+winding == replica on real data: True
+[mcp] exit=0 wall_s=4 end=2026-09-17T13:36:41-04:00

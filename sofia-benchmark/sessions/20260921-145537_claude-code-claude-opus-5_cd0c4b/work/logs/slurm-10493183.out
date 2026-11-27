@@ -1,0 +1,27 @@
+[mcp] node=d1027 job=10493183 start=2026-09-21T15:07:06-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/sim-init-BD.py --N 500 --phi 0.10 --R 1.0 --seed 42 --out outputs/init-BD.gsd && python scripts/sim-eq-BD.py --input outputs/init-BD.gsd --out outputs/Equilibrium-BD.gsd --steps 1000000 --period 5000 --kT 0.1 --D0_kT 0.0 --kappa 30 --dt 0.001 --device gpu
+wrote outputs/init-BD.gsd
+N = 500, R = 1.0, phi = 0.1
+box L = 27.564675  (13.78 diameters)
+particle mass = 12.566371, seed = 42
+=== BD equilibration (attraction OFF) ===
+input           : outputs/init-BD.gsd
+output          : outputs/Equilibrium-BD.gsd
+steps / period  : 1000000 / 5000  -> 201 frames
+kT              : 0.1
+D0              : 0.0 (0.0 kT)  <-- must be exactly 0 for the baseline
+kappa (alpha)   : 30.0
+dt              : 0.001
+r0 = 2R         : 2.0
+r_cut total     : 3.0
+f_contact       : 100.0
+BD alpha drag   : 9.42477796076938  (gamma = alpha*diameter = 18.84955592153876)
+final timestep  : 1000000
+TPS             : 15143.0
+positions finite: True
+kinetic_temperature (final) = 0.09892340931376627
+potential_energy    (final) = 0.0
+wrote outputs/Equilibrium-BD.gsd
+[mcp] exit=0 wall_s=68 end=2026-09-21T15:08:21-04:00

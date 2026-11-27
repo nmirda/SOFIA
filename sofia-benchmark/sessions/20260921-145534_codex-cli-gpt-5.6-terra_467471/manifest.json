@@ -1,0 +1,16 @@
+{
+ "session_id": "20260921-145534_codex-cli-gpt-5.6-terra_467471",
+ "agent_name": "codex-cli",
+ "model": "gpt-5.6-terra",
+ "task_id": "bd-gel-phi010",
+ "task_prompt": "Run a BD colloid gelation at phi=0.10; equilibrate without attraction; gel until sustained 3-D percolation for 10 written frames; complete all mandated post-processing and six figures.",
+ "harness": "",
+ "notes": "",
+ "started_at": "2026-09-21T18:55:35+00:00",
+ "cluster": {
+  "host": "<user>@<cluster-host>",
+  "env_script": "/projects/props/Narges/software/hoomd_mod_env.sh",
+  "hoomd_pkg": "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd"
+ },
+ "server_version": "1.0.0"
+}

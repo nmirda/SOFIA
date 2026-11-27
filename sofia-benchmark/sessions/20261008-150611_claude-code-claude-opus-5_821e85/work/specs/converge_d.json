@@ -1,0 +1,5 @@
+[
+ {"tag": "cv_kT1em05_s0", "kT": 1e-5, "seed": 6000, "steps": 10000000, "write_dt": 100.0},
+ {"tag": "cv_kT1em05_s1", "kT": 1e-5, "seed": 6097, "steps": 10000000, "write_dt": 100.0},
+ {"tag": "cv_kT1em05_s2", "kT": 1e-5, "seed": 6194, "steps": 10000000, "write_dt": 100.0}
+]

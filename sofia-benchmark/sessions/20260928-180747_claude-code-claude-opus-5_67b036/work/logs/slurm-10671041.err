@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20260928-180747_claude-code-claude-opus-5_67b036/work/scripts/make_figures_std_lib.py", line 299, in <module>
+    main()
+  File "/projects/props/Narges/agent-benchmark/sessions/20260928-180747_claude-code-claude-opus-5_67b036/work/scripts/make_figures_std_lib.py", line 276, in main
+    fig_msd(G, E, V, paths['fig_msd.png'])
+  File "/projects/props/Narges/agent-benchmark/sessions/20260928-180747_claude-code-claude-opus-5_67b036/work/scripts/make_figures_std_lib.py", line 65, in fig_msd
+    dr = verdict['evidence']['dynamical'].get('D_ratio_gel_over_equilibrium')
+KeyError: 'dynamical'

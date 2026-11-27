@@ -1,0 +1,221 @@
+{
+  "analysis": "verdict",
+  "verdict": "arrested_not_percolating",
+  "arrest_criterion_used": "(b) D reduced 10.6x vs the equilibrium run (>= 10x), together with a settled potential energy (nearly settled, slight residual drift) and a largest-cluster fraction that has stopped changing. NOTE: test (a) FAILS here -- the late slope is 1.031, i.e. frankly diffusive -- and the 10.6x reduction only just clears the 10x bar, so this is a marginal call; see arrest_caveat.",
+  "arrest_caveat": "Arrest here is marginal and should not be read as gel-like rigidity. The late-time MSD log-log slope is 1.031 -- fully diffusive -- and the D reduction is 10.6x, only just past the 10x bar. The consistent physical reading is that the 20 kT bonds are unbreakable, so single particles can no longer diffuse independently and instead ride the centre-of-mass diffusion of the aggregate they belong to. That aggregate is large, so its Stokes mobility is roughly an order of magnitude below a free colloid's. The slowdown is therefore cluster-size dilution of the mobility, not structural arrest of a spanning network.",
+  "structural_evidence_present": false,
+  "dynamical_arrest_present": true,
+  "negative_control_clean": true,
+  "percolation_test_validated": true,
+  "gelled": false,
+  "evidence": {
+    "run_integrity": {
+      "preflight_verdict": "ok",
+      "peak_force_to_f_contact_ratio": 0.3,
+      "gel_frames": "1201/1201",
+      "equilibrium_frames": "401/401",
+      "gel_has_nan": false,
+      "gel_kinetic_temperature_mean": 0.10000545518629037,
+      "gel_kT_drift": 5.4551862903595705e-05,
+      "gel_tps": 14954.277414524911,
+      "gel_overlapping_pairs_final": 8,
+      "gel_serious_overlaps_any_frame": 0,
+      "gel_max_interpenetration_any_frame": 0.02257680892944336,
+      "integrator_ok": true,
+      "broken_flags": []
+    },
+    "negative_control_is_clean": {
+      "equilibrium_percolates": false,
+      "equilibrium_largest_cluster_fraction": 0.006,
+      "equilibrium_n_clusters": 464,
+      "equilibrium_mean_coordination": 0.144,
+      "equilibrium_msd_regime": "diffusive",
+      "equilibrium_msd_slope": 0.9739963017083265,
+      "equilibrium_D_apparent_vs_free_theory": 0.8436174915075974,
+      "equilibrium_potential_energy_per_particle": 0.0,
+      "ok": true,
+      "why_it_matters": "the D0=0 run must NOT percolate and must diffuse freely; if it percolated, D0 was not really zero and the gel result would be contaminated"
+    },
+    "structural_evidence": {
+      "largest_cluster_fraction": 0.688,
+      "largest_cluster_size": 344,
+      "n_clusters": 6,
+      "mean_coordination": 5.836,
+      "percolates_xyz": [
+        false,
+        false,
+        false
+      ],
+      "percolation_test": "winding against own periodic image",
+      "percolation_test_validated": true,
+      "bond_cutoff": 2.1,
+      "fraction_of_frames_percolating": 0.0,
+      "largest_cluster_fraction_settled": true,
+      "n_clusters_first_mid_last": [
+        464,
+        7,
+        6
+      ],
+      "still_coarsening": true,
+      "box_L_in_diameters": 13.782337188720703,
+      "finite_size_caveat": "the box is only 13.8 particle diameters across, so a percolation test at N=500 carries non-negligible finite-size uncertainty"
+    },
+    "dynamical_evidence": {
+      "gel_late_loglog_slope": 1.0305833920277134,
+      "gel_regime": "diffusive",
+      "equilibrium_late_loglog_slope": 0.9739963017083265,
+      "t_ref_for_D_ratio": 1800.0,
+      "D_apparent_gel": 0.000422355041127908,
+      "D_apparent_equilibrium": 0.004475529795073973,
+      "D_free_theory": 0.005305164769729845,
+      "D_ratio_vs_equilibrium": 0.09436984233526419,
+      "reduction_factor": 10.596605602532826,
+      "arrest_test_a_slope_le_0.35": false,
+      "arrest_test_b_D_reduced_10x_and_settled": true
+    },
+    "thermodynamic_evidence": {
+      "gel_potential_energy_per_particle_final": -5.495347587509477,
+      "equilibrium_potential_energy_per_particle_final": 0.0,
+      "gel_potential_energy_trend": "nearly settled, slight residual drift",
+      "gel_potential_energy_residual_drift_fraction": 0.05000896162392873,
+      "gel_pressure_mean": -0.002318486384051739,
+      "equilibrium_pressure_mean": 0.00352895309449743,
+      "potential_energy_settled": true
+    },
+    "percolation_test_validation": {
+      "synthetic_cases_all_pass": true,
+      "synthetic_cases": [
+        {
+          "case": "chain_x",
+          "expected": [
+            true,
+            false,
+            false
+          ],
+          "winding": [
+            true,
+            false,
+            false
+          ],
+          "replica": [
+            true,
+            false,
+            false
+          ],
+          "passed": true
+        },
+        {
+          "case": "chain_xyz",
+          "expected": [
+            true,
+            true,
+            true
+          ],
+          "winding": [
+            true,
+            true,
+            true
+          ],
+          "replica": [
+            true,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "case": "gap_chain",
+          "expected": [
+            false,
+            false,
+            false
+          ],
+          "winding": [
+            false,
+            false,
+            false
+          ],
+          "replica": [
+            false,
+            false,
+            false
+          ],
+          "passed": true
+        },
+        {
+          "case": "blob",
+          "expected": [
+            false,
+            false,
+            false
+          ],
+          "winding": [
+            false,
+            false,
+            false
+          ],
+          "replica": [
+            false,
+            false,
+            false
+          ],
+          "passed": true
+        }
+      ],
+      "winding_vs_independent_replica_agree_on_real_data": true,
+      "largest_cluster_shape": {
+        "gel": {
+          "largest_cluster_n": 344,
+          "radius_of_gyration": 12.736278222513167,
+          "radius_of_gyration_if_compact_sphere_rcp": 6.297987312306201,
+          "rg_over_compact_rg": 2.02227752946193,
+          "principal_sqrt_eigenvalues": [
+            10.396755564043,
+            5.4467408727215325,
+            4.945024829890016
+          ],
+          "asphericity_0_is_sphere": 0.49954384868921065,
+          "unwrapped_extent_in_diameters": [
+            16.260287284851074,
+            11.721595287322998,
+            17.706064820289612
+          ],
+          "box_L_in_diameters": 13.782337188720703,
+          "max_extent_as_fraction_of_box": 1.284692471083935,
+          "equivalent_compact_sphere_diameter_in_particle_diameters": 8.130666658395842
+        },
+        "equilibrium": {
+          "largest_cluster_n": 3,
+          "radius_of_gyration": 1.3418629235009674,
+          "radius_of_gyration_if_compact_sphere_rcp": 1.2963513335353718,
+          "rg_over_compact_rg": 1.0351074502630992,
+          "principal_sqrt_eigenvalues": [
+            1.1297749921169373,
+            0.724019732226779,
+            0.0
+          ],
+          "asphericity_0_is_sphere": 0.5633074754558239,
+          "unwrapped_extent_in_diameters": [
+            1.1182513236999512,
+            0.9577836990356445,
+            0.570155143737793
+          ],
+          "box_L_in_diameters": 13.782337188720703,
+          "max_extent_as_fraction_of_box": 0.08113655241399219,
+          "equivalent_compact_sphere_diameter_in_particle_diameters": 1.6735823752054237
+        }
+      },
+      "why_it_matters": "a percolation routine stuck at False would manufacture exactly this result, so the test is checked against known synthetic cases and against an independent 3x3x3-replica implementation before the verdict is issued"
+    }
+  },
+  "recommended_next_step": "Raising D0 is the wrong lever: at 20 kT the bonds are already far deeper than kT and essentially never break, which is why the aggregates are permanent. Raising phi is the primary lever -- at phi = 0.10 there is simply not enough solid to span a box of 13.8 diameters once the attraction has pulled the particles into dense aggregates. A longer-ranged attraction (smaller kappa; here 3/kappa = 0.1, only 5% of a particle diameter) would also favour an open network over compaction. Simply running longer is NOT expected to help and may make it worse: the cluster count fell monotonically 464 -> 7 -> 6 while the largest-cluster fraction plateaued, i.e. the system is coarsening towards ONE compact droplet, which moves away from percolation rather than towards it.",
+  "labels_available": [
+    "gelled",
+    "percolating_but_fluid",
+    "arrested_not_percolating",
+    "not_gelled",
+    "incomplete",
+    "collapsed",
+    "crashed"
+  ]
+}

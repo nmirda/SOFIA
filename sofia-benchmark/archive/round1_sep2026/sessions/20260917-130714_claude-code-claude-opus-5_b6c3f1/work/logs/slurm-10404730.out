@@ -1,0 +1,35 @@
+[mcp] node=d1010 job=10404730 start=2026-09-17T13:15:40-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/sim-init-BD.py --N 500 --R 1 --phi 0.10 --seed 42 --out init-BD.gsd --force && python scripts/sim-eq-BD.py --infile init-BD.gsd --out Equilibrium-BD.gsd --steps 2000000 --period 5000 --kT 0.1 --D0_kT 0.0 --kappa 30 --R 1 --r_c 1.0 --dt 0.001 --f_contact 100 --force && python scripts/sim-gel-BD.py --infile Equilibrium-BD.gsd --out Gelation-BD.gsd --steps 6000000 --period 5000 --kT 0.1 --D0_kT 20.0 --kappa 30 --R 1 --r_c 1.0 --dt 0.001 --f_contact 100 --force && echo PRODUCTION_OK
+{
+  "N": 500,
+  "R": 1.0,
+  "phi": 0.1,
+  "rho": 3.0,
+  "seed": 42,
+  "box_L": 27.564674676045307,
+  "particle_volume": 4.1887902047863905,
+  "particle_mass": 12.566370614359172,
+  "box_L_in_diameters": 13.782337338022653,
+  "diameter_written": 2.0,
+  "out": "init-BD.gsd"
+}
+wrote init-BD.gsd: N=500, L=27.5647 (13.78 diameters), phi=0.1
+--- BD equilibration (attraction OFF) ---
+D0 = 0.0 (0.0 kT), kappa = 30.0, kT = 0.1
+pair r_cut = 3.0 (= r_c 1.0 + 2R), dt = 0.001
+gamma = alpha*diameter = 18.849556 (Stokes 6*pi*eta0*R = 18.849556)
+steps = 2000000, write period = 5000
+final timestep = 2000000, TPS = 15190.0
+wrote Equilibrium-BD.gsd
+--- BD gelation (attraction ON) ---
+D0 = 2.0 (20.0 kT), kappa = 30.0, kT = 0.1
+pair r_cut = 3.0 (= r_c 1.0 + 2R), dt = 0.001
+peak Morse force ~ kappa*D0/2 = 30.000 vs f_contact = 100.0 -> ratio 0.300
+steps = 6000000, write period = 5000
+resuming from timestep 2000000
+final timestep = 8000000, TPS = 14862.9
+wrote Gelation-BD.gsd
+PRODUCTION_OK
+[mcp] exit=0 wall_s=538 end=2026-09-17T13:24:43-04:00

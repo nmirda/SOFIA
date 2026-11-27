@@ -1,0 +1,9 @@
+[mcp] node=c0630 job=10926751 start=2026-10-08T16:47:31-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/run_sweep.py --spec specs/converge_b.json --outdir outputs/converge --results outputs/converge_res_b.json
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x14ffe4f70190>
+1 runs queued (shard 0/1)
+[1/1] cv_kT2p3em06_s1: kT=2.3e-06 D=6.22779e-06 slope=0.989 kT_meas=2.2985369716124913e-06 (8381.1s)
+all done in 8443.1s, 1/1 ok -> outputs/converge_res_b.json
+[mcp] exit=0 wall_s=8444 end=2026-10-08T19:08:22-04:00

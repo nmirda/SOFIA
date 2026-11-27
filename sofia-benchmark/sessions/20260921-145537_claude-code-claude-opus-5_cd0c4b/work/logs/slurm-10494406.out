@@ -1,0 +1,3 @@
+[mcp] node=c0618 job=10494406 start=2026-09-21T16:02:59-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True

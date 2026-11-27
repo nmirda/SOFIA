@@ -1,0 +1,13 @@
+{
+  "N": 500,
+  "R": 1.0,
+  "phi": 0.1,
+  "rho": 3.0,
+  "seed": 42,
+  "box_L": 27.564674676045307,
+  "particle_volume": 4.1887902047863905,
+  "particle_mass": 12.566370614359172,
+  "box_L_in_diameters": 13.782337338022653,
+  "diameter_written": 2.0,
+  "out": "init-BD.gsd"
+}

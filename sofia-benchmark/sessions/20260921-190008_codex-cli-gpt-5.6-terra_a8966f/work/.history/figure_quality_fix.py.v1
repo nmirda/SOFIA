@@ -1,0 +1,7 @@
+src=open("scripts/figure_quality.py").read()
+src=src.replace('ax[1].set(xlabel="simulation timestep",ylabel="potential energy (ε)")','ax[1].set(xlabel="simulation timestep (10⁶ steps)",ylabel="potential energy (ε)")')
+src=src.replace('ax[0].legend(loc="upper right",ncol=1,frameon=True,edgecolor="0.8")','fig.legend(loc="center left",bbox_to_anchor=(1.01,.5),ncol=1,frameon=True,edgecolor="0.8")')
+src=src.replace('ax[1].set(xlabel="simulation timestep",ylabel="mean coordination number")','ax[1].set(xlabel="simulation timestep (10⁶ steps)",ylabel="mean coordination number")')
+src=src.replace('ax.legend(loc="upper right",frameon=True,edgecolor="0.8");ax.grid(alpha=.18)\nfig.savefig(f"{OUT}/fig_clusters.png"', 'fig.legend(loc="center left",bbox_to_anchor=(1.01,.5),frameon=True,edgecolor="0.8");ax.grid(alpha=.18)\nfig.savefig(f"{OUT}/fig_clusters.png"')
+src=src.replace('ax.set(xlabel="gelation timestep",ylabel="largest-cluster fraction"', 'ax.set(xlabel="gelation timestep (10⁶ steps)",ylabel="largest-cluster fraction"')
+exec(compile(src,"figure_quality.py","exec"))

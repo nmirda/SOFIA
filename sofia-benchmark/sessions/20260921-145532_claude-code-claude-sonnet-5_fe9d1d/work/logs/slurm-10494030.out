@@ -1,0 +1,26 @@
+[mcp] node=c0607 job=10494030 start=2026-09-21T15:47:42-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python3 scripts/make_verdict.py
+{
+  "verdict": "gelled",
+  "evidence": [
+    "box size = 13.78 particle diameters across (L=27.565, diameter=2.0) -- N=500,phi=0.10 is a modest box, finite-size effects on percolation are not negligible",
+    "equilibration baseline: largest_cluster_fraction_final=0.0060, n_clusters_final=461, percolates_xyz_final=False (no attraction, correctly shows no structure)",
+    "gel structure: largest_cluster_fraction_final=1.0000, n_clusters_final=1, percolates_xyz_final=True",
+    "percolation onsets (step): 1D=720000, 2D=1780000, 3D=4660000",
+    "sustained 3D percolation: 268 consecutive written frames (>= 10 required), starting at step onset_3dir_step reported above",
+    "gel MSD late-time log-log slope = 1.028 (looks diffusive by slope alone)",
+    "gel diffusion coefficient reduced by D_ratio=0.0501 vs the equilibrium (D0=0) run, i.e. a 20x slowdown",
+    "gel potential energy trend: falling_then_flat",
+    "gel largest-cluster fraction is flat over the final quarter of the run (see structure_analysis.json)",
+    "no NaN/inf positions in either trajectory; no runaway interpenetration detected"
+  ],
+  "recommended_next_step": "Result stands as a gelled network. D0=20kT is already deep; further characterization (not correction) could look at gel aging/coarsening over longer times, or elastic response, rather than changing D0.",
+  "arrest_criterion_used": "D_ratio<=0.1_with_settled_PE_and_flat_lcf",
+  "box_size_particle_diameters": 13.782337188720703,
+  "sustained_3d_percolation_onset_step": 4660000,
+  "d_ratio_vs_equilibrium": 0.05008075347999688,
+  "msd_late_slope": 1.0280331903547173
+}
+[mcp] exit=0 wall_s=0 end=2026-09-21T15:47:57-04:00

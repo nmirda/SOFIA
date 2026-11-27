@@ -1,0 +1,5 @@
+[mcp] node=c0219 job=10369370 start=2026-09-15T19:45:24-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash run_analysis_steady.sh
+[mcp] exit=1 wall_s=4 end=2026-09-15T19:45:34-04:00

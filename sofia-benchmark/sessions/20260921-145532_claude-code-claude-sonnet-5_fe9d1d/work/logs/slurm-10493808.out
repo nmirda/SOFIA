@@ -1,0 +1,8 @@
+[mcp] node=c0239 job=10493808 start=2026-09-21T15:37:17-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python3 scripts/analyze_log_thermo.py
+equilibrium kT_mean=0.09995598075124831 kT_drift=0.00044019248751692164 PE_trend=flat tps_mean=15618.320104776145 verdict=kT_mean=0.1000 drift=0.0% vs target 0.10 (OK); PE trend: flat
+gel kT_mean=0.10005416094721249 kT_drift=0.0005416094721248654 PE_trend=falling_then_flat tps_mean=15014.864222882243 verdict=kT_mean=0.1001 drift=0.1% vs target 0.10 (OK); PE trend: falling_then_flat
+Wrote outputs/log_analysis.json
+[mcp] exit=0 wall_s=2 end=2026-09-21T15:37:32-04:00

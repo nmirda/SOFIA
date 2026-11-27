@@ -1,0 +1,7 @@
+[mcp] node=d1022 job=10369390 start=2026-09-15T19:48:28-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python equilibrate_bd_gel_final.py && python gelate_bd_gel_final.py
+200000
+5200000
+[mcp] exit=0 wall_s=165 end=2026-09-15T19:51:17-04:00

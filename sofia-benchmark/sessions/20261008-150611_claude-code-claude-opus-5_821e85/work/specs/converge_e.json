@@ -1,0 +1,8 @@
+[
+ {"tag": "cv_kT0p0001_s0", "kT": 1e-4, "seed": 6000, "steps": 3000000, "write_dt": 30.0},
+ {"tag": "cv_kT0p0001_s1", "kT": 1e-4, "seed": 6097, "steps": 3000000, "write_dt": 30.0},
+ {"tag": "cv_kT0p0001_s2", "kT": 1e-4, "seed": 6194, "steps": 3000000, "write_dt": 30.0},
+ {"tag": "cv_kT0p001_s0", "kT": 1e-3, "seed": 6000, "steps": 1000000, "write_dt": 10.0},
+ {"tag": "cv_kT0p001_s1", "kT": 1e-3, "seed": 6097, "steps": 1000000, "write_dt": 10.0},
+ {"tag": "cv_kT0p001_s2", "kT": 1e-3, "seed": 6194, "steps": 1000000, "write_dt": 10.0}
+]

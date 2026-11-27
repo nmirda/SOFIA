@@ -1,0 +1,12 @@
+[mcp] node=c0614 job=10369299 start=2026-09-15T19:40:20-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python run_analysis.py
+Starting post-processing data analysis...
+Equilibrium: Max cluster size = 16/500, Percolates = False, Mean coord = 0.97
+Gelation: Max cluster size = 500/500, Percolates = True, Mean coord = 6.32
+Post-processing complete and 4 analysis figures saved.
+Rendering snapshots with matplotlib 3D scatter...
+fig_render.png saved successfully.
+All postprocessing scripts executed successfully!
+[mcp] exit=0 wall_s=10 end=2026-09-15T19:40:37-04:00

@@ -1,0 +1,14 @@
+file 1 colloid: frame 150, step 1600000, 105 drawn, radius 1-1
+file 2 colloid: frame 150, step 1600000, 105 drawn, radius 1-1
+file 3 colloid: frame 150, step 1600000, 105 drawn, radius 1-1
+file 4 colloid: frame 150, step 1600000, 105 drawn, radius 1-1
+file 5 colloid: frame 150, step 1600000, 105 drawn, radius 1-1
+file 6 colloid: frame 150, step 1600000, 105 drawn, radius 1-1
+file 7 colloid: frame 150, step 1600000, 105 drawn, radius 0.1-0.1
+file 8 colloid: frame 50, step 600000, 105 drawn, radius 1-1
+file 9 colloid: frame 150, step 1600000, 105 drawn, radius 1-1
+file 10 colloid: frame 150, step 1600000, 105 drawn, radius 1-1
+file 11 colloid: frame 150, step 1600000, 105 drawn, radius 1-1
+file 2 solvent: frame 150, step 1600000, 5272 drawn, radius 0.5-0.5
+file 8 solvent: frame 50, step 600000, 5272 drawn, radius 0.5-0.5
+wrote gsd_fig_render_stored.png

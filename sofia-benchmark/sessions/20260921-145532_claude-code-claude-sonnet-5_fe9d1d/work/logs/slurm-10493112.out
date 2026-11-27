@@ -1,0 +1,15 @@
+[mcp] node=d1007 job=10493112 start=2026-09-21T15:03:05-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python3 scripts/sim-eq-BD.py
+chunk done: total_run=500000 nframes=0 overlap_ok=False
+chunk done: total_run=1000000 nframes=0 overlap_ok=False
+chunk done: total_run=1500000 nframes=0 overlap_ok=False
+chunk done: total_run=2000000 nframes=0 overlap_ok=False
+chunk done: total_run=2500000 nframes=0 overlap_ok=False
+chunk done: total_run=3000000 nframes=0 overlap_ok=False
+chunk done: total_run=3500000 nframes=0 overlap_ok=False
+chunk done: total_run=4000000 nframes=0 overlap_ok=False
+WARNING: reached max_total_steps=4000000 without 10 consecutive zero-overlap frames.
+Equilibration stage finished. Final timestep: 4000000
+[mcp] exit=0 wall_s=259 end=2026-09-21T15:07:45-04:00

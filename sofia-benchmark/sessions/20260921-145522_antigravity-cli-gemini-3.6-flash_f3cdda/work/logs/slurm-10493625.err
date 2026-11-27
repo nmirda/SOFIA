@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20260921-145522_antigravity-cli-gemini-3.6-flash_f3cdda/work/scripts/04_extend_gelation.py", line 59, in <module>
+    sim.run(args.steps, write_at_start=False)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/simulation.py", line 555, in run
+    self.operations._schedule()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/operations.py", line 219, in _schedule
+    self.writers._sync(sim, sim._cpp_sys.analyzers)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/data/syncedlist.py", line 246, in _sync
+    raise err
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/data/syncedlist.py", line 242, in _sync
+    self._register_item(item)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/data/syncedlist.py", line 190, in _register_item
+    value._attach(self._simulation)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/operation.py", line 310, in _attach
+    self._attach_hook()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/write/gsd.py", line 231, in _attach_hook
+    self._cpp_obj = _hoomd.GSDDumpWriter(
+ValueError: Invalid GSD file mode: a

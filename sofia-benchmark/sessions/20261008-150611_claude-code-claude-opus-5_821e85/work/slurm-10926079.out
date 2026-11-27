@@ -1,0 +1,14 @@
+[mcp] node=c0649 job=10926079 start=2026-10-08T16:10:30-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/run_sweep.py --spec specs/long_1.json --outdir outputs/long --results outputs/long_res_1.json
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x14bfa6034370>
+6 runs queued (shard 0/1)
+[1/6] long_kT1_s1: kT=1.0 D=0.286888 slope=1.007 kT_meas=1.0056557295113 (450.7s)
+[2/6] long_kT0p01_s0: kT=0.01 D=0.0135566 slope=1.015 kT_meas=0.0100015129878538 (239.5s)
+[3/6] long_kT0p01_s2: kT=0.01 D=0.0135374 slope=1.005 kT_meas=0.009987902599306236 (241.0s)
+[4/6] long_kT0p0001_s1: kT=0.0001 D=0.000243062 slope=0.989 kT_meas=9.993522245228474e-05 (211.6s)
+[5/6] long_kT1em05_s0: kT=1e-05 D=2.99027e-05 slope=0.972 kT_meas=1.0030074253084591e-05 (210.5s)
+[6/6] long_kT1em05_s2: kT=1e-05 D=2.67659e-05 slope=0.923 kT_meas=1.001038793498005e-05 (209.8s)
+all done in 1586.4s, 6/6 ok -> outputs/long_res_1.json
+[mcp] exit=0 wall_s=1588 end=2026-10-08T16:37:02-04:00

@@ -1,0 +1,246 @@
+rmbadname1: Replacing "default" with "default_bn".
+rmbadname1: Replacing "default" with "default_bn".
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+append_needs: unknown need 'double'
+The Meson build system
+Version: 1.12.1
+Source dir: /tmp/tmpbvjjaan5
+Build dir: /tmp/tmpbvjjaan5/bbdir
+Build type: native build
+Project name: fortranmod
+Project version: 0.1
+Fortran compiler for the host machine: gfortran (gcc 11.5.0 "GNU Fortran (GCC) 11.5.0 20240719 (Red Hat 11.5.0-11)")
+Fortran linker for the host machine: gfortran ld.bfd 11.5.0
+C compiler for the host machine: cc (gcc 11.5.0 "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-11)")
+C linker for the host machine: cc ld.bfd 11.5.0
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Program /projects/props/Narges/software/conda_envs/hoomd421/bin/python found: YES (/projects/props/Narges/software/conda_envs/hoomd421/bin/python)
+Found pkg-config: YES (/usr/bin/pkg-config) 1.7.3
+Run-time dependency python found: YES 3.10
+Library quadmath found: YES
+Build targets in project: 1
+
+Found ninja-1.13.2.git.kitware.jobserver-pipe-1 at /home/<user>/.local/bin/ninja
+ninja: Entering directory `/tmp/tmpbvjjaan5/bbdir'
+[1/9] Compiling C object fortranmod.cpython-310-x86_64-linux-gnu.so.p/fortranmodmodule.c.o
+FAILED: [code=1] fortranmod.cpython-310-x86_64-linux-gnu.so.p/fortranmodmodule.c.o 
+cc -Ifortranmod.cpython-310-x86_64-linux-gnu.so.p -I. -I.. -I/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/_core/include -I/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/src -I/projects/props/Narges/software/conda_envs/hoomd421/include/python3.10 -fvisibility=hidden -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O3 -fPIC -MD -MQ fortranmod.cpython-310-x86_64-linux-gnu.so.p/fortranmodmodule.c.o -MF fortranmod.cpython-310-x86_64-linux-gnu.so.p/fortranmodmodule.c.o.d -o fortranmod.cpython-310-x86_64-linux-gnu.so.p/fortranmodmodule.c.o -c ../fortranmodmodule.c
+../fortranmodmodule.c: In function ‘cb_fun_in_solvopt__user__routines’:
+../fortranmodmodule.c:643:15: error: ‘n’ undeclared (first use in this function)
+  643 |     x_Dims[0]=n;
+      |               ^
+../fortranmodmodule.c:643:15: note: each undeclared identifier is reported only once for each function it appears in
+../fortranmodmodule.c:592:9: warning: variable ‘capi_j’ set but not used [-Wunused-but-set-variable]
+  592 |     int capi_j,capi_i = 0;
+      |         ^~~~~~
+../fortranmodmodule.c: In function ‘cb_grad_in_solvopt__user__routines’:
+../fortranmodmodule.c:819:15: error: ‘n’ undeclared (first use in this function)
+  819 |     x_Dims[0]=n;
+      |               ^
+../fortranmodmodule.c:768:9: warning: variable ‘capi_j’ set but not used [-Wunused-but-set-variable]
+  768 |     int capi_j,capi_i = 0;
+      |         ^~~~~~
+../fortranmodmodule.c: In function ‘cb_func_in_solvopt__user__routines’:
+../fortranmodmodule.c:1007:15: error: ‘n’ undeclared (first use in this function)
+ 1007 |     x_Dims[0]=n;
+      |               ^
+../fortranmodmodule.c:956:9: warning: variable ‘capi_j’ set but not used [-Wunused-but-set-variable]
+  956 |     int capi_j,capi_i = 0;
+      |         ^~~~~~
+../fortranmodmodule.c: In function ‘cb_gradc_in_solvopt__user__routines’:
+../fortranmodmodule.c:1183:15: error: ‘n’ undeclared (first use in this function)
+ 1183 |     x_Dims[0]=n;
+      |               ^
+../fortranmodmodule.c:1132:9: warning: variable ‘capi_j’ set but not used [-Wunused-but-set-variable]
+ 1132 |     int capi_j,capi_i = 0;
+      |         ^~~~~~
+../fortranmodmodule.c: In function ‘cb_fun_in_apprgrdn__user__routines’:
+../fortranmodmodule.c:1320:9: warning: variable ‘capi_j’ set but not used [-Wunused-but-set-variable]
+ 1320 |     int capi_j,capi_i = 0;
+      |         ^~~~~~
+[2/9] Scanning target fortranmod.cpython-310-x86_64-linux-gnu for modules
+[3/9] Compiling C object fortranmod.cpython-310-x86_64-linux-gnu.so.p/f2d6eb2d1df6b4b06ccc3553144384ce72e2c645_.._.._f2py_src_fortranobject.c.o
+ninja: build stopped: subcommand failed.
+INFO: autodetecting backend as ninja
+INFO: calculating backend command to run: /home/<user>/.local/bin/ninja -C /tmp/tmpbvjjaan5/bbdir
+Using meson backend
+Will pass --lower to f2py
+See https://numpy.org/doc/stable/f2py/buildtools/meson.html
+Reading fortran codes...
+	Reading file 'module_analysis_DPD.f90' (format:free)
+	Reading file 'solvopt.f90' (format:free)
+Post-processing...
+	Block: fortranmod
+			Block: coordination_number
+			Block: msd_calculation
+			Block: gofr_calc
+			Block: pcf_calc
+			Block: structure_factor
+			Block: edgelist_calc
+			Block: pore_size_calculation
+				Block: init_random_seed
+				Block: pore_size_calc
+				Block: init_list
+				Block: list_cell_i
+				Block: link_list
+				Block: check_list
+				Block: finalize_list
+				Block: fun
+				Block: func
+			Block: solvopt
+					Block: fun
+					Block: func
+					Block: grad
+					Block: gradc
+			Block: null
+			Block: apprgrdn
+					Block: fun
+			Block: soptions
+Applying post-processing hooks...
+  character_backward_compatibility_hook
+Post-processing (stage 2)...
+	Block: fortranmod
+		Block: unknown_interface
+			Block: coordination_number
+			Block: msd_calculation
+			Block: gofr_calc
+			Block: pcf_calc
+			Block: structure_factor
+			Block: edgelist_calc
+			Block: pore_size_calculation
+				Block: init_random_seed
+				Block: pore_size_calc
+				Block: init_list
+				Block: list_cell_i
+				Block: link_list
+				Block: check_list
+				Block: finalize_list
+				Block: fun
+				Block: func
+			Block: solvopt
+			Block: null
+			Block: apprgrdn
+			Block: soptions
+Building modules...
+    Constructing call-back function "cb_fun_in_solvopt__user__routines"
+      def fun(x,f): return 
+    Constructing call-back function "cb_grad_in_solvopt__user__routines"
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+      def grad(x,g): return 
+    Constructing call-back function "cb_func_in_solvopt__user__routines"
+      def func(x,fc): return 
+    Constructing call-back function "cb_gradc_in_solvopt__user__routines"
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+      def gradc(x,gc): return 
+    Constructing call-back function "cb_fun_in_apprgrdn__user__routines"
+getarrdims:warning: assumed shape array, using 0 instead of '*'
+      def fun(x,fi): return 
+    Building module "fortranmod"...
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "coordination_number"...
+          zs_array = coordination_number(nframes,lbox,ncolloids,r_c,m_xys,allpos_allframe,cut_off)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "msd_calculation"...
+          msd_calculation(data_outpath,nframes,ncolloids,nsolvents,allcollpos,allsolvpos)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "gofr_calc"...
+          gofr_calc(data_outpath,lbox,m_xy,nparticle,ncolloids,typeid,pos,bin_width,nlayers,cs_gauss)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "pcf_calc"...
+          counts_xy_cc,counts_xz_cc,counts_yz_cc = pcf_calc(lbox,m_xy,ncolloids,pos,bin_size,dims_max,array_dim,slice_width)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "structure_factor"...
+          structure_factor(data_outpath,nframes,framechoice,lbox,m_xys,ncolloids,pos,rmax,rmin,nq,q)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "edgelist_calc"...
+          edgelist_calc(nframes,ncolloids,radii,allpos,lbox,rcut,edge_output)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "solvopt"...
+          solvopt(x,f,fun,flg,grad,flfc,func,flgc,gradc,[n,fun_extra_args,grad_extra_args,func_extra_args,gradc_extra_args])
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "null"...
+          null()
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "apprgrdn"...
+getarrdims:warning: assumed shape array, using 0 instead of '*'
+getarrdims:warning: assumed shape array, using 0 instead of '*'
+getarrdims:warning: assumed shape array, using 0 instead of '*'
+          apprgrdn(n,g,x,f,fun,deltax,obj,[fun_extra_args])
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "soptions"...
+          soptions(default_bn)
+		Constructing F90 module support for "pore_size_calculation"...
+		  Variables: ncolloid nframes framechoice rxi ryi rzi box_length radii box_size inv_box_size rp rpos dcell_init tot_cell ncell dcell head list colloid_id
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+            Constructing wrapper function "pore_size_calculation.init_random_seed"...
+              init_random_seed()
+            Constructing wrapper function "pore_size_calculation.pore_size_calc"...
+              pore_size_calc(data_outpath,ncolloids_py,nframes_py,framechoice_py,nprobe,rhs_py,dcell_init_py,rxi_py,ryi_py,rzi_py,box_length_py)
+            Constructing wrapper function "pore_size_calculation.init_list"...
+              init_list()
+            Constructing wrapper function "pore_size_calculation.list_cell_i"...
+              cell_i = list_cell_i(ri)
+            Constructing wrapper function "pore_size_calculation.link_list"...
+              link_list()
+            Constructing wrapper function "pore_size_calculation.check_list"...
+              check_list()
+            Constructing wrapper function "pore_size_calculation.finalize_list"...
+              finalize_list()
+            Constructing wrapper function "pore_size_calculation.fun"...
+              f = fun(rin)
+            Constructing wrapper function "pore_size_calculation.func"...
+              f = func(rin)
+    Wrote C/API module "fortranmod" to file "./fortranmodmodule.c"
+    Fortran 90 wrappers are saved to "./fortranmod-f2pywrappers2.f90"
+Traceback (most recent call last):
+  File "/projects/props/Narges/software/conda_envs/hoomd421/bin/f2py", line 10, in <module>
+    sys.exit(main())
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/f2py2e.py", line 781, in main
+    run_compile()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/f2py2e.py", line 753, in run_compile
+    builder.compile()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/_backends/_meson.py", line 192, in compile
+    self.run_meson(self.build_dir)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/_backends/_meson.py", line 187, in run_meson
+    self._run_subprocess_command(compile_command, build_dir)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/_backends/_meson.py", line 181, in _run_subprocess_command
+    subprocess.run(command, cwd=cwd, check=True)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['meson', 'compile', '-C', 'bbdir']' returned non-zero exit status 1.

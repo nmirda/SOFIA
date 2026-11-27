@@ -1,0 +1,178 @@
+[mcp] node=c0690 job=10405168 start=2026-09-17T13:29:00-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: PYTHONPATH=/projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts /projects/props/Narges/software/postproc-venv/bin/python scripts/run_postprocessing.py --gel Gelation-BD.gsd --eq Equilibrium-BD.gsd --gel-steps 6000000 --eq-steps 2000000 --period 5000 --eq-skip 200000 --n-samples 100
+########## 1. preflight ##########
+
+$ /projects/props/Narges/software/postproc-venv/bin/python /projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts/preflight.py --N 500 --R 1 --phi 0.1 --kT 0.1 --D0_kT 20 --kappa 30 --r_c 1.0 --dt 0.001 --f_contact 100 --gel_steps 6000000
+{
+  "analysis": "preflight",
+  "parameters": {
+    "N": 500,
+    "R": 1.0,
+    "phi": 0.1,
+    "kT": 0.1,
+    "D0": 2.0,
+    "D0_in_kT": 20.0,
+    "kappa": 30.0,
+    "r_c_surface_to_surface": 1.0,
+    "r_cut_pair": 3.0,
+    "dt": 0.001,
+    "f_contact": 100.0,
+    "eta0": 1.0,
+    "nlist_buffer": 0.05,
+    "gel_steps": 6000000
+  },
+  "box_L": 27.564674676045307,
+  "box_L_in_diameters": 13.782337338022653,
+  "min_image_ok": true,
+  "min_image_detail": {
+    "L": 27.564674676045307,
+    "required_L_greater_than": 6.1,
+    "margin": 21.464674676045306
+  },
+  "peak_force_vs_f_contact": {
+    "peak_morse_force_kappa_D0_over_2": 30.0,
+    "f_contact": 100.0,
+    "ratio": 0.3,
+    "ok": true,
+    "comment": "contact force dominates the peak attraction, so overlaps are pushed apart rather than fused"
+  },
+  "dt_ok": true,
+  "attraction_range_ok": true,
+  "attraction_range_detail": {
+    "approx_range_3_over_kappa": 0.1,
+    "r_c": 1.0
+  },
+  "scales": {
+    "gamma_stokes": 18.84955592153876,
+    "D_free_kT_over_gamma": 0.005305164769729845,
+    "tau_diffuse_one_radius": 188.49555921538757,
+    "gel_total_time": 6000.0,
+    "gel_time_in_tau_R": 31.83098861837907
+  },
+  "verdict": "ok"
+}
+
+preflight verdict: ok  ->  outputs/preflight.json
+
+########## 2. gsd_health ##########
+
+$ /projects/props/Narges/software/postproc-venv/bin/python /projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts/an_gsd_health.py --gsd Equilibrium-BD.gsd --period 5000 --steps 2000000 --label equilibrium --out outputs/gsd_health_equilibrium.json
+-> outputs/gsd_health_equilibrium.json
+[equilibrium] frames 401/401, steps 0..2000000, has_nan=False -> ok
+
+$ /projects/props/Narges/software/postproc-venv/bin/python /projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts/an_gsd_health.py --gsd Gelation-BD.gsd --period 5000 --steps 6000000 --label gel --out outputs/gsd_health_gel.json
+-> outputs/gsd_health_gel.json
+[gel] frames 1201/1201, steps 2000000..8000000, has_nan=False -> ok
+
+########## 3. log_analysis ##########
+
+$ /projects/props/Narges/software/postproc-venv/bin/python /projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts/an_log.py --gsd Equilibrium-BD.gsd --kT 0.1 --N 500 --label equilibrium --out outputs/log_equilibrium.json
+-> outputs/log_equilibrium.json
+[equilibrium] kT_meas = 0.10002 +- 0.00382 (target 0.1, drift +0.02%)
+[equilibrium] PE/particle 0.0000 -> 0.0000 kT-units; flat
+[equilibrium] pressure_mean = 0.00352895309449743, tps = 15125.253560004237
+[equilibrium] verdict: ok
+
+$ /projects/props/Narges/software/postproc-venv/bin/python /projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts/an_log.py --gsd Gelation-BD.gsd --kT 0.1 --N 500 --label gel --out outputs/log_gel.json
+-> outputs/log_gel.json
+[gel] kT_meas = 0.10001 +- 0.00371 (target 0.1, drift +0.01%)
+[gel] PE/particle -0.0743 -> -5.4953 kT-units; nearly settled, slight residual drift
+[gel] pressure_mean = -0.002318486384051739, tps = 14954.277414524911
+[gel] verdict: ok
+
+########## 4. msd ##########
+
+$ /projects/props/Narges/software/postproc-venv/bin/python /projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts/an_msd.py --gel Gelation-BD.gsd --eq Equilibrium-BD.gsd --dt 0.001 --kT 0.1 --R 1 --eq-skip-steps 200000 --out outputs/msd.json
+[gel] 1201 frames, steps 2000000..8000000, period 5000, 50 lags
+[gel] late log-log slope = 1.031 (diffusive) from 20 points
+[equilibrium] 361 frames, steps 200000..2000000, period 5000, 46 lags
+[equilibrium] late log-log slope = 0.974 (diffusive) from 24 points
+-> outputs/msd.json
+
+D_free (theory)          = 0.00530516
+D_apparent equilibrium   = 0.00447553 (at t_ref = 1800)
+D_apparent gel           = 0.000422355
+D_ratio gel/equilibrium  = 0.09437  (reduction 10.6x)
+
+########## 5. structure ##########
+
+$ /projects/props/Narges/software/postproc-venv/bin/python /projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts/an_structure.py --gsd Equilibrium-BD.gsd --R 1 --bond-gap 0.1 --label equilibrium --n-samples 100 --start-step 200000 --out outputs/structure_equilibrium.json
+[equilibrium] 361 frames, analysing 121 of them; bond cutoff = 2.1 (= 2R + 0.1)
+-> outputs/structure_equilibrium.json
+[equilibrium] FINAL frame 360 (step 2000000):
+  largest_cluster_fraction = 0.0060 (3 of 500 particles)
+  n_clusters               = 464
+  mean_coordination        = 0.144
+  percolates_xyz           = [False, False, False]
+  n_overlapping_pairs      = 0 (serious: 0)
+  max_interpenetration     = 8.798e-05 (0.36% of a diameter, any frame)
+  integrator_ok            = True
+  frames percolating       = 0/121
+  LCF settled              = True (projected further change 0.0024)
+
+$ /projects/props/Narges/software/postproc-venv/bin/python /projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts/an_structure.py --gsd Gelation-BD.gsd --R 1 --bond-gap 0.1 --label gel --n-samples 100 --out outputs/structure_gel.json
+[gel] 1201 frames, analysing 101 of them; bond cutoff = 2.1 (= 2R + 0.1)
+-> outputs/structure_gel.json
+[gel] FINAL frame 1200 (step 8000000):
+  largest_cluster_fraction = 0.6880 (344 of 500 particles)
+  n_clusters               = 6
+  mean_coordination        = 5.836
+  percolates_xyz           = [False, False, False]
+  n_overlapping_pairs      = 8 (serious: 0)
+  max_interpenetration     = 0.01303 (1.13% of a diameter, any frame)
+  integrator_ok            = True
+  frames percolating       = 0/101
+  LCF settled              = True (projected further change 0.0000)
+
+########## 6. verdict (first pass) ##########
+
+$ /projects/props/Narges/software/postproc-venv/bin/python /projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts/an_verdict.py --out outputs/verdict.json
+-> outputs/verdict.json
+========================================================================
+VERDICT: arrested_not_percolating
+========================================================================
+arrest criterion used: (b) D reduced 10.6x vs the equilibrium run (>= 10x), together with a settled potential energy (nearly settled, slight residual drift) and a largest-cluster fraction that has stopped changing
+structure: LCF = 0.688, <Z> = 5.84, percolates_xyz = [False, False, False], n_clusters = 6, box = 13.8 diameters
+dynamics : gel slope 1.031 (diffusive), D reduced 10.6x vs the equilibrium run
+control  : percolates = False, LCF = 0.006, regime diffusive, clean = True
+integrity: overlaps = 8 (serious 0), max interpenetration = 0.0226, kT = 0.1000, PE settled = True
+
+next step: Dense clusters that do not span the box. Raise phi or extend the run; do not raise D0, which at 20 kT is already deep.
+
+########## 7. figures ##########
+
+$ /projects/props/Narges/software/postproc-venv/bin/python /projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts/an_figures.py --kT 0.1 --dt 0.001 --figdir figures
+-> figures/fig_msd.png
+-> figures/fig_thermo.png
+-> figures/fig_structure.png
+-> figures/fig_clusters.png
+-> outputs/figures.json
+
+########## 8. ovito_render ##########
+
+$ /projects/props/Narges/software/postproc-venv/bin/python /projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts/an_render.py --gsd Gelation-BD.gsd --frame -1 --R 1 --label gel --out figures/fig_render.png --meta-out outputs/ovito_render.json
+rendered front -> outputs/render_gel_front.png
+rendered right -> outputs/render_gel_right.png
+rendered top -> outputs/render_gel_top.png
+rendered perspective -> outputs/render_gel_perspective.png
+-> figures/fig_render.png
+-> outputs/ovito_render.json
+
+$ /projects/props/Narges/software/postproc-venv/bin/python /projects/props/Narges/agent-benchmark/sessions/20260917-130714_claude-code-claude-opus-5_b6c3f1/work/scripts/an_render.py --gsd Equilibrium-BD.gsd --frame -1 --R 1 --label equilibrium --out figures/render_equilibrium_4views.png --meta-out outputs/ovito_render_equilibrium.json
+rendered front -> outputs/render_equilibrium_front.png
+rendered right -> outputs/render_equilibrium_right.png
+rendered top -> outputs/render_equilibrium_top.png
+rendered perspective -> outputs/render_equilibrium_perspective.png
+-> figures/render_equilibrium_4views.png
+-> outputs/ovito_render_equilibrium.json
+
+########## done ##########
+figures/fig_clusters.png
+figures/fig_msd.png
+figures/fig_render.png
+figures/fig_structure.png
+figures/fig_thermo.png
+figures/render_equilibrium_4views.png
+[mcp] exit=0 wall_s=34 end=2026-09-17T13:29:41-04:00

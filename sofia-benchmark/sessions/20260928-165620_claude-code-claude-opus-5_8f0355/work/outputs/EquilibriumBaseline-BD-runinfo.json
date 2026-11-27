@@ -1,0 +1,21 @@
+{
+  "stage": "baseline",
+  "gsd": "outputs/EquilibriumBaseline-BD.gsd",
+  "start_step": 0,
+  "final_step": 50000000,
+  "steps_run": 50000000,
+  "period": 10000,
+  "dt": 0.001,
+  "kT": 0.1,
+  "D0_kT": 0.0,
+  "tps": 15761.619754757272,
+  "positions_finite": true,
+  "kinetic_temperature_final": 0.1043898804319671,
+  "potential_energy_final": 0.0,
+  "box_L": [
+    27.564674377441406,
+    27.564674377441406,
+    27.564674377441406
+  ],
+  "free_draining_D": 0.005305164769729845
+}

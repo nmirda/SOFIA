@@ -1,0 +1,13 @@
+Which task to use
+=================
+
+bd-gel-phi010   CURRENT. Use this for cross-agent comparison runs.
+
+bd-gel-demo     SUPERSEDED, but deliberately left byte-identical: a completed
+                run is recorded against its sha256 (ef436cbb...), and editing
+                the file would break the provenance of that result. Its flaw
+                was a 5e5-step minimum, which is below what phi=0.10 needs --
+                every agent attempting it lands on verdict 'incomplete'.
+
+Task files are markdown; anything not ending in .md (like this file) is
+ignored by get_task().

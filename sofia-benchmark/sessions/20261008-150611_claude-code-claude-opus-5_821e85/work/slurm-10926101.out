@@ -1,0 +1,115 @@
+[mcp] node=c0677 job=10926101 start=2026-10-08T16:13:32-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/run_postproc.sh
+outputs/sweep/sw_kT1em06_s1.gsd: 101 frames, using 21, N=300, L=4.64159, rho=3.0000
+  g_max=1.2745 at r=0.830, g(0)=0.0000, Z(r_c)=11.908, S(q_min=1.354)=0.0271, mean pore radius=0.3437
+  -> outputs/struct/struct_sw_kT1em06_s1.json
+outputs/sweep/sw_kT1em06_s1.gsd: 6 frames of 101, N=300
+  d=0.15: clusters=300.0 lcf=0.003 perc3d=0.00
+  d=0.20: clusters=300.0 lcf=0.003 perc3d=0.00
+  d=0.25: clusters=300.0 lcf=0.003 perc3d=0.00
+  d=0.30: clusters=298.0 lcf=0.007 perc3d=0.00
+  d=0.35: clusters=295.0 lcf=0.007 perc3d=0.00
+  d=0.40: clusters=279.3 lcf=0.010 perc3d=0.00
+  d=0.45: clusters=263.7 lcf=0.010 perc3d=0.00
+  d=0.50: clusters=232.8 lcf=0.012 perc3d=0.00
+  d=0.60: clusters=117.5 lcf=0.072 perc3d=0.00
+  d=0.70: clusters=8.2 lcf=0.970 perc3d=1.00
+  d=0.80: clusters=1.0 lcf=1.000 perc3d=1.00
+  d=1.00: clusters=1.0 lcf=1.000 perc3d=1.00
+d_c(3-D) = 0.7; overlap pairs < sigma = 1836, min separation = 0.2515
+-> outputs/struct/conn_sw_kT1em06_s1.json
+outputs/sweep/sw_kT0p0001_s0.gsd: 101 frames, using 21, N=300, L=4.64159, rho=3.0000
+  g_max=1.2181 at r=0.841, g(0)=0.0000, Z(r_c)=11.707, S(q_min=1.354)=0.0603, mean pore radius=0.3451
+  -> outputs/struct/struct_sw_kT0p0001_s0.json
+outputs/sweep/sw_kT0p0001_s0.gsd: 6 frames of 101, N=300
+  d=0.15: clusters=300.0 lcf=0.003 perc3d=0.00
+  d=0.20: clusters=299.8 lcf=0.004 perc3d=0.00
+  d=0.25: clusters=299.2 lcf=0.005 perc3d=0.00
+  d=0.30: clusters=296.7 lcf=0.007 perc3d=0.00
+  d=0.35: clusters=292.0 lcf=0.007 perc3d=0.00
+  d=0.40: clusters=281.0 lcf=0.009 perc3d=0.00
+  d=0.45: clusters=261.5 lcf=0.010 perc3d=0.00
+  d=0.50: clusters=225.2 lcf=0.017 perc3d=0.00
+  d=0.60: clusters=112.2 lcf=0.054 perc3d=0.00
+  d=0.70: clusters=6.3 lcf=0.973 perc3d=1.00
+  d=0.80: clusters=1.2 lcf=0.999 perc3d=1.00
+  d=1.00: clusters=1.0 lcf=1.000 perc3d=1.00
+d_c(3-D) = 0.7; overlap pairs < sigma = 1814, min separation = 0.1973
+-> outputs/struct/conn_sw_kT0p0001_s0.json
+outputs/sweep/sw_kT0p001_s0.gsd: 101 frames, using 21, N=300, L=4.64159, rho=3.0000
+  g_max=1.2513 at r=0.818, g(0)=0.0000, Z(r_c)=11.780, S(q_min=1.354)=0.0632, mean pore radius=0.3442
+  -> outputs/struct/struct_sw_kT0p001_s0.json
+outputs/sweep/sw_kT0p001_s0.gsd: 6 frames of 101, N=300
+  d=0.15: clusters=299.8 lcf=0.004 perc3d=0.00
+  d=0.20: clusters=299.7 lcf=0.004 perc3d=0.00
+  d=0.25: clusters=298.5 lcf=0.006 perc3d=0.00
+  d=0.30: clusters=296.8 lcf=0.007 perc3d=0.00
+  d=0.35: clusters=291.8 lcf=0.007 perc3d=0.00
+  d=0.40: clusters=281.7 lcf=0.009 perc3d=0.00
+  d=0.45: clusters=262.0 lcf=0.010 perc3d=0.00
+  d=0.50: clusters=228.5 lcf=0.012 perc3d=0.00
+  d=0.60: clusters=117.5 lcf=0.049 perc3d=0.00
+  d=0.70: clusters=6.8 lcf=0.971 perc3d=1.00
+  d=0.80: clusters=1.0 lcf=1.000 perc3d=1.00
+  d=1.00: clusters=1.0 lcf=1.000 perc3d=1.00
+d_c(3-D) = 0.7; overlap pairs < sigma = 1808, min separation = 0.0993
+-> outputs/struct/conn_sw_kT0p001_s0.json
+outputs/sweep/sw_kT0p01_s0.gsd: 101 frames, using 21, N=300, L=4.64159, rho=3.0000
+  g_max=1.2099 at r=0.841, g(0)=0.0000, Z(r_c)=11.734, S(q_min=1.354)=0.0678, mean pore radius=0.3444
+  -> outputs/struct/struct_sw_kT0p01_s0.json
+outputs/sweep/sw_kT0p01_s0.gsd: 6 frames of 101, N=300
+  d=0.15: clusters=300.0 lcf=0.003 perc3d=0.00
+  d=0.20: clusters=299.8 lcf=0.004 perc3d=0.00
+  d=0.25: clusters=299.5 lcf=0.004 perc3d=0.00
+  d=0.30: clusters=297.8 lcf=0.006 perc3d=0.00
+  d=0.35: clusters=292.3 lcf=0.007 perc3d=0.00
+  d=0.40: clusters=282.7 lcf=0.009 perc3d=0.00
+  d=0.45: clusters=262.7 lcf=0.011 perc3d=0.00
+  d=0.50: clusters=230.8 lcf=0.013 perc3d=0.00
+  d=0.60: clusters=113.2 lcf=0.087 perc3d=0.00
+  d=0.70: clusters=7.7 lcf=0.969 perc3d=1.00
+  d=0.80: clusters=1.0 lcf=1.000 perc3d=1.00
+  d=1.00: clusters=1.0 lcf=1.000 perc3d=1.00
+d_c(3-D) = 0.7; overlap pairs < sigma = 1807, min separation = 0.1710
+-> outputs/struct/conn_sw_kT0p01_s0.json
+outputs/sweep/sw_kT1_s0.gsd: 101 frames, using 21, N=300, L=4.64159, rho=3.0000
+  g_max=1.2081 at r=0.853, g(0)=0.0000, Z(r_c)=11.742, S(q_min=1.354)=0.0754, mean pore radius=0.3445
+  -> outputs/struct/struct_sw_kT1_s0.json
+outputs/sweep/sw_kT1_s0.gsd: 6 frames of 101, N=300
+  d=0.15: clusters=299.8 lcf=0.004 perc3d=0.00
+  d=0.20: clusters=299.7 lcf=0.004 perc3d=0.00
+  d=0.25: clusters=298.5 lcf=0.006 perc3d=0.00
+  d=0.30: clusters=295.7 lcf=0.007 perc3d=0.00
+  d=0.35: clusters=290.5 lcf=0.007 perc3d=0.00
+  d=0.40: clusters=279.5 lcf=0.009 perc3d=0.00
+  d=0.45: clusters=260.5 lcf=0.010 perc3d=0.00
+  d=0.50: clusters=227.8 lcf=0.014 perc3d=0.00
+  d=0.60: clusters=113.3 lcf=0.071 perc3d=0.00
+  d=0.70: clusters=7.7 lcf=0.968 perc3d=1.00
+  d=0.80: clusters=1.0 lcf=1.000 perc3d=1.00
+  d=1.00: clusters=1.0 lcf=1.000 perc3d=1.00
+d_c(3-D) = 0.7; overlap pairs < sigma = 1799, min separation = 0.1381
+-> outputs/struct/conn_sw_kT1_s0.json
+outputs/sweep/sw_kT10_s0.gsd: 101 frames, using 21, N=300, L=4.64159, rho=3.0000
+  g_max=1.1822 at r=0.841, g(0)=0.0000, Z(r_c)=11.729, S(q_min=1.354)=0.0604, mean pore radius=0.3442
+  -> outputs/struct/struct_sw_kT10_s0.json
+outputs/sweep/sw_kT10_s0.gsd: 6 frames of 101, N=300
+  d=0.15: clusters=299.8 lcf=0.004 perc3d=0.00
+  d=0.20: clusters=299.7 lcf=0.004 perc3d=0.00
+  d=0.25: clusters=299.3 lcf=0.005 perc3d=0.00
+  d=0.30: clusters=298.2 lcf=0.006 perc3d=0.00
+  d=0.35: clusters=292.7 lcf=0.007 perc3d=0.00
+  d=0.40: clusters=283.2 lcf=0.009 perc3d=0.00
+  d=0.45: clusters=262.0 lcf=0.010 perc3d=0.00
+  d=0.50: clusters=224.3 lcf=0.016 perc3d=0.00
+  d=0.60: clusters=119.2 lcf=0.056 perc3d=0.00
+  d=0.70: clusters=6.8 lcf=0.973 perc3d=1.00
+  d=0.80: clusters=1.0 lcf=1.000 perc3d=1.00
+  d=1.00: clusters=1.0 lcf=1.000 perc3d=1.00
+d_c(3-D) = 0.7; overlap pairs < sigma = 1809, min separation = 0.1239
+-> outputs/struct/conn_sw_kT10_s0.json
+struct files: 6   conn files: 6
+postproc OK
+[mcp] exit=0 wall_s=78 end=2026-10-08T16:15:03-04:00

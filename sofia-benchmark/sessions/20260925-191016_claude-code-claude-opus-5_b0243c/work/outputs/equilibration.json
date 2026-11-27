@@ -1,0 +1,112 @@
+{
+  "source_analysis": "outputs/eq-analysis.json",
+  "sustain_frames_required": 10,
+  "kT_tolerance_fraction": 0.1,
+  "N_colloid": 500,
+  "overlap_history_first_20_frames": [
+    {
+      "step": 0,
+      "n_overlapping_pairs": 202
+    },
+    {
+      "step": 1000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 2000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 3000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 4000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 5000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 6000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 7000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 8000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 9000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 10000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 11000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 12000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 13000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 14000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 15000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 16000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 17000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 18000,
+      "n_overlapping_pairs": 0
+    },
+    {
+      "step": 19000,
+      "n_overlapping_pairs": 0
+    }
+  ],
+  "overlaps_at_first_frame": 202,
+  "max_overlaps_seen": 202,
+  "steps_to_zero_overlaps": 1000,
+  "overlap_criterion_step": 1000,
+  "colloid_kT_settled_step": 13000,
+  "equilibrated_at_step": 13000,
+  "equilibrated_frame_index": 13,
+  "Z_measured_after": 0.0,
+  "Z_random_expectation": 0.9261000300968998,
+  "Z_ratio_measured_over_random": 0.0,
+  "largest_cluster_fraction_after": 0.002000000000000001,
+  "n_clusters_after": 500.0,
+  "kinetic_temperature_all_after": 0.09991227984208706,
+  "kinetic_temperature_colloid_after": 0.09437918432728663,
+  "kT_target": 0.1,
+  "potential_energy_note": "PE is NOT used as a convergence test. Unlike the BD case it is not even zero at D0 = 0 here: the soft solvent-solvent conservative DPD force contributes a large constant background (mean 24222.0).",
+  "checks": {
+    "overlaps_zero_sustained": true,
+    "no_significant_clustering": true,
+    "Z_below_random": true,
+    "kT_all_within_tol": true,
+    "kT_colloid_within_tol": true
+  },
+  "verdict": "EQUILIBRATED"
+}

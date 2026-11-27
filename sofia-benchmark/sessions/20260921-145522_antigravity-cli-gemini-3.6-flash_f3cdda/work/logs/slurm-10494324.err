@@ -1,0 +1,6 @@
+/projects/props/Narges/agent-benchmark/sessions/20260921-145522_antigravity-cli-gemini-3.6-flash_f3cdda/work/scripts/analyze_thermo.py:26: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  tk = float(log_data[k])
+/projects/props/Narges/agent-benchmark/sessions/20260921-145522_antigravity-cli-gemini-3.6-flash_f3cdda/work/scripts/analyze_thermo.py:34: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  p_val = float(log_data[k])
+/projects/props/Narges/agent-benchmark/sessions/20260921-145522_antigravity-cli-gemini-3.6-flash_f3cdda/work/scripts/analyze_thermo.py:42: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  tps_val = float(log_data[k])

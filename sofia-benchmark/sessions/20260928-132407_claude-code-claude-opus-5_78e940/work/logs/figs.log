@@ -1,0 +1,59 @@
+{
+ "coordination": {
+  "Z_final": 6.088,
+  "Z_random": 0.9261000300968998,
+  "Z_eq_final": 0.0
+ },
+ "percolation": {
+  "first_percolation_steps_1d_2d_3d": [
+   350000,
+   1830000,
+   1830000
+  ],
+  "sustained_3d_start_step": 1830000
+ },
+ "overlap": {
+  "gel_max_overlaps": 0,
+  "eq_max_overlaps": 202
+ },
+ "energy": {
+  "equilibration": {
+   "final": 24209.979511558366,
+   "first": 43198.954513900084,
+   "delta": -18988.97500234172
+  },
+  "gelation": {
+   "final": 21535.35191968135,
+   "first": 24224.25053217189,
+   "delta": -2688.8986124905387
+  }
+ },
+ "temperature": {
+  "equilibration": {
+   "kT_all_mean": 0.10007959383262544,
+   "kT_colloid_mean": 0.09756324627243369
+  },
+  "gelation": {
+   "kT_all_mean": 0.10001896015522037,
+   "kT_colloid_mean": 0.09877696798772886
+  }
+ },
+ "poresize": {
+  "torquato": {
+   "mean": 2.1232367036112327,
+   "median": 1.9820824513733373,
+   "p95": 4.587289865044165,
+   "max": 7.095023612171392,
+   "min": 7.555374805789938e-07,
+   "n": 7199376
+  },
+  "bg": {
+   "mean": 5.045280880726939,
+   "median": 5.5022573379935205,
+   "p95": 7.134021251865748,
+   "max": 7.134021251865748,
+   "min": 7.555374805789938e-07,
+   "n": 400000
+  }
+ }
+}

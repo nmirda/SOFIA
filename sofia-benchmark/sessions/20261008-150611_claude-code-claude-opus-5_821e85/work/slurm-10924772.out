@@ -1,0 +1,15 @@
+[mcp] node=c0677 job=10924772 start=2026-10-08T15:21:49-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/run_sweep.py --spec specs/pilot.json --outdir outputs/pilot --results outputs/pilot_results.json
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x1488ede3f730>
+7 runs queued
+[1/7] pilot_kT10_seed1001: kT=10.0 D=0.982457 slope=0.988 kT_meas=10.028329890160395 (78.6s)
+[2/7] pilot_kT1_seed1001: kT=1.0 D=0.28756 slope=1.009 kT_meas=1.022229415074423 (51.7s)
+[3/7] pilot_kT0p1_seed1001: kT=0.1 D=0.0704088 slope=1.019 kT_meas=0.10045717000262053 (37.4s)
+[4/7] pilot_kT0p01_seed1001: kT=0.01 D=0.0132539 slope=1.038 kT_meas=0.01002802203044946 (29.6s)
+[5/7] pilot_kT0p001_seed1001: kT=0.001 D=0.00194204 slope=1.036 kT_meas=0.0010064967948847992 (27.5s)
+[6/7] pilot_kT0p0001_seed1001: kT=0.0001 D=0.000257758 slope=1.012 kT_meas=0.00010048820231566095 (27.0s)
+[7/7] pilot_kT1em05_seed1001: kT=1e-05 D=4.49053e-05 slope=1.164 kT_meas=1.0152277565934996e-05 (26.4s)
+all done in 280.2s -> outputs/pilot_results.json
+[mcp] exit=0 wall_s=284 end=2026-10-08T15:26:59-04:00

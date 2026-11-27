@@ -1,0 +1,26 @@
+{
+  "image_paths": [
+    "figures/render_gel_front.png",
+    "figures/render_gel_right.png",
+    "figures/render_gel_top.png",
+    "figures/render_gel_perspective.png",
+    "figures/fig_render.png"
+  ],
+  "frame_rendered": 3000,
+  "n_frames": 3001,
+  "timestep_rendered": 30000000,
+  "view_list": [
+    "front",
+    "right",
+    "top",
+    "perspective"
+  ],
+  "gsd": "outputs/Gelation-final.gsd",
+  "N": 500,
+  "box_L": 27.564674377441406,
+  "margin": 1.1,
+  "size": [
+    950,
+    950
+  ]
+}

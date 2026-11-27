@@ -1,0 +1,16 @@
+{
+ "session_id": "20260914-152039_claude-code-claude-opus-5_820446",
+ "agent_name": "claude-code",
+ "model": "claude-opus-5",
+ "task_id": "bd-gel-demo",
+ "task_prompt": "# Task: colloidal BD gelation (demo)\n\nRun a Brownian-dynamics colloidal gelation on the GPU with:\n\n- N = 500 colloids, radius R = 1\n- volume fraction phi = 0.10\n- kT = 0.1, Morse well depth D0 = 20 kT, kappa = 30, r_cut = surface-surface 1.0\n- equilibrate with D0 = 0, then gel for at least 5e5 steps at dt = 1e-3\n\nDeliverables: the init/equilibrium/gel scripts you wrote, the gel trajectory,\nand a mean-squared-displacement plot with a one-paragraph interpretation of\nwhether the system actually gelled.\n\nYou must determine the correct API from the installed HOOMD build yourself.",
+ "harness": "claude-code (Opus 5, 1M context)",
+ "notes": "First real benchmark run against this server. task sha256 ef436cbb...",
+ "started_at": "2026-09-14T19:20:40+00:00",
+ "cluster": {
+  "host": "<user>@<cluster-host>",
+  "env_script": "/projects/props/Narges/software/hoomd_mod_env.sh",
+  "hoomd_pkg": "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd"
+ },
+ "server_version": "1.0.0"
+}

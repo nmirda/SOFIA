@@ -1,0 +1,37 @@
+[
+ {
+  "tag": "pilot_kT10_seed1001",
+  "kT": 10.0,
+  "seed": 1001
+ },
+ {
+  "tag": "pilot_kT1_seed1001",
+  "kT": 1.0,
+  "seed": 1001
+ },
+ {
+  "tag": "pilot_kT0p1_seed1001",
+  "kT": 0.1,
+  "seed": 1001
+ },
+ {
+  "tag": "pilot_kT0p01_seed1001",
+  "kT": 0.01,
+  "seed": 1001
+ },
+ {
+  "tag": "pilot_kT0p001_seed1001",
+  "kT": 0.001,
+  "seed": 1001
+ },
+ {
+  "tag": "pilot_kT0p0001_seed1001",
+  "kT": 0.0001,
+  "seed": 1001
+ },
+ {
+  "tag": "pilot_kT1em05_seed1001",
+  "kT": 1e-05,
+  "seed": 1001
+ }
+]

@@ -1,0 +1,2 @@
+/projects/props/Narges/agent-benchmark/sessions/20261001-155732_claude-code-claude-opus-5_fe5148/work/scripts/render_cohort.py:97: UserWarning: The scene to be rendered is empty. Did you forget to add a pipeline to the scene using Pipeline.add_to_scene()?
+  vp.render_image(filename=img, size=SIZE,

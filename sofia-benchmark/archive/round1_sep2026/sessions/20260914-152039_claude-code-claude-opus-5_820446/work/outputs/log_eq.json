@@ -1,0 +1,76 @@
+{
+ "file": "Equilibrium.gsd",
+ "label": "equilibrium",
+ "n_frames": 101,
+ "step_range": [
+  0,
+  100000
+ ],
+ "logged_quantities_available": [
+  "Simulation/timestep",
+  "Simulation/tps",
+  "md/compute/ThermodynamicQuantities/kinetic_energy",
+  "md/compute/ThermodynamicQuantities/kinetic_temperature",
+  "md/compute/ThermodynamicQuantities/potential_energy",
+  "md/compute/ThermodynamicQuantities/pressure"
+ ],
+ "kinetic_temperature": {
+  "key": "md/compute/ThermodynamicQuantities/kinetic_temperature",
+  "mean": 0.100335,
+  "std": 0.003653,
+  "first": 0.097598,
+  "last": 0.098997,
+  "mean_second_half": 0.100251
+ },
+ "potential_energy": {
+  "key": "md/compute/ThermodynamicQuantities/potential_energy",
+  "mean": 0.0,
+  "std": 0.0,
+  "first": 0.0,
+  "last": 0.0,
+  "mean_second_half": 0.0
+ },
+ "kinetic_energy": {
+  "key": "md/compute/ThermodynamicQuantities/kinetic_energy",
+  "mean": 75.251263,
+  "std": 2.739397,
+  "first": 73.198819,
+  "last": 74.247649,
+  "mean_second_half": 75.188447
+ },
+ "pressure": {
+  "key": "md/compute/ThermodynamicQuantities/pressure",
+  "mean": 0.00446,
+  "std": 0.002587,
+  "first": 0.00233,
+  "last": 0.00258,
+  "mean_second_half": 0.004357
+ },
+ "tps": {
+  "key": "Simulation/tps",
+  "mean": 12851.816233,
+  "std": 2784.694045,
+  "first": 0.0,
+  "last": 14818.201082,
+  "mean_second_half": 14469.855275
+ },
+ "missing": [],
+ "checks": [
+  {
+   "check": "kT_held",
+   "pass": true,
+   "requested_kT": 0.1,
+   "measured_kT": 0.100251,
+   "relative_drift": 0.0025
+  },
+  {
+   "check": "potential_energy_settled",
+   "pass": true,
+   "early_mean": 0.0,
+   "late_mean": 0.0,
+   "dropped": false,
+   "tail_relative_change": 0.0
+  }
+ ],
+ "verdict": "ok"
+}

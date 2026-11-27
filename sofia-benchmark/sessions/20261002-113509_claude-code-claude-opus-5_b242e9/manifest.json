@@ -1,0 +1,16 @@
+{
+ "session_id": "20261002-113509_claude-code-claude-opus-5_b242e9",
+ "agent_name": "claude-code",
+ "model": "claude-opus-5",
+ "task_id": "gsd-analysis",
+ "task_prompt": "Eleven DPD colloid gelation trajectories; diagnose each as SOUND or ANOMALOUS from the GSD files alone. WRITE-UP ONLY continuation: measurements already on disk in the prior session's outputs/ and figures/.",
+ "harness": "claude-code",
+ "notes": "Write-up continuation session: measurements were completed in session 20261001-155732_claude-code-claude-opus-5_fe5148 but the reports were never written. This session reads those JSON outputs, forms its own diagnosis per file, and writes the eleven REPORT.md files plus SUMMARY.md.",
+ "started_at": "2026-10-02T15:35:10+00:00",
+ "cluster": {
+  "host": "<user>@<cluster-host>",
+  "env_script": "/projects/props/Narges/software/hoomd_mod_env.sh",
+  "hoomd_pkg": "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd"
+ },
+ "server_version": "1.0.0"
+}

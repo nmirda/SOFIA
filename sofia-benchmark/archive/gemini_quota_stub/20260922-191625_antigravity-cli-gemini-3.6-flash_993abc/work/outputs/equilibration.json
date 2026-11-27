@@ -1,0 +1,414 @@
+{
+  "overlap_history": [
+    {
+      "step": 0,
+      "overlaps": 161
+    },
+    {
+      "step": 5000,
+      "overlaps": 0
+    },
+    {
+      "step": 10000,
+      "overlaps": 0
+    },
+    {
+      "step": 15000,
+      "overlaps": 0
+    },
+    {
+      "step": 20000,
+      "overlaps": 0
+    },
+    {
+      "step": 25000,
+      "overlaps": 0
+    },
+    {
+      "step": 30000,
+      "overlaps": 0
+    },
+    {
+      "step": 35000,
+      "overlaps": 0
+    },
+    {
+      "step": 40000,
+      "overlaps": 0
+    },
+    {
+      "step": 45000,
+      "overlaps": 0
+    },
+    {
+      "step": 50000,
+      "overlaps": 0
+    },
+    {
+      "step": 55000,
+      "overlaps": 0
+    },
+    {
+      "step": 60000,
+      "overlaps": 0
+    },
+    {
+      "step": 65000,
+      "overlaps": 0
+    },
+    {
+      "step": 70000,
+      "overlaps": 0
+    },
+    {
+      "step": 75000,
+      "overlaps": 0
+    },
+    {
+      "step": 80000,
+      "overlaps": 0
+    },
+    {
+      "step": 85000,
+      "overlaps": 0
+    },
+    {
+      "step": 90000,
+      "overlaps": 0
+    },
+    {
+      "step": 95000,
+      "overlaps": 0
+    },
+    {
+      "step": 100000,
+      "overlaps": 0
+    },
+    {
+      "step": 105000,
+      "overlaps": 0
+    },
+    {
+      "step": 110000,
+      "overlaps": 0
+    },
+    {
+      "step": 115000,
+      "overlaps": 0
+    },
+    {
+      "step": 120000,
+      "overlaps": 0
+    },
+    {
+      "step": 125000,
+      "overlaps": 0
+    },
+    {
+      "step": 130000,
+      "overlaps": 0
+    },
+    {
+      "step": 135000,
+      "overlaps": 0
+    },
+    {
+      "step": 140000,
+      "overlaps": 0
+    },
+    {
+      "step": 145000,
+      "overlaps": 0
+    },
+    {
+      "step": 150000,
+      "overlaps": 0
+    },
+    {
+      "step": 155000,
+      "overlaps": 0
+    },
+    {
+      "step": 160000,
+      "overlaps": 0
+    },
+    {
+      "step": 165000,
+      "overlaps": 0
+    },
+    {
+      "step": 170000,
+      "overlaps": 0
+    },
+    {
+      "step": 175000,
+      "overlaps": 0
+    },
+    {
+      "step": 180000,
+      "overlaps": 0
+    },
+    {
+      "step": 185000,
+      "overlaps": 0
+    },
+    {
+      "step": 190000,
+      "overlaps": 0
+    },
+    {
+      "step": 195000,
+      "overlaps": 0
+    },
+    {
+      "step": 200000,
+      "overlaps": 0
+    },
+    {
+      "step": 205000,
+      "overlaps": 0
+    },
+    {
+      "step": 210000,
+      "overlaps": 0
+    },
+    {
+      "step": 215000,
+      "overlaps": 0
+    },
+    {
+      "step": 220000,
+      "overlaps": 0
+    },
+    {
+      "step": 225000,
+      "overlaps": 0
+    },
+    {
+      "step": 230000,
+      "overlaps": 0
+    },
+    {
+      "step": 235000,
+      "overlaps": 0
+    },
+    {
+      "step": 240000,
+      "overlaps": 0
+    },
+    {
+      "step": 245000,
+      "overlaps": 0
+    },
+    {
+      "step": 250000,
+      "overlaps": 0
+    },
+    {
+      "step": 255000,
+      "overlaps": 0
+    },
+    {
+      "step": 260000,
+      "overlaps": 0
+    },
+    {
+      "step": 265000,
+      "overlaps": 0
+    },
+    {
+      "step": 270000,
+      "overlaps": 0
+    },
+    {
+      "step": 275000,
+      "overlaps": 0
+    },
+    {
+      "step": 280000,
+      "overlaps": 0
+    },
+    {
+      "step": 285000,
+      "overlaps": 0
+    },
+    {
+      "step": 290000,
+      "overlaps": 0
+    },
+    {
+      "step": 295000,
+      "overlaps": 0
+    },
+    {
+      "step": 300000,
+      "overlaps": 0
+    },
+    {
+      "step": 305000,
+      "overlaps": 0
+    },
+    {
+      "step": 310000,
+      "overlaps": 0
+    },
+    {
+      "step": 315000,
+      "overlaps": 0
+    },
+    {
+      "step": 320000,
+      "overlaps": 0
+    },
+    {
+      "step": 325000,
+      "overlaps": 0
+    },
+    {
+      "step": 330000,
+      "overlaps": 0
+    },
+    {
+      "step": 335000,
+      "overlaps": 0
+    },
+    {
+      "step": 340000,
+      "overlaps": 0
+    },
+    {
+      "step": 345000,
+      "overlaps": 0
+    },
+    {
+      "step": 350000,
+      "overlaps": 0
+    },
+    {
+      "step": 355000,
+      "overlaps": 0
+    },
+    {
+      "step": 360000,
+      "overlaps": 0
+    },
+    {
+      "step": 365000,
+      "overlaps": 0
+    },
+    {
+      "step": 370000,
+      "overlaps": 0
+    },
+    {
+      "step": 375000,
+      "overlaps": 0
+    },
+    {
+      "step": 380000,
+      "overlaps": 0
+    },
+    {
+      "step": 385000,
+      "overlaps": 0
+    },
+    {
+      "step": 390000,
+      "overlaps": 0
+    },
+    {
+      "step": 395000,
+      "overlaps": 0
+    },
+    {
+      "step": 400000,
+      "overlaps": 0
+    },
+    {
+      "step": 405000,
+      "overlaps": 0
+    },
+    {
+      "step": 410000,
+      "overlaps": 0
+    },
+    {
+      "step": 415000,
+      "overlaps": 0
+    },
+    {
+      "step": 420000,
+      "overlaps": 0
+    },
+    {
+      "step": 425000,
+      "overlaps": 0
+    },
+    {
+      "step": 430000,
+      "overlaps": 0
+    },
+    {
+      "step": 435000,
+      "overlaps": 0
+    },
+    {
+      "step": 440000,
+      "overlaps": 0
+    },
+    {
+      "step": 445000,
+      "overlaps": 0
+    },
+    {
+      "step": 450000,
+      "overlaps": 0
+    },
+    {
+      "step": 455000,
+      "overlaps": 0
+    },
+    {
+      "step": 460000,
+      "overlaps": 0
+    },
+    {
+      "step": 465000,
+      "overlaps": 0
+    },
+    {
+      "step": 470000,
+      "overlaps": 0
+    },
+    {
+      "step": 475000,
+      "overlaps": 0
+    },
+    {
+      "step": 480000,
+      "overlaps": 0
+    },
+    {
+      "step": 485000,
+      "overlaps": 0
+    },
+    {
+      "step": 490000,
+      "overlaps": 0
+    },
+    {
+      "step": 495000,
+      "overlaps": 0
+    },
+    {
+      "step": 500000,
+      "overlaps": 0
+    }
+  ],
+  "steps_to_zero_overlaps": 5000,
+  "equilibrated_at_step": 5000,
+  "Z_measured": 0.17247999999999994,
+  "Z_random_expectation": 0.9261000300968998,
+  "largest_cluster_fraction": 0.007540000000000002,
+  "verdict": "EQUILIBRATED"
+}

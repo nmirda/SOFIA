@@ -1,0 +1,10 @@
+  eq wall 1.07 s
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/reference-bd-arrest/seed303/3-gelation/sim-gel-BD.py", line 70, in <module>
+    sim.create_state_from_gsd(filename='../2-equilibrium/Equilibrium-BD.gsd')
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/simulation.py", line 230, in create_state_from_gsd
+    reader = _hoomd.GSDReader(self.device._cpp_exec_conf, filename,
+RuntimeError: Cannot read frame 1 ../2-equilibrium/Equilibrium-BD.gsd only has 0 frames.
+Command exited with non-zero status 1
+  gel wall 0.82 s
+ls: cannot access '/projects/props/Narges/agent-benchmark/reference-bd-arrest/seed303/3-gelation/*.gsd': No such file or directory

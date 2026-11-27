@@ -1,0 +1,128 @@
+[mcp] node=c0618 job=10928059 start=2026-10-08T17:21:02-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/analyse_all.py --out outputs/analysis.json > outputs/analysis.txt 2>&1; echo A=0; python scripts/verdict.py --analysis outputs/analysis.json --out outputs/verdict.json > outputs/verdict.txt 2>&1; echo V=0; sed -n '/^size_study/,/^long_study/p' outputs/analysis.txt | head -80; echo === verdict:; sed -n '/^VERDICT/,' outputs/verdict.txt | head -50
+A=0
+V=0
+size_study: 45 runs
+pair_study: 18 runs
+equil_study: 18 runs
+long_study: 12 runs
+size_study:
+  {
+   "0.0001": {
+    "rows": [
+     {
+      "N": 300,
+      "L": 4.641588833612778,
+      "inv_L": 0.2154434690031884,
+      "D": 0.00027643939731789583,
+      "D_sem": 1.3854012619241446e-06,
+      "n": 3
+     },
+     {
+      "N": 600,
+      "L": 5.848035476425731,
+      "inv_L": 0.17099759466766973,
+      "D": 0.00026275208857815517,
+      "D_sem": 1.382843529417179e-05,
+      "n": 3
+     },
+     {
+      "N": 1200,
+      "L": 7.368062997280773,
+      "inv_L": 0.13572088082974534,
+      "D": 0.0002690538943963143,
+      "D_sem": 9.305457504096155e-07,
+      "n": 3
+     },
+     {
+      "N": 2400,
+      "L": 9.283177667225557,
+      "inv_L": 0.1077217345015942,
+      "D": 0.0002781223473773699,
+      "D_sem": 2.2331465214026946e-06,
+      "n": 3
+     },
+     {
+      "N": 4800,
+      "L": 11.696070952851462,
+      "inv_L": 0.08549879733383486,
+      "D": 0.0002725571534267855,
+      "D_sem": 2.6825586666707104e-07,
+      "n": 3
+     }
+    ],
+    "slope_vs_invL": 8.173697954263726e-06,
+    "D_infinite": 0.0002717299131765266,
+    "eta_from_YH": null,
+    "eta_groot_warren": 0.16159414800846658,
+    "L_N300": 4.641588833612778,
+    "YH_correction_at_N300_fraction": -0.01703622633771512,
+    "fit_r2": -0.06336318943060726
+   },
+   "0.01": {
+    "rows": [
+     {
+      "N": 300,
+      "L": 4.641588833612778,
+      "inv_L": 0.2154434690031884,
+      "D": 0.013356012209700792,
+      "D_sem": 0.0001582333650046181,
+      "n": 3
+     },
+     {
+      "N": 600,
+      "L": 5.848035476425731,
+      "inv_L": 0.17099759466766973,
+      "D": 0.013457202298374287,
+      "D_sem": 0.00012063038206019659,
+      "n": 3
+     },
+     {
+      "N": 1200,
+      "L": 7.368062997280773,
+      "inv_L": 0.13572088082974534,
+      "D": 0.013924941980408499,
+=== verdict:
+VERDICT: matched_with_caveat
+  caveat: a 10x longer run changes D by up to 16.3%, more than the 1.2% seed scatter
+  caveat: halving or doubling dt changes D by up to 2.6%
+  caveat: the Yeh-Hummer 1/L correction at N=300 is up to 11.9%, far larger than the seed scatter
+  caveat: the MSD log-log slope reaches 1.157 at the lowest kT, so the fixed 10-250 tau window there is still inside the hydrodynamic short-time regime, not the asymptotic one
+{
+ "n_sweep_runs": 115,
+ "n_temperatures": 23,
+ "kT_range": [
+  1e-06,
+  10.0
+ ],
+ "worst_kT_error_percent": 1.0927381888770225,
+ "min_loglog_slope": 0.9991867474319427,
+ "max_loglog_slope": 1.1565010267532292,
+ "all_diffusive": true,
+ "worst_com_effect_on_D_percent": 3.6183983350189044e-14,
+ "max_com_displacement_over_L": 9.222517141666117e-10,
+ "PE_over_NkT_mean": 4.543473129093143,
+ "PE_over_NkT_spread_percent": 0.7564282850794284,
+ "typical_seed_sem_percent": 1.1930583695968433,
+ "single_power_law_worst_error_percent": 151.3808998197178,
+ "cubic_fit_worst_error_percent": 7.146991367453692,
+ "timestep_effect_percent_halving_or_doubling": 2.6120353739539826,
+ "finite_size_correction_percent": {
+  "0.0001": -1.7036226337715121,
+  "0.01": 11.919560016256888,
+  "1": 5.267317195713323
+ },
+ "eta_from_YH": {
+  "0.0001": null,
+  "0.01": 0.1909503481926857,
+  "1": 2.893834867165351
+ },
+ "dpdmorse_vs_dpd_max_difference_percent": 1.1157408544421767,
+ "long_run_max_difference_percent": 16.292107763847252,
+ "equilibration_protocol_max_difference_percent": 2.973974579675275,
+ "all_targets_bracketed": true
+}
+-> outputs/verdict.json
+[mcp] exit=0 wall_s=7 end=2026-10-08T17:21:25-04:00

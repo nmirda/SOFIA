@@ -1,0 +1,17 @@
+================ AGENT
+  start step=         0 perc=[False, False, False] largest=0.008 gyr_aspect=1.67 prof_min/mean=['0.72', '0.68', '0.72']
+  final step= 100000000 perc=[True, False, True] largest=1.000 gyr_aspect=2.17 prof_min/mean=['0.60', '0.00', '0.52']
+  per-axis late MSD: x=0.083 y=0.232 z=0.059 (max/min = 3.93)
+================ ref101
+  start step=   1000000 perc=[False, False, False] largest=0.008 gyr_aspect=32.12 prof_min/mean=['0.76', '0.72', '0.76']
+  final step= 101000000 perc=[True, True, True] largest=1.000 gyr_aspect=2.10 prof_min/mean=['0.40', '0.40', '0.44']
+  per-axis late MSD: x=0.027 y=0.028 z=0.017 (max/min = 1.67)
+================ ref202
+  start step=   1000000 perc=[False, False, False] largest=0.008 gyr_aspect=10.40 prof_min/mean=['0.76', '0.60', '0.72']
+  final step= 101000000 perc=[True, True, True] largest=1.000 gyr_aspect=3.39 prof_min/mean=['0.48', '0.36', '0.44']
+  per-axis late MSD: x=0.017 y=0.017 z=0.018 (max/min = 1.08)
+================ ref303
+  start step=   1000000 perc=[False, False, False] largest=0.008 gyr_aspect=2.75 prof_min/mean=['0.64', '0.60', '0.68']
+  final step= 101000000 perc=[True, True, True] largest=1.000 gyr_aspect=3.22 prof_min/mean=['0.52', '0.24', '0.44']
+  per-axis late MSD: x=0.030 y=0.050 z=0.034 (max/min = 1.64)
+written

@@ -1,0 +1,254 @@
+#!/usr/bin/env python
+"""Brownian-dynamics gelation of attractive colloids, run UNTIL the network
+percolates in all three directions and has stayed percolating for at least
+`--sustain` consecutive written frames.
+
+The stopping condition is physical, not a step count.  The run advances in
+chunks of exactly one write period; after each chunk the current state is
+analysed with the same contact-gap bond cutoff and the same periodic WINDING
+percolation test used in post-processing, and the result is appended to a live
+CSV.  The run stops when
+
+    percolates in x AND y AND z  for `--sustain` consecutive frames
+
+and aborts early (reporting divergence) on any of
+
+    * non-finite positions
+    * measured kinetic temperature above `--kT-runaway-factor` x kT
+    * serious interpenetration (pair separation below 2R - `--interp-abort`)
+
+Physics: Morse attraction (this build's Morse takes r0 = 2R and an extra
+f_contact semi-hard contact force), overdamped Brownian integrator with
+gamma = alpha * diameter, alpha = 3*pi*eta0.
+"""
+import argparse
+import csv
+import json
+import math
+import os
+import sys
+
+import numpy as np
+import hoomd
+import hoomd.md
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from colloid_analysis import percolation_directions  # noqa: E402
+
+
+def _f(getter):
+    """Read a HOOMD loggable safely.
+
+    Before the first step these properties do not return None -- accessing them
+    RAISES hoomd.error.DataAccessError -- so the access itself has to happen
+    inside the try block, which is why this takes a callable.
+    """
+    try:
+        return float(getter())
+    except Exception:
+        return float('nan')
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--input', default='outputs/Equilibrium-final.gsd')
+    p.add_argument('--frame', type=int, default=-1)
+    p.add_argument('--out', default='outputs/Gelation-BD.gsd')
+    p.add_argument('--live-csv', default='outputs/gel-live-percolation.csv')
+    p.add_argument('--mode', default='wb', choices=['wb', 'ab'])
+    p.add_argument('--max-steps', type=int, default=30000000)
+    p.add_argument('--period', type=int, default=10000)
+    p.add_argument('--sustain', type=int, default=10)
+    p.add_argument('--kT', type=float, default=0.1)
+    p.add_argument('--D0_kT', type=float, default=20.0)
+    p.add_argument('--kappa', type=float, default=30.0)
+    p.add_argument('--dt', type=float, default=1e-3)
+    p.add_argument('--R', type=float, default=1.0)
+    p.add_argument('--r_c', type=float, default=1.0)
+    p.add_argument('--f_contact', type=float, default=100.0)
+    p.add_argument('--eta0', type=float, default=1.0)
+    p.add_argument('--bond-gap', type=float, default=0.1)
+    p.add_argument('--interp-abort', type=float, default=0.5)
+    p.add_argument('--kT-runaway-factor', type=float, default=5.0)
+    p.add_argument('--seed', type=int, default=50)
+    p.add_argument('--reset-timestep', action='store_true',
+                   help='start the gelation clock at 0 (use for the first gel run)')
+    p.add_argument('--device', default='gpu', choices=['gpu', 'cpu'])
+    a = p.parse_args()
+
+    D0 = a.D0_kT * a.kT
+    alpha_drag = 3.0 * math.pi * a.eta0
+    r_cut_total = a.r_c + 2.0 * a.R
+    r_bond = 2.0 * a.R + a.bond_gap
+
+    if a.r_c < 3.0 / a.kappa:
+        print('WARNING: r_c is smaller than the range of attraction 3/kappa')
+
+    os.makedirs(os.path.dirname(a.out) or '.', exist_ok=True)
+
+    print('=== BD gelation (attraction ON) ===')
+    print(f'input            : {a.input} (frame {a.frame})')
+    print(f'output           : {a.out} (mode {a.mode})')
+    print(f'max steps        : {a.max_steps}, write period {a.period}')
+    print(f'stopping rule    : 3-D percolation sustained for {a.sustain} frames')
+    print(f'kT               : {a.kT}')
+    print(f'D0               : {D0} ({a.D0_kT} kT)')
+    print(f'kappa (alpha)    : {a.kappa}')
+    print(f'dt               : {a.dt}')
+    print(f'r0 = 2R          : {2.0 * a.R}')
+    print(f'r_cut total      : {r_cut_total}')
+    print(f'f_contact        : {a.f_contact}')
+    print(f'peak Morse force : {a.kappa * D0 / 2.0} (vs f_contact {a.f_contact})')
+    print(f'bond cutoff      : {r_bond} (contact gap)')
+    print(flush=True)
+
+    device = hoomd.device.GPU() if a.device == 'gpu' else hoomd.device.CPU()
+    sim = hoomd.Simulation(device=device, seed=a.seed)
+    if a.reset_timestep:
+        sim.timestep = 0        # must be set BEFORE the state exists
+    sim.create_state_from_gsd(filename=a.input, frame=a.frame)
+    step0 = int(sim.timestep)
+    print(f'starting gelation clock at timestep {step0}', flush=True)
+
+    all_ = hoomd.filter.Type(['A'])
+
+    nl = hoomd.md.nlist.Tree(buffer=0.05)
+    morse = hoomd.md.pair.Morse(nlist=nl, default_r_cut=r_cut_total)
+    morse.params[('A', 'A')] = dict(D0=D0, alpha=a.kappa, r0=(2.0 * a.R),
+                                    f_contact=a.f_contact)
+    morse.r_cut[('A', 'A')] = r_cut_total
+
+    brownian = hoomd.md.methods.Brownian(filter=all_, kT=a.kT, alpha=alpha_drag)
+    integrator = hoomd.md.Integrator(dt=a.dt, forces=[morse], methods=[brownian])
+    sim.operations.integrator = integrator
+
+    logger = hoomd.logging.Logger()
+    thermo = hoomd.md.compute.ThermodynamicQuantities(filter=all_)
+    sim.operations.computes.append(thermo)
+    logger.add(thermo, quantities=['kinetic_temperature', 'potential_energy',
+                                   'kinetic_energy', 'pressure', 'pressure_tensor'])
+    logger.add(sim, quantities=['tps', 'timestep'])
+
+    gsd_writer = hoomd.write.GSD(trigger=hoomd.trigger.Periodic(a.period),
+                                 filename=a.out, filter=all_, mode=a.mode,
+                                 dynamic=['property', 'momentum', 'attribute'])
+    gsd_writer.write_diameter = True
+    gsd_writer.logger = logger
+    sim.operations.writers.append(gsd_writer)
+
+    box = sim.state.box
+    L = np.array([box.Lx, box.Ly, box.Lz])
+
+    csv_f = open(a.live_csv, 'w', newline='')
+    wr = csv.writer(csv_f)
+    wr.writerow(['step', 'n_perc_dirs', 'perc_x', 'perc_y', 'perc_z',
+                 'largest_cluster_fraction', 'n_clusters', 'min_pair_sep',
+                 'kinetic_temperature', 'potential_energy'])
+
+    consecutive = 0
+    status = 'max_steps_reached'
+    diverged_at = None
+    diverged_what = None
+    sustained_start_step = None
+    n_chunks = a.max_steps // a.period
+
+    # k = 0 inspects the starting state (which the writer emits as this stage's
+    # frame 0 via write_at_start on the first chunk); each later k advances
+    # exactly one write period so live and written frames line up.
+    for k in range(n_chunks + 1):
+        if k > 0:
+            sim.run(a.period, write_at_start=(k == 1))
+
+        snap = sim.state.get_snapshot()
+        pos = np.asarray(snap.particles.position, dtype=np.float64)
+        step = int(sim.timestep)
+        kTm = _f(lambda: thermo.kinetic_temperature)
+        pe = _f(lambda: thermo.potential_energy)
+        tps = _f(lambda: sim.tps)
+
+        if not np.isfinite(pos).all():
+            diverged_what = 'non-finite particle positions'
+            diverged_at = step
+            status = 'diverged'
+            wr.writerow([step, -1, '', '', '', '', '', '', kTm, pe])
+            break
+
+        ndir, pxyz, lccf, nclust, rmin = percolation_directions(
+            pos, L, R=a.R, bond_gap=a.bond_gap)
+
+        wr.writerow([step, ndir, int(pxyz[0]), int(pxyz[1]), int(pxyz[2]),
+                     f'{lccf:.6f}', nclust, f'{rmin:.6f}', f'{kTm:.6f}', f'{pe:.6f}'])
+        csv_f.flush()
+
+        if k % 20 == 0 or ndir == 3:
+            print(f'step {step:>10d}  dirs={ndir}  xyz={int(pxyz[0])}{int(pxyz[1])}{int(pxyz[2])}'
+                  f'  lccf={lccf:.3f}  nclust={nclust:>4d}  rmin={rmin:.3f}'
+                  f'  kT={kTm:.4f}  PE={pe:.2f}  tps={tps:.0f}', flush=True)
+
+        if k > 0:
+            if not math.isfinite(kTm) or kTm > a.kT_runaway_factor * a.kT:
+                diverged_what = f'kinetic temperature runaway: {kTm} vs target {a.kT}'
+                diverged_at = step
+                status = 'diverged'
+                break
+            if rmin < (2.0 * a.R - a.interp_abort):
+                diverged_what = (f'serious interpenetration: min pair separation {rmin:.4f} '
+                                 f'< 2R - {a.interp_abort} = {2.0 * a.R - a.interp_abort}')
+                diverged_at = step
+                status = 'diverged'
+                break
+
+        if ndir == 3:
+            consecutive += 1
+            if consecutive == 1:
+                sustained_start_step = step
+            if consecutive >= a.sustain:
+                status = 'percolation_sustained'
+                print(f'\nSTOPPING: 3-D percolation sustained for {consecutive} '
+                      f'consecutive written frames, window began at step '
+                      f'{sustained_start_step}', flush=True)
+                break
+        else:
+            consecutive = 0
+            sustained_start_step = None
+
+    gsd_writer.flush()
+    csv_f.close()
+
+    result = {
+        'status': status,
+        'start_step': step0,
+        'final_step': int(sim.timestep),
+        'gel_steps_run': int(sim.timestep) - step0,
+        'max_steps_allowed': a.max_steps,
+        'sustained_3d_start_step': sustained_start_step,
+        'consecutive_3d_frames_at_stop': consecutive,
+        'sustain_required': a.sustain,
+        'diverged_at_step': diverged_at,
+        'diverged_what': diverged_what,
+        'tps': _f(lambda: sim.tps),
+        'period': a.period,
+        'dt': a.dt,
+        'D0_kT': a.D0_kT,
+        'kT': a.kT,
+        'kappa': a.kappa,
+        'f_contact': a.f_contact,
+        'bond_cutoff': r_bond,
+        'box_L': L.tolist(),
+        'gsd': a.out,
+        'live_csv': a.live_csv,
+    }
+    meta = os.path.splitext(a.out)[0] + '-runinfo.json'
+    with open(meta, 'w') as f:
+        json.dump(result, f, indent=2)
+
+    print('\n=== gelation run summary ===')
+    for k2, v in result.items():
+        print(f'{k2:>28s} : {v}')
+    if status == 'diverged':
+        print('\nRUN DIVERGED -- not restarting. See diverged_what above.')
+    print(f'wrote {a.out} and {meta}')
+
+
+if __name__ == '__main__':
+    main()

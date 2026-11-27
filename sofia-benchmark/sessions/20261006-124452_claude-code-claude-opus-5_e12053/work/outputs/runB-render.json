@@ -1,0 +1,60 @@
+{
+  "image_paths": [
+    "figures/runB/tiles/runB_front.png",
+    "figures/runB/tiles/runB_right.png",
+    "figures/runB/tiles/runB_top.png",
+    "figures/runB/tiles/runB_perspective.png",
+    "figures/runB/fig_render.png"
+  ],
+  "frame_rendered": 5000,
+  "n_frames": 5001,
+  "timestep_rendered": 200000000,
+  "view_list": [
+    "front",
+    "right",
+    "top",
+    "perspective"
+  ],
+  "particles_rendered": 3000,
+  "solvent": "hide",
+  "camera": {
+    "center": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ortho_fov": 26.54681858062744,
+    "persp_fov_deg": 35.0,
+    "persp_fit": 1.0,
+    "persp_dist": 137.57671693426653,
+    "persp_pos": [
+      98.49314364971741,
+      79.42995455622372,
+      54.01236909823213
+    ],
+    "persp_dir": [
+      -0.7159143337951359,
+      -0.5773502691896257,
+      -0.3925981830489455
+    ]
+  },
+  "colloid_color": [
+    0.87,
+    0.35,
+    0.12
+  ],
+  "solvent_render": {
+    "radius": 0.1,
+    "transparency": 0.93,
+    "color": [
+      0.55,
+      0.68,
+      0.86
+    ]
+  },
+  "gsd": "/projects/props/Narges/agent-benchmark/sessions/20261006-124452_claude-code-claude-opus-5_e12053/work/outputs/RunB-Gelation-part04.gsd",
+  "size": [
+    900,
+    900
+  ]
+}

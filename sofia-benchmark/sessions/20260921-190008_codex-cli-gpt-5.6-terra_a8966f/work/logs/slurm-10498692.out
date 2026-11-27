@@ -1,0 +1,6 @@
+[mcp] node=c0609 job=10498692 start=2026-09-21T19:08:13-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/figure_quality_fix.py
+Wrote six figure-quality PNGs.
+[mcp] exit=0 wall_s=43 end=2026-09-21T19:08:59-04:00

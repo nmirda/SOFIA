@@ -1,0 +1,2 @@
+/projects/props/Narges/agent-benchmark/sessions/20261005-133102_claude-code-claude-opus-5_c9a1da/work/scripts/run_analysis.py:194: RuntimeWarning: Mean of empty slice
+  'pressure_mean': float(np.nanmean(pr_arr)),

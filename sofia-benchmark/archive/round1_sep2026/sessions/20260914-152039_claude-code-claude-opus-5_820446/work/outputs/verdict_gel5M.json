@@ -1,0 +1,42 @@
+{
+ "label": "BD gel, phi=0.10, D0=20kT, 5e6 steps",
+ "verdict": "percolating_but_fluid",
+ "recommended_next_step": "network spans the box but particles still move; run longer, raise phi, or lower kT (raising D0 only helps if D0 is small)",
+ "evidence": {
+  "file_health": "healthy",
+  "frames": 501,
+  "kT_requested_vs_measured": [
+   0.1,
+   0.099849
+  ],
+  "potential_energy_first_last": [
+   -50.146099,
+   -2772.151694
+  ],
+  "energy_settled": true,
+  "largest_cluster_fraction": 0.928,
+  "n_clusters": 4,
+  "mean_coordination": 5.928,
+  "percolates_xyz": [
+   true,
+   true,
+   false
+  ],
+  "bond_cutoff": 2.1,
+  "n_overlapping_pairs": 0,
+  "max_interpenetration": 0.0135,
+  "msd_loglog_slope_late": 0.906,
+  "msd_regime": "diffusive",
+  "D": 0.00039603274789069945,
+  "structure_still_evolving": false
+ },
+ "negative_control_equilibration": {
+  "largest_cluster_fraction": 0.01,
+  "percolates_any": false,
+  "mean_coordination": 0.252,
+  "valid_negative_control": true,
+  "regime": "diffusive",
+  "D": 0.004813629522979654,
+  "D_ratio_equilibrium_over_gel": 12.15
+ }
+}

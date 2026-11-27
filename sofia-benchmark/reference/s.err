@@ -1,0 +1,18 @@
+usage: bd_init_fixed_N_phi.py [-h] [--N N] [--R R] [--phi PHI] [--rho RHO]
+                              [--seed SEED] [--output_gsd OUTPUT_GSD]
+bd_init_fixed_N_phi.py: error: argument --seed: expected one argument
+usage: bd_equilibrate_repulsive.py [-h] [--input_gsd INPUT_GSD]
+                                   [--output_gsd OUTPUT_GSD] [--kT KT] [--R R]
+                                   [--kappa KAPPA] [--r_c R_C]
+                                   [--f_contact F_CONTACT] [--eta0 ETA0]
+                                   [--steps STEPS] [--period PERIOD] [--dt DT]
+                                   [--seed SEED] [--device DEVICE]
+bd_equilibrate_repulsive.py: error: argument --seed: expected one argument
+usage: bd_gelation_morse_gpu.py [-h] [--input_gsd INPUT_GSD]
+                                [--output_gsd OUTPUT_GSD] [--kT KT]
+                                [--D0_kT D0_KT] [--R R] [--kappa KAPPA]
+                                [--r_c R_C] [--f_contact F_CONTACT]
+                                [--eta0 ETA0] [--steps STEPS]
+                                [--period PERIOD] [--dt DT] [--seed SEED]
+                                [--device DEVICE]
+bd_gelation_morse_gpu.py: error: argument --seed: expected one argument

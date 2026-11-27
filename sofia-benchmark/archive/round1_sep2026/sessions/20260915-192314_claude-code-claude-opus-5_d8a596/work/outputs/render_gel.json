@@ -1,0 +1,21 @@
+{
+ "image_paths": [
+  "render_tmp_gel/view_front.png",
+  "render_tmp_gel/view_right.png",
+  "render_tmp_gel/view_top.png",
+  "render_tmp_gel/view_perspective.png"
+ ],
+ "combined": "fig_render.png",
+ "frame_rendered": 500,
+ "timestep_rendered": 10000000,
+ "n_frames": 501,
+ "view_list": [
+  "front",
+  "right",
+  "top",
+  "perspective"
+ ],
+ "particle_radius": 1.0,
+ "box_L": 27.5647,
+ "ambient_occlusion": false
+}

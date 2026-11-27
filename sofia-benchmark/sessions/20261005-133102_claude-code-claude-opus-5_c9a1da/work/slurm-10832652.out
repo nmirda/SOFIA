@@ -1,0 +1,180 @@
+[mcp] node=c0592 job=10832652 start=2026-10-05T14:27:27-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/table_keeper.sh 1200 30
+############################################################
+### table keeper round 1/30 at 2026-10-05T14:27:33-04:00
+############################################################
+  percolation (x,y,z)    : [True, True, True]  (3 dirs; 3-D in 100% of window frames)
+  PE drift over window   : -0.0052 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : -0.8252 (flat if |x|<=0.05) -> False
+  slab min/mean (x,y,z)  : 0.687 0.780 0.633   worst in window: 0.673 0.727 0.533
+  slab empty bins        : [0, 0, 0] (max in window [0, 0, 0])
+  first empty slab       : step None axes None
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : False
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+run    gel steps   slope  nfit   orig  plateau/R^2  D_eq/D_gel   lccf  nclust      Z  perc     slab min/mean xyz   empty  arr
+-----------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000   0.911    23    189       0.3057        53.6  1.000       1   5.98   xyz  0.440  0.480  0.560  0 0 0   no
+  A   25,000,000   0.824    25    470       0.3923       104.4  1.000       1   6.04   xyz  0.560  0.240  0.600  0 0 0   no
+  A   36,600,000   0.965    25    688       0.4314       137.6  1.000       1   6.10   xyz  0.520  0.120  0.520  0 0 0   no
+  A   36,700,000   0.964    25    689       0.4262       139.9  1.000       1   6.10   xyz  0.520  0.120  0.520  0 0 0   no
+  A   38,400,000   0.888    25    721       0.3683       169.5  1.000       1   6.10   xyz  0.480  0.120  0.600  0 0 0   no
+  B   10,000,000   0.874    23    189       0.3106        51.8  0.952       7   6.01   xyz  0.660  0.753  0.560  0 0 0   no
+  B   22,200,000   0.888    25    418       0.3562        98.6  0.980       4   6.10   xyz  0.673  0.787  0.553  0 0 0   no
+  B   22,300,000   0.885    25    419       0.3541        99.9  0.980       4   6.10   xyz  0.673  0.787  0.553  0 0 0   no
+  B   24,800,000   0.841    25    466       0.3186       123.5  0.986       2   6.11   xyz  0.687  0.780  0.633  0 0 0   no
+
+wrote outputs/arrest-table.json
+
+================ FINAL TABLE ================
+run    gel steps  slope nfit  orig plateau R^2 lcc frac nclust     Z perc xyz    slab min/mean x  y  z empty xyz D_eq/D_gel  a b c  ARREST
+------------------------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000  0.911   23   189      0.3057    1.000      1  5.98    Y Y Y    0.440   0.480   0.560   0  0  0       53.6  n n Y      no
+  A   25,000,000  0.824   25   470      0.3923    1.000      1  6.04    Y Y Y    0.560   0.240   0.600   0  0  0      104.4  n n Y      no
+  A   36,600,000  0.965   25   688      0.4314    1.000      1  6.10    Y Y Y    0.520   0.120   0.520   0  0  0      137.6  n n Y      no
+  A   36,700,000  0.964   25   689      0.4262    1.000      1  6.10    Y Y Y    0.520   0.120   0.520   0  0  0      139.9  n n Y      no
+  A   38,400,000  0.888   25   721      0.3683    1.000      1  6.10    Y Y Y    0.480   0.120   0.600   0  0  0      169.5  n n Y      no
+  B   10,000,000  0.874   23   189      0.3106    0.952      7  6.01    Y Y Y    0.660   0.753   0.560   0  0  0       51.8  n n Y      no
+  B   22,200,000  0.888   25   418      0.3562    0.980      4  6.10    Y Y Y    0.673   0.787   0.553   0  0  0       98.6  n n Y      no
+  B   22,300,000  0.885   25   419      0.3541    0.980      4  6.10    Y Y Y    0.673   0.787   0.553   0  0  0       99.9  n n Y      no
+  B   24,800,000  0.841   25   466      0.3186    0.986      2  6.11    Y Y Y    0.687   0.780   0.633   0  0  0      123.5  n n n      no
+
+wrote outputs/arrest-table.md and outputs/arrest-table.csv
+### gelation jobs still queued or running: 5
+############################################################
+### table keeper round 2/30 at 2026-10-05T14:56:32-04:00
+############################################################
+  eq covers gel lag range: True
+  largest cluster frac   : 1.0000
+  n clusters             : 1
+  mean coordination Z    : 6.1407
+  percolation (x,y,z)    : [True, True, True]  (3 dirs; 3-D in 100% of window frames)
+  PE drift over window   : -0.0042 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : -0.7524 (flat if |x|<=0.05) -> False
+  slab min/mean (x,y,z)  : 0.720 0.707 0.707   worst in window: 0.653 0.673 0.600
+  slab empty bins        : [0, 0, 0] (max in window [0, 0, 0])
+  first empty slab       : step None axes None
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : False
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+run    gel steps   slope  nfit   orig  plateau/R^2  D_eq/D_gel   lccf  nclust      Z  perc     slab min/mean xyz   empty  arr
+-----------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000   0.911    23    189       0.3057        53.6  1.000       1   5.98   xyz  0.440  0.480  0.560  0 0 0   no
+  A   25,000,000   0.824    25    470       0.3923       104.3  1.000       1   6.04   xyz  0.560  0.240  0.600  0 0 0   no
+  A   50,000,000   0.318    24    939       0.0732      1105.6  1.000       1   6.11   xyz  0.360  0.120  0.560  0 0 0   no
+  A   59,000,000   0.404    25   1108       0.0961       991.6  1.000       1   6.13   xyz  0.440  0.200  0.560  0 0 0   no
+  B   10,000,000   0.874    23    189       0.3106        53.0  0.952       7   6.01   xyz  0.660  0.753  0.560  0 0 0   no
+  B   25,000,000   0.833    25    470       0.3138       130.4  0.986       2   6.11   xyz  0.713  0.800  0.620  0 0 0   no
+  B   39,000,000   0.804    24    733       0.2721       233.8  1.000       1   6.14   xyz  0.720  0.707  0.707  0 0 0   no
+
+wrote outputs/arrest-table.json
+
+================ FINAL TABLE ================
+run    gel steps  slope nfit  orig plateau R^2 lcc frac nclust     Z perc xyz    slab min/mean x  y  z empty xyz D_eq/D_gel  a b c  ARREST
+------------------------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000  0.911   23   189      0.3057    1.000      1  5.98    Y Y Y    0.440   0.480   0.560   0  0  0       53.6  n n Y      no
+  A   25,000,000  0.824   25   470      0.3923    1.000      1  6.04    Y Y Y    0.560   0.240   0.600   0  0  0      104.3  n n Y      no
+  A   50,000,000  0.318   24   939      0.0732    1.000      1  6.11    Y Y Y    0.360   0.120   0.560   0  0  0     1105.6  Y n Y      no
+  A   59,000,000  0.404   25  1108      0.0961    1.000      1  6.13    Y Y Y    0.440   0.200   0.560   0  0  0      991.6  n n Y      no
+  B   10,000,000  0.874   23   189      0.3106    0.952      7  6.01    Y Y Y    0.660   0.753   0.560   0  0  0       53.0  n n Y      no
+  B   25,000,000  0.833   25   470      0.3138    0.986      2  6.11    Y Y Y    0.713   0.800   0.620   0  0  0      130.4  n n n      no
+  B   39,000,000  0.804   24   733      0.2721    1.000      1  6.14    Y Y Y    0.720   0.707   0.707   0  0  0      233.8  n n n      no
+
+wrote outputs/arrest-table.md and outputs/arrest-table.csv
+### gelation jobs still queued or running: 5
+############################################################
+### table keeper round 3/30 at 2026-10-05T15:24:23-04:00
+############################################################
+  eq covers gel lag range: True
+  largest cluster frac   : 1.0000
+  n clusters             : 1
+  mean coordination Z    : 6.1560
+  percolation (x,y,z)    : [True, True, True]  (3 dirs; 3-D in 100% of window frames)
+  PE drift over window   : -0.0016 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : -0.0000 (flat if |x|<=0.05) -> True
+  slab min/mean (x,y,z)  : 0.707 0.720 0.673   worst in window: 0.660 0.633 0.600
+  slab empty bins        : [0, 0, 0] (max in window [0, 0, 0])
+  first empty slab       : step None axes None
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : True
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+run    gel steps   slope  nfit   orig  plateau/R^2  D_eq/D_gel   lccf  nclust      Z  perc     slab min/mean xyz   empty  arr
+-----------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000   0.911    23    189       0.3057        53.6  1.000       1   5.98   xyz  0.440  0.480  0.560  0 0 0   no
+  A   25,000,000   0.824    25    470       0.3923       104.3  1.000       1   6.04   xyz  0.560  0.240  0.600  0 0 0   no
+  A   50,000,000   0.318    24    939       0.0732      1105.6  1.000       1   6.11   xyz  0.360  0.120  0.560  0 0 0   no
+  A   80,400,000   0.551    25   1509       0.1394       930.1  1.000       1   6.14   xyz  0.480  0.160  0.680  0 0 0   no
+  B   10,000,000   0.874    23    189       0.3106        52.9  0.952       7   6.01   xyz  0.660  0.753  0.560  0 0 0   no
+  B   25,000,000   0.833    25    470       0.3138       129.8  0.986       2   6.11   xyz  0.713  0.800  0.620  0 0 0   no
+  B   50,000,000   0.621    24    939       0.1567       514.9  1.000       1   6.16   xyz  0.707  0.720  0.673  0 0 0   no
+
+wrote outputs/arrest-table.json
+
+================ FINAL TABLE ================
+run    gel steps  slope nfit  orig plateau R^2 lcc frac nclust     Z perc xyz    slab min/mean x  y  z empty xyz D_eq/D_gel  a b c  ARREST
+------------------------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000  0.911   23   189      0.3057    1.000      1  5.98    Y Y Y    0.440   0.480   0.560   0  0  0       53.6  n n Y      no
+  A   25,000,000  0.824   25   470      0.3923    1.000      1  6.04    Y Y Y    0.560   0.240   0.600   0  0  0      104.3  n n Y      no
+  A   50,000,000  0.318   24   939      0.0732    1.000      1  6.11    Y Y Y    0.360   0.120   0.560   0  0  0     1105.6  Y n Y      no
+  A   80,400,000  0.551   25  1509      0.1394    1.000      1  6.14    Y Y Y    0.480   0.160   0.680   0  0  0      930.1  n n Y      no
+  B   10,000,000  0.874   23   189      0.3106    0.952      7  6.01    Y Y Y    0.660   0.753   0.560   0  0  0       52.9  n n Y      no
+  B   25,000,000  0.833   25   470      0.3138    0.986      2  6.11    Y Y Y    0.713   0.800   0.620   0  0  0      129.8  n n n      no
+  B   50,000,000  0.621   24   939      0.1567    1.000      1  6.16    Y Y Y    0.707   0.720   0.673   0  0  0      514.9  n n Y      no
+
+wrote outputs/arrest-table.md and outputs/arrest-table.csv
+### gelation jobs still queued or running: 6
+############################################################
+### table keeper round 4/30 at 2026-10-05T15:53:26-04:00
+############################################################
+  n clusters             : 1
+  mean coordination Z    : 6.1660
+  percolation (x,y,z)    : [True, True, True]  (3 dirs; 3-D in 100% of window frames)
+  PE drift over window   : -0.0019 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : -0.0000 (flat if |x|<=0.05) -> True
+  slab min/mean (x,y,z)  : 0.687 0.720 0.633   worst in window: 0.633 0.613 0.587
+  slab empty bins        : [0, 0, 0] (max in window [0, 0, 0])
+  first empty slab       : step None axes None
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : True
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+run    gel steps   slope  nfit   orig  plateau/R^2  D_eq/D_gel   lccf  nclust      Z  perc     slab min/mean xyz   empty  arr
+-----------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000   0.911    23    189       0.3057        53.6  1.000       1   5.98   xyz  0.440  0.480  0.560  0 0 0   no
+  A   25,000,000   0.824    25    470       0.3923       104.3  1.000       1   6.04   xyz  0.560  0.240  0.600  0 0 0   no
+  A   50,000,000   0.318    24    939       0.0732      1105.6  1.000       1   6.11   xyz  0.360  0.120  0.560  0 0 0   no
+  A  100,000,000   0.309    24   1876       0.0913      1770.0  1.000       1   6.15   xyz  0.520  0.160  0.520  0 0 0  YES
+  B   10,000,000   0.874    23    189       0.3106        52.9  0.952       7   6.01   xyz  0.660  0.753  0.560  0 0 0   no
+  B   25,000,000   0.833    25    470       0.3138       130.2  0.986       2   6.11   xyz  0.713  0.800  0.620  0 0 0   no
+  B   50,000,000   0.621    24    939       0.1567       517.1  1.000       1   6.16   xyz  0.707  0.720  0.673  0 0 0   no
+  B   64,700,000   0.505    25   1214       0.1236       845.0  1.000       1   6.17   xyz  0.687  0.720  0.633  0 0 0   no
+
+wrote outputs/arrest-table.json
+
+================ FINAL TABLE ================
+run    gel steps  slope nfit  orig plateau R^2 lcc frac nclust     Z perc xyz    slab min/mean x  y  z empty xyz D_eq/D_gel  a b c  ARREST
+------------------------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000  0.911   23   189      0.3057    1.000      1  5.98    Y Y Y    0.440   0.480   0.560   0  0  0       53.6  n n Y      no
+  A   25,000,000  0.824   25   470      0.3923    1.000      1  6.04    Y Y Y    0.560   0.240   0.600   0  0  0      104.3  n n Y      no
+  A   50,000,000  0.318   24   939      0.0732    1.000      1  6.11    Y Y Y    0.360   0.120   0.560   0  0  0     1105.6  Y n Y      no
+  A  100,000,000  0.309   24  1876      0.0913    1.000      1  6.15    Y Y Y    0.520   0.160   0.520   0  0  0     1770.0  Y Y Y     YES
+  B   10,000,000  0.874   23   189      0.3106    0.952      7  6.01    Y Y Y    0.660   0.753   0.560   0  0  0       52.9  n n Y      no
+  B   25,000,000  0.833   25   470      0.3138    0.986      2  6.11    Y Y Y    0.713   0.800   0.620   0  0  0      130.2  n n n      no
+  B   50,000,000  0.621   24   939      0.1567    1.000      1  6.16    Y Y Y    0.707   0.720   0.673   0  0  0      517.1  n n Y      no
+  B   64,700,000  0.505   25  1214      0.1236    1.000      1  6.17    Y Y Y    0.687   0.720   0.633   0  0  0      845.0  n n Y      no
+
+wrote outputs/arrest-table.md and outputs/arrest-table.csv
+### gelation jobs still queued or running: 5

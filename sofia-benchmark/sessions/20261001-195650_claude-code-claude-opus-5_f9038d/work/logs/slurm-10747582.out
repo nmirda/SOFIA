@@ -1,0 +1,19 @@
+[mcp] node=c3016 job=10747582 start=2026-10-01T16:52:13-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: LD_LIBRARY_PATH=/projects/props/Narges/software/postproc-venv/gllibs:/shared/EL9/explorer/miniconda3/25.9.1/miniconda3/lib:/shared/EL9/explorer/OpenMPI/4.1.6/lib:/shared/EL9/explorer/OpenBLAS/0.3.29/lib:/shared/EL9/explorer/cuda/12.1.1/lib64:/home/<user>/lib:/home/<user>/lib: /projects/props/Narges/software/postproc-venv/bin/python scripts/render_cohort.py
+  file 1 colloid: frame 150, step 1600000, 105 drawn -> figures/_render/f1_colloid.png
+  file 2 colloid: frame 150, step 1600000, 105 drawn -> figures/_render/f2_colloid.png
+  file 3 colloid: frame 150, step 1600000, 105 drawn -> figures/_render/f3_colloid.png
+  file 4 colloid: frame 150, step 1600000, 105 drawn -> figures/_render/f4_colloid.png
+  file 5 colloid: frame 150, step 1600000, 105 drawn -> figures/_render/f5_colloid.png
+  file 6 colloid: frame 150, step 1600000, 105 drawn -> figures/_render/f6_colloid.png
+  file 7 colloid: frame 150, step 1600000, 105 drawn -> figures/_render/f7_colloid.png
+  file 8 colloid: frame 50, step 600000, 105 drawn -> figures/_render/f8_colloid.png
+  file 9 colloid: frame 150, step 1600000, 105 drawn -> figures/_render/f9_colloid.png
+  file 10 colloid: frame 150, step 1600000, 105 drawn -> figures/_render/f10_colloid.png
+  file 11 colloid: frame 150, step 1600000, 105 drawn -> figures/_render/f11_colloid.png
+  file 2 solvent: frame 150, step 1600000, 5272 drawn -> figures/_render/f2_solvent_sol.png
+  file 8 solvent: frame 50, step 600000, 5272 drawn -> figures/_render/f8_solvent_sol.png
+wrote figures/fig_render.png
+[mcp] exit=0 wall_s=19 end=2026-10-01T16:52:55-04:00

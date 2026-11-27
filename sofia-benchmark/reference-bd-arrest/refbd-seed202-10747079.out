@@ -1,0 +1,19 @@
+hoomd 4.2.1
+################ seed202  (Thu Oct  1 04:24:55 PM EDT 2026)  node c0595  CPU
+New Brownian Dynamics initialization file is being created
+New Brownian dynamics initialization file (init-BD.gsd) created.
+
+Seed for Random Number Generator: 202
+Simulation volume: L_X = 27.564674377441406, L_Y = 27.564674377441406, L_Z = 27.564674377441406
+Volume fraction: 0.1
+
+Total number of particles: 500
+Total number of colloid particles: 500
+---- equilibrium (D0 = 0)
+Brownian Dynamics initialization state is being brought to equilibrium
+New Brownian Dynamics equilibrium state (Equilibrium-BD.gsd) created.
+---- gelation 1e8 steps (D0 = 20 kT)
+Brownian Dynamics equilibrium state is being brought to quasi-steady state gelation
+New Brownian Dyanmics gelation state (Gelation-BD.gsd) created.
+---- done Fri Oct  2 12:53:02 AM EDT 2026
+-rw-rw----+ 1 <user> users 226M Oct  2 00:53 /projects/props/Narges/agent-benchmark/reference-bd-arrest/seed202/3-gelation/Gelation-BD.gsd

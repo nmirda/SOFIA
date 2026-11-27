@@ -1,0 +1,8 @@
+[mcp] node=c0219 job=10493959 start=2026-09-21T15:44:37-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: /projects/props/Narges/software/postproc-venv/bin/python3 scripts/make_figures.py && /projects/props/Narges/software/postproc-venv/bin/python3 scripts/make_fig_percolation.py
+Wrote fig_msd.png, fig_thermo.png, fig_structure.png, fig_clusters.png
+Wrote figures/fig_percolation.png
+onset_1=720000 onset_2=1780000 onset_3=4660000 sustained=True trailing=268
+[mcp] exit=0 wall_s=7 end=2026-09-21T15:44:49-04:00

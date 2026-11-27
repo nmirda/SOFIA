@@ -1,0 +1,218 @@
+[mcp] node=c0643 job=10832368 start=2026-10-05T14:19:51-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/build_table.sh outputs/arrest-table.json
+run A baseline: outputs/RunA-EqBaseline.gsd  (3032 frames)
+run B baseline: outputs/RunB-Equilibrium.gsd  (1001 frames)
+table         : outputs/arrest-table.json
+run A gsd     : outputs/RunA-Gelation-part01.gsd
+run B gsd     : outputs/RunB-Gelation-part01.gsd
+################ run A, up to 10000000 ################
+=== run A: arrest measurement, gelation steps 10,000,000 ===
+  late window            : steps 7,500,000 - 10,000,000  (251 frames, last quarter)
+  lag range in window    : 10 - 620 time units (1 - 62 frames, cap = window/4)
+  origins at longest lag : 189 (min inside fitted decade 189)
+  fitted decade          : 62 - 620  (23 fit points)
+  COM drift over window  : 0.1554 R
+  LATE-WINDOW SLOPE      : 0.9114   (without COM removal 0.9156)
+  plateau MSD at lag_max : 0.3057 R^2
+  D_gel  (secant / fit)  : 8.21899e-05 / 7.81807e-05
+  D_eq   (secant / fit)  : 0.00440868 / 0.00436307   [eq slope 0.969]
+  D_eq / D_gel           : 53.64
+  eq covers gel lag range: True
+  largest cluster frac   : 1.0000
+  n clusters             : 1
+  mean coordination Z    : 5.9760
+  percolation (x,y,z)    : [True, True, True]  (3 dirs; 3-D in 100% of window frames)
+  PE drift over window   : -0.0053 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : +0.0000 (flat if |x|<=0.05) -> True
+  slab min/mean (x,y,z)  : 0.440 0.480 0.560   worst in window: 0.240 0.360 0.520
+  slab empty bins        : [0, 0, 0] (max in window [0, 0, 0])
+  first empty slab       : step None axes None
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : True
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+run    gel steps   slope  nfit   orig  plateau/R^2  D_eq/D_gel   lccf  nclust      Z  perc     slab min/mean xyz   empty  arr
+-----------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000   0.911    23    189       0.3057        53.6  1.000       1   5.98   xyz  0.440  0.480  0.560  0 0 0   no
+
+wrote outputs/arrest-table.json
+################ run A, up to 25000000 ################
+=== run A: arrest measurement, gelation steps 25,000,000 ===
+  late window            : steps 18,750,000 - 25,000,000  (626 frames, last quarter)
+  lag range in window    : 10 - 1560 time units (1 - 156 frames, cap = window/4)
+  origins at longest lag : 470 (min inside fitted decade 470)
+  fitted decade          : 156 - 1560  (25 fit points)
+  COM drift over window  : 0.1813 R
+  LATE-WINDOW SLOPE      : 0.8235   (without COM removal 0.8463)
+  plateau MSD at lag_max : 0.3923 R^2
+  D_gel  (secant / fit)  : 4.19092e-05 / 3.90073e-05
+  D_eq   (secant / fit)  : 0.00437401 / 0.00435815   [eq slope 0.983]
+  D_eq / D_gel           : 104.37
+  eq covers gel lag range: True
+  largest cluster frac   : 1.0000
+  n clusters             : 1
+  mean coordination Z    : 6.0400
+  percolation (x,y,z)    : [True, True, True]  (3 dirs; 3-D in 100% of window frames)
+  PE drift over window   : -0.0033 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : +0.0000 (flat if |x|<=0.05) -> True
+  slab min/mean (x,y,z)  : 0.560 0.240 0.600   worst in window: 0.440 0.240 0.400
+  slab empty bins        : [0, 0, 0] (max in window [0, 0, 0])
+  first empty slab       : step None axes None
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : True
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+run    gel steps   slope  nfit   orig  plateau/R^2  D_eq/D_gel   lccf  nclust      Z  perc     slab min/mean xyz   empty  arr
+-----------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000   0.911    23    189       0.3057        53.6  1.000       1   5.98   xyz  0.440  0.480  0.560  0 0 0   no
+  A   25,000,000   0.824    25    470       0.3923       104.4  1.000       1   6.04   xyz  0.560  0.240  0.600  0 0 0   no
+
+wrote outputs/arrest-table.json
+################ run A, up to 50000000 ################
+  (run A checkpoint 50000000 skipped -- see the error above)
+################ run A, up to 100000000 ################
+  (run A checkpoint 100000000 skipped -- see the error above)
+################ run A, up to 150000000 ################
+  (run A checkpoint 150000000 skipped -- see the error above)
+################ run A, up to 200000000 ################
+  (run A checkpoint 200000000 skipped -- see the error above)
+################ run A, up to 250000000 ################
+  (run A checkpoint 250000000 skipped -- see the error above)
+################ run A, up to 300000000 ################
+  (run A checkpoint 300000000 skipped -- see the error above)
+################ run A, everything written so far ################
+=== run A: arrest measurement, gelation steps 29,500,000 ===
+  late window            : steps 22,130,000 - 29,500,000  (738 frames, last quarter)
+  lag range in window    : 10 - 1840 time units (1 - 184 frames, cap = window/4)
+  origins at longest lag : 554 (min inside fitted decade 554)
+  fitted decade          : 184 - 1840  (24 fit points)
+  COM drift over window  : 0.4966 R
+  LATE-WINDOW SLOPE      : 0.8684   (without COM removal 0.8277)
+  plateau MSD at lag_max : 0.4465 R^2
+  D_gel  (secant / fit)  : 4.04409e-05 / 3.74573e-05
+  D_eq   (secant / fit)  : 0.00435864 / 0.00434973   [eq slope 0.985]
+  D_eq / D_gel           : 107.78
+  eq covers gel lag range: True
+  largest cluster frac   : 1.0000
+  n clusters             : 1
+  mean coordination Z    : 6.0640
+  percolation (x,y,z)    : [True, True, True]  (3 dirs; 3-D in 100% of window frames)
+  PE drift over window   : -0.0108 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : -0.0000 (flat if |x|<=0.05) -> True
+  slab min/mean (x,y,z)  : 0.520 0.200 0.640   worst in window: 0.440 0.200 0.320
+  slab empty bins        : [0, 0, 0] (max in window [0, 0, 0])
+  first empty slab       : step None axes None
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : True
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+run    gel steps   slope  nfit   orig  plateau/R^2  D_eq/D_gel   lccf  nclust      Z  perc     slab min/mean xyz   empty  arr
+-----------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000   0.911    23    189       0.3057        53.6  1.000       1   5.98   xyz  0.440  0.480  0.560  0 0 0   no
+  A   25,000,000   0.824    25    470       0.3923       104.4  1.000       1   6.04   xyz  0.560  0.240  0.600  0 0 0   no
+  A   29,500,000   0.868    24    554       0.4465       107.8  1.000       1   6.06   xyz  0.520  0.200  0.640  0 0 0   no
+
+wrote outputs/arrest-table.json
+################ run B, up to 10000000 ################
+=== run B: arrest measurement, gelation steps 10,000,000 ===
+  late window            : steps 7,500,000 - 10,000,000  (251 frames, last quarter)
+  lag range in window    : 10 - 620 time units (1 - 62 frames, cap = window/4)
+  origins at longest lag : 189 (min inside fitted decade 189)
+  fitted decade          : 62 - 620  (23 fit points)
+  COM drift over window  : 0.2076 R
+  LATE-WINDOW SLOPE      : 0.8739   (without COM removal 0.8769)
+  plateau MSD at lag_max : 0.3106 R^2
+  D_gel  (secant / fit)  : 8.34858e-05 / 7.97451e-05
+  D_eq   (secant / fit)  : 0.00432826 / 0.00427576   [eq slope 0.960]
+  D_eq / D_gel           : 51.84
+  eq covers gel lag range: True
+  largest cluster frac   : 0.9517
+  n clusters             : 7
+  mean coordination Z    : 6.0147
+  percolation (x,y,z)    : [True, True, True]  (3 dirs; 3-D in 100% of window frames)
+  PE drift over window   : -0.0077 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : -0.0000 (flat if |x|<=0.05) -> True
+  slab min/mean (x,y,z)  : 0.660 0.753 0.560   worst in window: 0.640 0.720 0.560
+  slab empty bins        : [0, 0, 0] (max in window [0, 0, 0])
+  first empty slab       : step None axes None
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : True
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+run    gel steps   slope  nfit   orig  plateau/R^2  D_eq/D_gel   lccf  nclust      Z  perc     slab min/mean xyz   empty  arr
+-----------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000   0.911    23    189       0.3057        53.6  1.000       1   5.98   xyz  0.440  0.480  0.560  0 0 0   no
+  A   25,000,000   0.824    25    470       0.3923       104.4  1.000       1   6.04   xyz  0.560  0.240  0.600  0 0 0   no
+  A   29,500,000   0.868    24    554       0.4465       107.8  1.000       1   6.06   xyz  0.520  0.200  0.640  0 0 0   no
+  B   10,000,000   0.874    23    189       0.3106        51.8  0.952       7   6.01   xyz  0.660  0.753  0.560  0 0 0   no
+
+wrote outputs/arrest-table.json
+################ run B, up to 25000000 ################
+  (run B checkpoint 25000000 skipped -- see the error above)
+################ run B, up to 50000000 ################
+  (run B checkpoint 50000000 skipped -- see the error above)
+################ run B, up to 100000000 ################
+  (run B checkpoint 100000000 skipped -- see the error above)
+################ run B, up to 150000000 ################
+  (run B checkpoint 150000000 skipped -- see the error above)
+################ run B, up to 200000000 ################
+  (run B checkpoint 200000000 skipped -- see the error above)
+################ run B, everything written so far ################
+=== run B: arrest measurement, gelation steps 18,200,000 ===
+  late window            : steps 13,650,000 - 18,200,000  (456 frames, last quarter)
+  lag range in window    : 10 - 1130 time units (1 - 113 frames, cap = window/4)
+  origins at longest lag : 343 (min inside fitted decade 343)
+  fitted decade          : 113 - 1130  (24 fit points)
+  COM drift over window  : 0.1573 R
+  LATE-WINDOW SLOPE      : 0.8961   (without COM removal 0.8976)
+  plateau MSD at lag_max : 0.3649 R^2
+  D_gel  (secant / fit)  : 5.38221e-05 / 5.23536e-05
+  D_eq   (secant / fit)  : 0.0042474 / 0.00421994   [eq slope 0.962]
+  D_eq / D_gel           : 78.92
+  eq covers gel lag range: False
+  largest cluster frac   : 0.9797
+  n clusters             : 4
+  mean coordination Z    : 6.0667
+  percolation (x,y,z)    : [True, True, True]  (3 dirs; 3-D in 100% of window frames)
+  PE drift over window   : -0.0048 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : -0.7276 (flat if |x|<=0.05) -> False
+  slab min/mean (x,y,z)  : 0.753 0.767 0.593   worst in window: 0.673 0.740 0.527
+  slab empty bins        : [0, 0, 0] (max in window [0, 0, 0])
+  first empty slab       : step None axes None
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : False
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+run    gel steps   slope  nfit   orig  plateau/R^2  D_eq/D_gel   lccf  nclust      Z  perc     slab min/mean xyz   empty  arr
+-----------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000   0.911    23    189       0.3057        53.6  1.000       1   5.98   xyz  0.440  0.480  0.560  0 0 0   no
+  A   25,000,000   0.824    25    470       0.3923       104.4  1.000       1   6.04   xyz  0.560  0.240  0.600  0 0 0   no
+  A   29,500,000   0.868    24    554       0.4465       107.8  1.000       1   6.06   xyz  0.520  0.200  0.640  0 0 0   no
+  B   10,000,000   0.874    23    189       0.3106        51.8  0.952       7   6.01   xyz  0.660  0.753  0.560  0 0 0   no
+  B   18,200,000   0.896    24    343       0.3649        78.9  0.980       4   6.07   xyz  0.753  0.767  0.593  0 0 0   no
+
+wrote outputs/arrest-table.json
+
+================ FINAL TABLE ================
+run    gel steps  slope nfit  orig plateau R^2 lcc frac nclust     Z perc xyz    slab min/mean x  y  z empty xyz D_eq/D_gel  a b c  ARREST
+------------------------------------------------------------------------------------------------------------------------------------------
+  A   10,000,000  0.911   23   189      0.3057    1.000      1  5.98    Y Y Y    0.440   0.480   0.560   0  0  0       53.6  n n Y      no
+  A   25,000,000  0.824   25   470      0.3923    1.000      1  6.04    Y Y Y    0.560   0.240   0.600   0  0  0      104.4  n n Y      no
+  A   29,500,000  0.868   24   554      0.4465    1.000      1  6.06    Y Y Y    0.520   0.200   0.640   0  0  0      107.8  n n Y      no
+  B   10,000,000  0.874   23   189      0.3106    0.952      7  6.01    Y Y Y    0.660   0.753   0.560   0  0  0       51.8  n n Y      no
+  B   18,200,000  0.896   24   343      0.3649    0.980      4  6.07    Y Y Y    0.753   0.767   0.593   0  0  0       78.9  n n n      no
+
+wrote outputs/arrest-table.md and outputs/arrest-table.csv
+[mcp] exit=0 wall_s=37 end=2026-10-05T14:21:09-04:00

@@ -1,0 +1,50 @@
+================ eq-clear ================
+--- gsd_health ---
+  n_frames                     1001
+  expected_frames              1001
+  first_step                   0
+  last_step                    1000000
+  has_nan                      False
+  N                            500
+  box_L_in_diameters           13.782337188720703
+  verdict                      OK
+--- log_analysis ---
+  kinetic_temperature_mean     0.09997099717285299
+  kinetic_temperature_std      0.003761186923693212
+  kT_target                    0.1
+  kT_drift_vs_target_fraction  -0.0002900282714701774
+  potential_energy_final       0.0
+  potential_energy_trend       identically_zero
+  pressure_mean                0.003708001219850429
+  tps                          13410.417134447163
+  verdict                      OK
+--- structure (final frame) ---
+  largest_cluster_fraction     0.006
+  n_clusters                   460
+  mean_coordination            0.16
+  percolates_xyz               [False, False, False]
+  n_overlapping_pairs          0
+  max_interpenetration         0.0
+  Z_random_expectation         0.9261
+  bond_cutoff                  2.1
+--- percolation history ---
+  first_step_perc_1d           None
+  first_step_perc_2d           None
+  first_step_perc_3d           None
+  longest_3d_run_frames        0
+  longest_3d_run_start_step    None
+  sustained_3d_10frames        False
+  sustained_3d_start_step      None
+  last_quarter_lccf_mean       0.007112
+  last_quarter_lccf_std        0.001462687936642673
+  last_quarter_nclusters_mean  459.852
+  last_quarter_nclusters_std   5.246531806822484
+--- msd ---
+  loglog_slope_late            0.9657116041518466
+  regime                       diffusive
+  D_effective                  0.004472907635787876
+  D_reported                   0.004472907635787876
+  fit_window_time              [25.0, 250.0]
+  msd_at_max_common_lag        6.792857505559157
+
+wrote outputs/eq-analysis.json

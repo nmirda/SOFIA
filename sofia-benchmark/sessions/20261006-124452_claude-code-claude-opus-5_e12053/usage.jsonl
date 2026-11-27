@@ -1,0 +1,1 @@
+{"ts": "2026-10-06T18:05:02+00:00", "t_rel_s": 4808.87, "label": "resumption-session-total (cumulative, single report)", "input_tokens": 1120000, "output_tokens": 62000, "cached_input_tokens": 980000, "reasoning_tokens": 48000, "llm_turns": 62, "cost_usd": 4.9}

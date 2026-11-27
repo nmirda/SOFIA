@@ -1,0 +1,42 @@
+#!/bin/bash
+# Run the OVITO renders on a COMPUTE node.
+#
+# Two reasons this wrapper exists rather than passing the command to
+# submit_job directly:
+#   1. submit_job sources the HOOMD conda environment; OVITO lives in a
+#      SEPARATE venv (/projects/props/Narges/software/postproc-venv) and needs
+#      that venv's gllibs on LD_LIBRARY_PATH, or the import dies with
+#      'libOpenGL.so.0: cannot open shared object file'.
+#   2. submit_job echoes the command line inside double quotes, so a quoted
+#      --title argument passed straight through produces a bash syntax error in
+#      the generated sbatch wrapper before anything runs.
+#
+# A direct login-node run of the same command was killed part way through
+# (41 s, no output, no traceback), which is why this goes to a compute node.
+set -euo pipefail
+
+PY=/projects/props/Narges/software/postproc-venv/bin/python
+export LD_LIBRARY_PATH=/projects/props/Narges/software/postproc-venv/gllibs:${LD_LIBRARY_PATH:-}
+
+GSD=/projects/props/Narges/agent-benchmark/sessions/20260925-191016_claude-code-claude-opus-5_b0243c/work/outputs/Gelation-DPD-part00.gsd
+FRAME=192
+TITLE="DPD gelation, phi = 0.10"
+
+echo "=== python: $PY"
+echo "=== gsd:    $GSD"
+echo "=== frame:  $FRAME"
+
+# Colloids only first: it is cheap (500 spheres) and it is the required figure,
+# so it exists even if the solvent render turns out to be slow.
+echo "=== [1/2] colloids only -> figures/fig_render.png"
+"$PY" scripts/render_ovito_dpd.py \
+    --gsd "$GSD" --frame "$FRAME" --only colloids \
+    --title "$TITLE" --json-out outputs/render_colloids.json
+
+echo "=== [2/2] colloids + solvent -> figures/fig_render_with_solvent.png"
+"$PY" scripts/render_ovito_dpd.py \
+    --gsd "$GSD" --frame "$FRAME" --only solvent \
+    --title "$TITLE" --json-out outputs/render_solvent.json
+
+echo "=== done"
+ls -l figures/

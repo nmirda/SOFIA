@@ -1,0 +1,13 @@
+[mcp] node=d0149 job=10926249 start=2026-10-08T16:24:39-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/run_render.sh
+outputs/sweep/sw_kT1_s0.gsd: 101 frames, rendering frame 100, N=300, L=4.6416
+  rendered front -> outputs/render_panels/panel_front.png
+  rendered top -> outputs/render_panels/panel_top.png
+  rendered perspective -> outputs/render_panels/panel_perspective.png
+  rendered cut -> outputs/render_panels/panel_cut.png
+wrote figures/fig_render.png
+total 838
+-rw-rw----+ 1 <user> sjamali 858083 Oct  8 16:25 fig_render.png
+[mcp] exit=0 wall_s=46 end=2026-10-08T16:25:38-04:00

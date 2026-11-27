@@ -1,0 +1,7 @@
+[mcp] node=d1002 job=10493421 start=2026-09-21T15:18:52-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python3 scripts/sim-gel-BD.py --steps 5000000
+Gelation chunk starting. start_new=True resume_from=outputs/Equilibrium-BD.gsd initial_timestep=0 steps_this_chunk=5000000
+Gelation chunk finished. Final timestep: 5000000
+[mcp] exit=0 wall_s=332 end=2026-09-21T15:24:34-04:00

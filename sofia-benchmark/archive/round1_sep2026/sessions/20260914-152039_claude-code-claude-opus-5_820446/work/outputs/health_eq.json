@@ -1,0 +1,32 @@
+{
+ "file": "Equilibrium.gsd",
+ "n_frames": 101,
+ "first_step": 0,
+ "last_step": 100000,
+ "N": 500,
+ "box_L": [
+  27.5647,
+  27.5647,
+  27.5647
+ ],
+ "has_image_flags": true,
+ "expected_frames": 101,
+ "frames_complete": true,
+ "frames_sampled": [
+  0,
+  9,
+  18,
+  27,
+  36,
+  45,
+  54,
+  63,
+  72,
+  81,
+  90,
+  100
+ ],
+ "frames_with_nan_or_inf": [],
+ "has_nan": false,
+ "verdict": "healthy"
+}

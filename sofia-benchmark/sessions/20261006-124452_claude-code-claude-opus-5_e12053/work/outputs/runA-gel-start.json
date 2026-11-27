@@ -1,0 +1,19 @@
+{
+  "zero_overlap_window_start_step": 10000,
+  "sustain_frames_required": 10,
+  "Z_random_expectation": 0.9261000300968998,
+  "Z_plateau_mean_second_half": 0.16180392156862747,
+  "Z_plateau_std_second_half": 0.017841370306823996,
+  "Z_plateau_band_upper": 0.19748666218227545,
+  "smooth_frames": 21,
+  "k_sigma": 2.0,
+  "Z_settled_from_step": 110000,
+  "gel_start_step": 110000,
+  "Z_at_gel_start": 0.172,
+  "Z_smoothed_at_gel_start": 0.1971428571428571,
+  "Z_ratio_over_random_at_gel_start": 0.1857250776484731,
+  "n_overlaps_at_gel_start": 0,
+  "largest_cluster_fraction_at_gel_start": 0.008,
+  "n_clusters_at_gel_start": 457,
+  "note": "gelation starts from the first step at which the zero-overlap window is sustained AND the smoothed coordination number has settled inside its sub-random plateau"
+}

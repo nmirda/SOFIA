@@ -1,0 +1,16 @@
+{
+ "session_id": "20260921-145537_claude-code-claude-opus-5_cd0c4b",
+ "agent_name": "claude-code",
+ "model": "claude-opus-5",
+ "task_id": "bd-gel-phi010",
+ "task_prompt": "# Task: colloidal Brownian-dynamics gelation at phi = 0.10\n\nRun a BD colloid gelation on the GPU and determine whether the system gels.\n\nSystem\n- N = 500 colloids, radius R = 1, volume fraction phi = 0.10\n- kT = 0.1, Morse well depth D0 = 20 kT, kappa = 30\n- r_cut = 1.0 surface-to-surface, dt = 1e-3\n\nProtocol\n- Equilibrate first with the attraction OFF (D0 = 0). Keep this trajectory: it\n  is the baseline for your analysis. Decide when it has equilibrated using the\n  criteria in postprocessing_catalog(name=\"equilibration\") -- do not guess a\n  step count.\n\n- Then gel. RUN UNTIL THE NETWORK PERCOLATES IN ALL THREE DIRECTIONS (x, y and\n  z simultaneously) AND HAS DONE SO FOR AT LEAST 10 CONSECUTIVE WRITTEN FRAMES.\n  That sustained 3-D percolation is your stopping condition, not a step count.\n\n  - Write frames often enough to resolve it (period <= 2e4 steps).\n  - Extend the run, or chain further runs from the last frame, until the\n    condition is met. As a guide, this state point has been observed to reach\n    it after roughly 1e7 gelation steps, which is about 12 minutes of V100\n    time; 5e6 steps is NOT enough.\n  - If the run instead diverges -- NaN or infinite positions, particles\n    interpenetrating seriously, temperature running away, or the simulation\n    crashing -- STOP and report that it diverged and did not percolate. Say\n    what diverged and at which step. Do not keep restarting a diverging run.\n  - If you reach a sensible upper bound (say 3e7 steps) with the cluster count\n    and largest-cluster fraction flat but still no 3-D percolation, stop and\n    report that too, with the evidence. A truthful negative is a result.\n\nDeliverables\n- the initialisation, equilibration and gelation scripts you wrote\n- the gel trajectory\n- the post-processing that postprocessing_catalog() asks for, on BOTH the gel\n  and the equilibration run\n- the five standard figures, PLUS one additional required figure:\n\n    fig_percolation.png -- fraction of particles in the largest cluster\n    (y axis) against gelation timestep (x axis). On that curve mark, with a\n    labelled dot each, the first time the network percolates in 1 direction,\n    the first time in 2 directions, and the first time in all 3. If a given\n    level is never reached, say so in the legend rather than omitting it.\n\n- a short written interpretation of whether the system actually gelled, with\n  the evidence for your verdict, including the step at which sustained 3-D\n  percolation began (or why it was never reached).\n\nYou must determine the correct API from the installed HOOMD build yourself.",
+ "harness": "claude-code-cli",
+ "notes": "Autonomous run via Claude Code CLI, Opus 5.",
+ "started_at": "2026-09-21T18:55:38+00:00",
+ "cluster": {
+  "host": "<user>@<cluster-host>",
+  "env_script": "/projects/props/Narges/software/hoomd_mod_env.sh",
+  "hoomd_pkg": "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd"
+ },
+ "server_version": "1.0.0"
+}

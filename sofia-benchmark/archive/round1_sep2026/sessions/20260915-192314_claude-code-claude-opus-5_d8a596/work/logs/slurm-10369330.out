@@ -1,0 +1,20 @@
+[mcp] node=c0595 job=10369330 start=2026-09-15T19:42:21-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash run_analysis.sh
+== preflight ==
+== gsd_health ==
+== log_analysis ==
+== msd (equilibrium first: it is the baseline for the ratio) ==
+== structure ==
+== verdict ==
+== figures ==
+== ovito_render (separate venv) ==
+== snapshot_qc ==
+== done ==
+fig_clusters.png
+fig_msd.png
+fig_render.png
+fig_structure.png
+fig_thermo.png
+[mcp] exit=0 wall_s=23 end=2026-09-15T19:42:50-04:00

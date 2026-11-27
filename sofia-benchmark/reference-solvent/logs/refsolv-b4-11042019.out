@@ -1,0 +1,9 @@
+4.2.1
+Tesla V100-SXM2-32GB
+13:03:35 start 40 olive_kT1.5e-06_N300_dt0.01_s4
+{"kT": 1.5e-06, "seed": 4300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 3013330.0, "write_tau": 1506.67, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/olive_kT1.5e-06_N300_dt0.01_s4.gsd", "L": 4.641588833612778, "steps": 301333000, "wall_s": 8491.042667627335, "tps": 35488.338923186915, "hoomd": "4.2.1"}
+kT=1.5e-06 N=300 T=3.01183e+06 T/tau_s=20.0 kT_err=-0.12% PE/NkT=4.540 D_protocol=n/a D_long=3.8374e-06 slope_long=0.97344
+15:25:16 start 52 olive_kT4.6e-06_N300_dt0.01_s4
+{"kT": 4.6e-06, "seed": 4300, "N": 300, "rho": 3.0, "dt": 0.01, "run_tau": 982609.0, "write_tau": 491.304, "equil_tau": 500.0, "pair": "dpdmorse", "device": "gpu", "out": "traj/olive_kT4.6e-06_N300_dt0.01_s4.gsd", "L": 4.641588833612778, "steps": 98260900, "wall_s": 2712.4418041706085, "tps": 36225.99380709867, "hoomd": "4.2.1"}
+kT=4.6e-06 N=300 T=982600 T/tau_s=20.0 kT_err=+0.07% PE/NkT=4.545 D_protocol=n/a D_long=1.254e-05 slope_long=1.0182
+16:10:40 bundle done

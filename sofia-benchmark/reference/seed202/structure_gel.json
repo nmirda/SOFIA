@@ -1,0 +1,337 @@
+{
+ "file": "seed202/Gel.gsd",
+ "label": "ref_gel202",
+ "bond_cutoff": 2.1,
+ "bond_cutoff_convention": "2R + contact_gap (NOT 2R + r_cut)",
+ "percolation_test": "winding against own periodic image",
+ "frames_sampled": [
+  0,
+  76,
+  153,
+  230,
+  307,
+  384,
+  461,
+  538,
+  615,
+  692,
+  769,
+  846,
+  923,
+  1000
+ ],
+ "final": {
+  "n_clusters": 1,
+  "largest_cluster_size": 500,
+  "largest_cluster_fraction": 1.0,
+  "mean_coordination": 6.108,
+  "percolates_xyz": [
+   true,
+   true,
+   true
+  ],
+  "percolates_any": true,
+  "n_bonded_pairs": 1527,
+  "n_overlapping_pairs": 0,
+  "max_interpenetration": 0.0146,
+  "frame": 1000,
+  "timestep": 22000000
+ },
+ "first": {
+  "n_clusters": 462,
+  "largest_cluster_size": 3,
+  "largest_cluster_fraction": 0.006,
+  "mean_coordination": 0.152,
+  "percolates_xyz": [
+   false,
+   false,
+   false
+  ],
+  "percolates_any": false,
+  "n_bonded_pairs": 38,
+  "n_overlapping_pairs": 0,
+  "max_interpenetration": 0.0,
+  "frame": 0,
+  "timestep": 2000000
+ },
+ "structure_still_evolving": false,
+ "per_frame": [
+  {
+   "n_clusters": 462,
+   "largest_cluster_size": 3,
+   "largest_cluster_fraction": 0.006,
+   "mean_coordination": 0.152,
+   "percolates_xyz": [
+    false,
+    false,
+    false
+   ],
+   "percolates_any": false,
+   "n_bonded_pairs": 38,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0,
+   "frame": 0,
+   "timestep": 2000000
+  },
+  {
+   "n_clusters": 10,
+   "largest_cluster_size": 341,
+   "largest_cluster_fraction": 0.682,
+   "mean_coordination": 5.46,
+   "percolates_xyz": [
+    false,
+    true,
+    true
+   ],
+   "percolates_any": true,
+   "n_bonded_pairs": 1365,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0132,
+   "frame": 76,
+   "timestep": 3520000
+  },
+  {
+   "n_clusters": 7,
+   "largest_cluster_size": 351,
+   "largest_cluster_fraction": 0.702,
+   "mean_coordination": 5.696,
+   "percolates_xyz": [
+    false,
+    true,
+    true
+   ],
+   "percolates_any": true,
+   "n_bonded_pairs": 1424,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0152,
+   "frame": 153,
+   "timestep": 5060000
+  },
+  {
+   "n_clusters": 3,
+   "largest_cluster_size": 448,
+   "largest_cluster_fraction": 0.896,
+   "mean_coordination": 5.88,
+   "percolates_xyz": [
+    false,
+    true,
+    true
+   ],
+   "percolates_any": true,
+   "n_bonded_pairs": 1470,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0173,
+   "frame": 230,
+   "timestep": 6600000
+  },
+  {
+   "n_clusters": 2,
+   "largest_cluster_size": 453,
+   "largest_cluster_fraction": 0.906,
+   "mean_coordination": 5.952,
+   "percolates_xyz": [
+    true,
+    true,
+    true
+   ],
+   "percolates_any": true,
+   "n_bonded_pairs": 1488,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0176,
+   "frame": 307,
+   "timestep": 8140000
+  },
+  {
+   "n_clusters": 2,
+   "largest_cluster_size": 453,
+   "largest_cluster_fraction": 0.906,
+   "mean_coordination": 5.968,
+   "percolates_xyz": [
+    true,
+    true,
+    true
+   ],
+   "percolates_any": true,
+   "n_bonded_pairs": 1492,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0151,
+   "frame": 384,
+   "timestep": 9680000
+  },
+  {
+   "n_clusters": 2,
+   "largest_cluster_size": 453,
+   "largest_cluster_fraction": 0.906,
+   "mean_coordination": 5.984,
+   "percolates_xyz": [
+    true,
+    true,
+    true
+   ],
+   "percolates_any": true,
+   "n_bonded_pairs": 1496,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.019,
+   "frame": 461,
+   "timestep": 11220000
+  },
+  {
+   "n_clusters": 1,
+   "largest_cluster_size": 500,
+   "largest_cluster_fraction": 1.0,
+   "mean_coordination": 6.04,
+   "percolates_xyz": [
+    true,
+    true,
+    true
+   ],
+   "percolates_any": true,
+   "n_bonded_pairs": 1510,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.018,
+   "frame": 538,
+   "timestep": 12760000
+  },
+  {
+   "n_clusters": 1,
+   "largest_cluster_size": 500,
+   "largest_cluster_fraction": 1.0,
+   "mean_coordination": 6.076,
+   "percolates_xyz": [
+    true,
+    true,
+    true
+   ],
+   "percolates_any": true,
+   "n_bonded_pairs": 1519,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0135,
+   "frame": 615,
+   "timestep": 14300000
+  },
+  {
+   "n_clusters": 1,
+   "largest_cluster_size": 500,
+   "largest_cluster_fraction": 1.0,
+   "mean_coordination": 6.096,
+   "percolates_xyz": [
+    true,
+    true,
+    true
+   ],
+   "percolates_any": true,
+   "n_bonded_pairs": 1524,
+   "n_overlapping_pairs": 1,
+   "max_interpenetration": 0.021,
+   "frame": 692,
+   "timestep": 15840000
+  },
+  {
+   "n_clusters": 1,
+   "largest_cluster_size": 500,
+   "largest_cluster_fraction": 1.0,
+   "mean_coordination": 6.104,
+   "percolates_xyz": [
+    true,
+    true,
+    true
+   ],
+   "percolates_any": true,
+   "n_bonded_pairs": 1526,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0139,
+   "frame": 769,
+   "timestep": 17380000
+  },
+  {
+   "n_clusters": 1,
+   "largest_cluster_size": 500,
+   "largest_cluster_fraction": 1.0,
+   "mean_coordination": 6.1,
+   "percolates_xyz": [
+    true,
+    true,
+    true
+   ],
+   "percolates_any": true,
+   "n_bonded_pairs": 1525,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0176,
+   "frame": 846,
+   "timestep": 18920000
+  },
+  {
+   "n_clusters": 1,
+   "largest_cluster_size": 500,
+   "largest_cluster_fraction": 1.0,
+   "mean_coordination": 6.1,
+   "percolates_xyz": [
+    true,
+    true,
+    true
+   ],
+   "percolates_any": true,
+   "n_bonded_pairs": 1525,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0157,
+   "frame": 923,
+   "timestep": 20460000
+  },
+  {
+   "n_clusters": 1,
+   "largest_cluster_size": 500,
+   "largest_cluster_fraction": 1.0,
+   "mean_coordination": 6.108,
+   "percolates_xyz": [
+    true,
+    true,
+    true
+   ],
+   "percolates_any": true,
+   "n_bonded_pairs": 1527,
+   "n_overlapping_pairs": 0,
+   "max_interpenetration": 0.0146,
+   "frame": 1000,
+   "timestep": 22000000
+  }
+ ],
+ "final_frame_cluster_sizes": [
+  500
+ ],
+ "final_frame_cluster_size_histogram": {
+  "size": [
+   500
+  ],
+  "count": [
+   1
+  ]
+ },
+ "final_frame_coordination_histogram": {
+  "Z": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "count": [
+   0,
+   0,
+   0,
+   25,
+   55,
+   93,
+   133,
+   99,
+   59,
+   29,
+   7
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+############ seed101
+  ext 1e7: slope 0.846 (22 pts, 189 origins)  Z 6.00  perc 3  8s
+  ext 2e7: slope 0.863 (24 pts, 376 origins)  Z 6.08  perc 3  8s
+  ext 3e7: slope 0.630 (24 pts, 564 origins)  Z 6.10  perc 3  8s
+  ext 5e7: slope 0.494 (23 pts, 939 origins)  Z 6.13  perc 3  9s
+  ext 7e7: slope 0.484 (24 pts, 1314 origins)  Z 6.14  perc 3  9s
+  ext 10e7: slope 0.395 (23 pts, 1876 origins)  Z 6.16  perc 3  11s
+  D ratio 2300.9  -> /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed101.json  (347s)
+############ seed202
+  ext 1e7: slope 0.913 (22 pts, 189 origins)  Z 6.06  perc 2  7s
+  ext 2e7: slope 0.754 (24 pts, 376 origins)  Z 6.10  perc 2  8s
+  ext 3e7: slope 0.780 (24 pts, 564 origins)  Z 6.15  perc 3  8s
+  ext 5e7: slope 0.125 (23 pts, 939 origins)  Z 6.18  perc 3  9s
+  ext 7e7: slope 0.357 (24 pts, 1314 origins)  Z 6.18  perc 3  9s
+  ext 10e7: slope 0.259 (23 pts, 1876 origins)  Z 6.18  perc 3  10s
+  D ratio 3311.3  -> /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed202.json  (410s)
+############ seed303
+  ext 1e7: slope 0.921 (22 pts, 189 origins)  Z 5.99  perc 3  7s
+  ext 2e7: slope 0.670 (24 pts, 376 origins)  Z 6.07  perc 3  7s
+  ext 3e7: slope 0.802 (24 pts, 564 origins)  Z 6.08  perc 3  8s
+  ext 5e7: slope 0.288 (23 pts, 939 origins)  Z 6.09  perc 3  8s
+  ext 7e7: slope 0.698 (24 pts, 1314 origins)  Z 6.12  perc 3  9s
+  ext 10e7: slope 0.475 (23 pts, 1876 origins)  Z 6.15  perc 3  10s
+  D ratio 1471.6  -> /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed303.json  (325s)
+ALL DONE
+-rw-rw----+ 1 <user> sjamali 2995 Oct  2 12:03 /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed101_coarse.json
+-rw-rw----+ 1 <user> sjamali 2998 Oct  2 13:49 /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed101.json
+-rw-rw----+ 1 <user> sjamali 2998 Oct  2 12:10 /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed202_coarse.json
+-rw-rw----+ 1 <user> sjamali 3000 Oct  2 13:56 /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed202.json
+-rw-rw----+ 1 <user> sjamali 2999 Oct  2 12:15 /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed303_coarse.json
+-rw-rw----+ 1 <user> sjamali 2997 Oct  2 14:01 /projects/props/Narges/agent-benchmark/reference-bd-arrest/arrest_seed303.json

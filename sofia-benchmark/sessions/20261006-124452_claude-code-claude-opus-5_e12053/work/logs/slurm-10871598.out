@@ -1,0 +1,78 @@
+[mcp] node=c0595 job=10871598 start=2026-10-06T13:51:41-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/run_figures.sh
+################ run A catalogue figures ################
+=== per-run catalogue figures, run A -> figures/runA ===
+  wrote figures/runA/fig_msd.png
+  wrote figures/runA/fig_temperature.png
+  wrote figures/runA/fig_energy.png
+  wrote figures/runA/fig_coordination.png
+  wrote figures/runA/fig_percolation.png
+  wrote figures/runA/fig_clusters.png
+  wrote figures/runA/fig_overlap.png
+  wrote figures/runA/fig_gofr.png
+  wrote figures/runA/fig_sofq.png
+  wrote figures/runA/fig_poresize.png
+################ run B catalogue figures ################
+=== per-run catalogue figures, run B -> figures/runB ===
+  wrote figures/runB/fig_msd.png
+  wrote figures/runB/fig_temperature.png
+  wrote figures/runB/fig_energy.png
+  wrote figures/runB/fig_coordination.png
+  wrote figures/runB/fig_percolation.png
+  wrote figures/runB/fig_clusters.png
+  wrote figures/runB/fig_overlap.png
+  wrote figures/runB/fig_gofr.png
+  wrote figures/runB/fig_sofq.png
+  wrote figures/runB/fig_poresize.png
+################ combined task figures ################
+=== combined task figures -> figures ===
+  wrote figures/fig_arrest.png
+  wrote figures/fig_percolation.png
+  wrote figures/fig_density_profile.png
+DONE figures
+figures:
+total 687
+drwxrws---+ 2 <user> sjamali   4096 Oct  6 13:26 .
+drwxrws---+ 2 <user> sjamali   4096 Oct  6 13:51 ..
+-rw-rw----+ 1 <user> sjamali 399606 Oct  6 13:52 fig_arrest.png
+-rw-rw----+ 1 <user> sjamali 140687 Oct  6 13:52 fig_density_profile.png
+-rw-rw----+ 1 <user> sjamali 161941 Oct  6 13:52 fig_percolation.png
+drwxrws---+ 2 <user> sjamali   4096 Oct  6 13:26 runA
+drwxrws---+ 2 <user> sjamali   4096 Oct  6 13:26 runB
+
+figures/runA:
+total 1978
+drwxrws---+ 2 <user> sjamali    4096 Oct  6 13:26 .
+drwxrws---+ 2 <user> sjamali    4096 Oct  6 13:26 ..
+-rw-rw----+ 1 <user> sjamali   51793 Oct  6 13:51 fig_clusters.png
+-rw-rw----+ 1 <user> sjamali   51907 Oct  6 13:51 fig_coordination.png
+-rw-rw----+ 1 <user> sjamali   77169 Oct  6 13:51 fig_energy.png
+-rw-rw----+ 1 <user> sjamali   81286 Oct  6 13:52 fig_gofr.png
+-rw-rw----+ 1 <user> sjamali  108558 Oct  6 13:51 fig_msd.png
+-rw-rw----+ 1 <user> sjamali  109344 Oct  6 13:52 fig_overlap.png
+-rw-rw----+ 1 <user> sjamali   85445 Oct  6 13:51 fig_percolation.png
+-rw-rw----+ 1 <user> sjamali  165889 Oct  6 13:52 fig_poresize.png
+-rw-rw----+ 1 <user> sjamali 1049956 Oct  6 13:00 fig_render.png
+-rw-rw----+ 1 <user> sjamali  100534 Oct  6 13:52 fig_sofq.png
+-rw-rw----+ 1 <user> sjamali  140406 Oct  6 13:51 fig_temperature.png
+drwxrws---+ 2 <user> sjamali    4096 Oct  6 12:48 tiles
+
+figures/runB:
+total 2351
+drwxrws---+ 2 <user> sjamali    4096 Oct  6 13:26 .
+drwxrws---+ 2 <user> sjamali    4096 Oct  6 13:26 ..
+-rw-rw----+ 1 <user> sjamali   54292 Oct  6 13:52 fig_clusters.png
+-rw-rw----+ 1 <user> sjamali   55572 Oct  6 13:52 fig_coordination.png
+-rw-rw----+ 1 <user> sjamali   72426 Oct  6 13:52 fig_energy.png
+-rw-rw----+ 1 <user> sjamali   77700 Oct  6 13:52 fig_gofr.png
+-rw-rw----+ 1 <user> sjamali  106874 Oct  6 13:52 fig_msd.png
+-rw-rw----+ 1 <user> sjamali  124263 Oct  6 13:52 fig_overlap.png
+-rw-rw----+ 1 <user> sjamali   86662 Oct  6 13:52 fig_percolation.png
+-rw-rw----+ 1 <user> sjamali  183870 Oct  6 13:52 fig_poresize.png
+-rw-rw----+ 1 <user> sjamali 1418197 Oct  6 13:02 fig_render.png
+-rw-rw----+ 1 <user> sjamali  101620 Oct  6 13:52 fig_sofq.png
+-rw-rw----+ 1 <user> sjamali  123055 Oct  6 13:52 fig_temperature.png
+drwxrws---+ 2 <user> sjamali    4096 Oct  6 12:48 tiles
+[mcp] exit=0 wall_s=28 end=2026-10-06T13:52:22-04:00

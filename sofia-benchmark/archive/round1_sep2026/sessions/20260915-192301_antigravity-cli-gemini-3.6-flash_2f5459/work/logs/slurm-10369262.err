@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20260915-192301_antigravity-cli-gemini-3.6-flash_2f5459/work/run_analysis.py", line 3, in <module>
+    import postprocess
+  File "/projects/props/Narges/agent-benchmark/sessions/20260915-192301_antigravity-cli-gemini-3.6-flash_2f5459/work/postprocess.py", line 245, in <module>
+    json.dump(results_summary, f, indent=2)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/json/encoder.py", line 431, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/json/encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable

@@ -1,0 +1,16 @@
+{
+ "session_id": "20260928-165620_claude-code-claude-opus-5_8f0355",
+ "agent_name": "claude-code",
+ "model": "claude-opus-5",
+ "task_id": "bd-gel-arrest",
+ "task_prompt": "",
+ "harness": "claude-code",
+ "notes": "CONTINUATION of session 20260928-153313_claude-code-claude-opus-5_4070c2, which the MCP server dropped mid-run (write_file started returning \"no active session\" and run_shell fell back to $HOME). No work was lost: GPU job 10663924 (1e8-step gelation) kept running in the old work directory and the equilibrium baseline had already finished. All scripts, trajectories and outputs are carried across from the old work dir into this one.",
+ "started_at": "2026-09-28T20:56:22+00:00",
+ "cluster": {
+  "host": "<user>@<cluster-host>",
+  "env_script": "/projects/props/Narges/software/hoomd_mod_env.sh",
+  "hoomd_pkg": "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd"
+ },
+ "server_version": "1.0.0"
+}

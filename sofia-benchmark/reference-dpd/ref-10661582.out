@@ -1,0 +1,71 @@
+############ 1. compile the Fortran pore-size module
+FORTRAN BUILD FAILED
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/cmd.py", line 341, in run_command
+    self.distribution.run_command(command)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/dist.py", line 1107, in run_command
+    super().run_command(command)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 1019, in run_command
+    cmd_obj.run()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/distutils/command/build_src.py", line 144, in run
+    self.build_sources()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/distutils/command/build_src.py", line 161, in build_sources
+    self.build_extension_sources(ext)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/distutils/command/build_src.py", line 321, in build_extension_sources
+    sources = self.f2py_sources(sources, ext)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/distutils/command/build_src.py", line 562, in f2py_sources
+    f2py2e.run_main(f2py_options + ['--lower',
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/f2py2e.py", line 473, in run_main
+    postlist = callcrackfortran(files, options)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/f2py2e.py", line 352, in callcrackfortran
+    postlist = crackfortran.crackfortran(files)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/crackfortran.py", line 3510, in crackfortran
+    readfortrancode(files, crackline)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/crackfortran.py", line 393, in readfortrancode
+    raise Exception(
+Exception: readfortrancode: reading module_analysis_DPD.f90#665 failed with
+'ascii' codec can't decode byte 0xe2 in position 6253: ordinal not in range(128).
+It is likely that installing charset_normalizer package will help f2py determine the input file encoding correctly.
+
+################################################## refA
+---- initialise
+New DPD initialization file is being created
+New DPD initialization file (init-DPD.gsd) created.
+
+Seed for Random Number Generator: 42
+Simulation volume: L_X = 27.564674377441406, L_Y = 27.564674377441406, L_Z = 27.564674377441406
+Volume fraction: 0.1
+
+Total number of particles: 57048
+Total number of solvent particles: 56548
+Total number of colloid particles: 500
+---- equilibrium (D0 = 0)
+DPD initialization state is being brought to equilibrium
+New DPD equilibrium state (Equilibrium-DPD.gsd) created.
+---- gelation (D0 = 20 kT)
+DPD equilibrium state is being brought to quasi-steady state gelation
+New DPD gelation state (Gelation-DPD.gsd) created.
+---- template analysis (incl. Torquato + Gubbins pore size)
+---- data files produced:
+
+################################################## refB
+---- initialise
+New DPD initialization file is being created
+New DPD initialization file (init-DPD.gsd) created.
+
+Seed for Random Number Generator: 42
+Simulation volume: L_X = 27.564674377441406, L_Y = 27.564674377441406, L_Z = 27.564674377441406
+Volume fraction: 0.1
+
+Total number of particles: 57048
+Total number of solvent particles: 56548
+Total number of colloid particles: 500
+---- equilibrium (D0 = 0)
+DPD initialization state is being brought to equilibrium
+New DPD equilibrium state (Equilibrium-DPD.gsd) created.
+---- gelation (D0 = 20 kT)
+DPD equilibrium state is being brought to quasi-steady state gelation
+New DPD gelation state (Gelation-DPD.gsd) created.
+---- template analysis (incl. Torquato + Gubbins pore size)
+---- data files produced:
+
+ALL DONE

@@ -1,0 +1,42 @@
+=== seed 303 : init ===
+{
+ "stage": "init",
+ "output": "init.gsd",
+ "N": 500,
+ "R": 1.0,
+ "phi_requested": 0.1,
+ "phi_check": 0.1,
+ "box_L": 27.5647,
+ "seed": 303
+}
+=== seed 303 : equilibrate (2e6, D0=0) ===
+{
+ "stage": "equilibrium",
+ "output": "Equilibrium.gsd",
+ "steps": 2000000,
+ "period": 10000,
+ "dt": 0.001,
+ "kT": 0.1,
+ "D0_kT": 0.0,
+ "r_cut": 3.0,
+ "bd_alpha": 9.42478,
+ "final_timestep": 2000000,
+ "tps": 15389.1
+}
+=== seed 303 : gelation (2e7, D0=20kT) ===
+{
+ "stage": "gelation",
+ "output": "Gel.gsd",
+ "steps": 20000000,
+ "period": 20000,
+ "dt": 0.001,
+ "kT": 0.1,
+ "D0_kT": 20.0,
+ "D0_energy_units": 2.0,
+ "kappa": 30.0,
+ "r_cut": 3.0,
+ "f_contact": 100.0,
+ "final_timestep": 22000000,
+ "tps": 13921.2
+}
+SIM_DONE seed 303

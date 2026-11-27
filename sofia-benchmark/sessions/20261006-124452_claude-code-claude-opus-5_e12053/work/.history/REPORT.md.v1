@@ -1,0 +1,8 @@
+# BD gelation to a measured arrest, at two system sizes
+
+Task `bd-arrest-matched` (task sha256 `73e67ae8...f3e5f1`).
+Written interpretation of run A (N = 500, started from the reference's own
+equilibrated frame) and run B (N = 3000, same state point, bigger box).
+
+DRAFT — numbers for run B's catalogue analyses and the refreshed
+protocol-sensitivity sweep are being filled in from job 10870687.

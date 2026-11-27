@@ -1,0 +1,112 @@
+"""Generate the run-spec JSON files consumed by run_sweep.py."""
+
+import argparse
+import json
+import os
+
+import numpy as np
+
+OUT = "specs"
+
+
+def write(name, spec):
+    os.makedirs(OUT, exist_ok=True)
+    p = os.path.join(OUT, name)
+    with open(p, "w") as fh:
+        json.dump(spec, fh, indent=1)
+    print(f"{p}: {len(spec)} runs")
+    return p
+
+
+def tag_for(prefix, **kw):
+    bits = [prefix]
+    for k in ("kT", "N", "dt", "pair", "seed"):
+        if k in kw:
+            v = kw[k]
+            bits.append(f"{k}{v:g}" if isinstance(v, float) else f"{k}{v}")
+    return "_".join(bits).replace("+", "").replace(".", "p").replace("-", "m")
+
+
+def pilot():
+    spec = []
+    for kT in [10.0, 1.0, 0.1, 0.01, 1e-3, 1e-4, 1e-5]:
+        kw = dict(kT=kT, seed=1001)
+        spec.append(dict(tag=tag_for("pilot", **kw), **kw))
+    return write("pilot.json", spec)
+
+
+def sweep(seeds, kts):
+    spec = []
+    for kT in kts:
+        for s in range(seeds):
+            kw = dict(kT=float(kT), seed=2000 + 97 * s)
+            spec.append(dict(tag=tag_for("sw", **kw), **kw))
+    return spec
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("what", choices=["pilot", "sweep", "dt", "size", "pair", "long"])
+    ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--chunks", type=int, default=1)
+    args = ap.parse_args()
+
+    if args.what == "pilot":
+        pilot()
+
+    elif args.what == "sweep":
+        # 2 points per decade from 1e-6 to 1e1, plus a denser block over the
+        # decade band where the four experimental targets are expected to land.
+        coarse = list(10.0 ** np.arange(-6.0, 1.01, 0.5))
+        dense = list(10.0 ** np.arange(-5.5, -1.49, 0.25))
+        kts = sorted(set(round(float(k), 12) for k in coarse + dense))
+        spec = sweep(args.seeds, kts)
+        n = args.chunks
+        for i in range(n):
+            write(f"sweep_{i}.json", spec[i::n])
+
+    elif args.what == "dt":
+        spec = []
+        for kT in [1.0, 0.01, 1e-4]:
+            for dt in [0.002, 0.005, 0.01, 0.02, 0.04]:
+                for s in range(3):
+                    steps = int(round(1000.0 / dt))
+                    kw = dict(kT=kT, seed=3000 + 97 * s, dt=dt, steps=steps)
+                    spec.append(dict(tag=tag_for("dts", **kw), **kw))
+        write("dt.json", spec)
+
+    elif args.what == "size":
+        spec = []
+        for kT in [1.0, 0.01, 1e-4]:
+            for N in [300, 600, 1200, 2400, 4800]:
+                for s in range(3):
+                    kw = dict(kT=kT, seed=4000 + 97 * s, n_particles=N)
+                    spec.append(
+                        dict(tag=f"size_kT{kT:g}_N{N}_s{s}".replace(".", "p").replace("-", "m"),
+                             **kw)
+                    )
+        write("size.json", spec)
+
+    elif args.what == "pair":
+        spec = []
+        for kT in [1.0, 0.01, 1e-4]:
+            for pair in ["dpdmorse", "dpd"]:
+                for s in range(3):
+                    kw = dict(kT=kT, seed=5000 + 97 * s, pair=pair)
+                    spec.append(dict(tag=tag_for("pairx", **kw), **kw))
+        write("pair.json", spec)
+
+    elif args.what == "long":
+        # 10x longer runs at a few kT, written at the SAME 10-time-unit period,
+        # to test whether the fixed 1e5-step protocol is long enough.
+        spec = []
+        for kT in [1.0, 0.01, 1e-4]:
+            for s in range(3):
+                kw = dict(kT=kT, seed=6000 + 97 * s, steps=1000000)
+                spec.append(dict(tag=f"long_kT{kT:g}_s{s}".replace(".", "p").replace("-", "m"),
+                                 **kw))
+        write("long.json", spec)
+
+
+if __name__ == "__main__":
+    main()

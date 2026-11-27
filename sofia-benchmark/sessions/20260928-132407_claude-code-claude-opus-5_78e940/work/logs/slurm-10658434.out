@@ -1,0 +1,28 @@
+[mcp] node=c0653 job=10658434 start=2026-09-28T13:44:39-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/poresize.py --gsd outputs/Gelation-DPD-part00.gsd --trials 8000000 --bg-samples 400000 --grids 64 96 128 176 --xcheck-candidates 2000000 --out outputs/poresize.json --npz outputs/poresize-samples.npz
+[poresize     0.0s] frame 192 step 1920000: 500 colloids of 57048 particles, L=27.564674, phi_colloid=0.100000
+[poresize     0.1s] closest colloid-colloid centre distance 1.995055 (2R = 2.0)
+[poresize     2.4s] void fraction 0.899922 +- 0.000106  (1 - phi = 0.900000, 0.74 sigma)
+[poresize     3.0s] 3226 periodic Voronoi vertices in the void; largest inscribed sphere radius 7.1340
+[poresize     3.1s] grid n=64 h=0.4307 rho=0.3730: 261696 cells
+[poresize     9.5s]     rebuild: 173709 live, d=5.226, candidate 4096/239152
+[poresize    11.5s]     rebuild: 84181 live, d=3.786, candidate 32768/239152
+[poresize    12.1s]     rebuild: 41361 live, d=2.565, candidate 86016/239152
+[poresize    12.3s]     rebuild: 20275 live, d=1.258, candidate 163840/239152
+[poresize    12.4s]     rebuild: 9664 live, d=0.203, candidate 225280/239152
+[poresize    12.4s]     rebuild: 1986 live, d=0.019, candidate 237568/239152
+[poresize    24.0s]   n=64: lower mean 5.0008 median 5.4822 p95 7.1340 | upper mean 6.2332 (21s)
+[poresize    24.3s] grid n=96 h=0.2871 rho=0.2487: 873545 cells
+[poresize    38.9s]     rebuild: 198094 live, d=5.461, candidate 8192/799352
+[poresize    43.9s]     rebuild: 98677 live, d=4.141, candidate 73728/799352
+[poresize    45.6s]     rebuild: 49125 live, d=2.897, candidate 229376/799352
+[poresize    46.5s]     rebuild: 24462 live, d=1.652, candidate 466944/799352
+[poresize    46.9s]     rebuild: 12127 live, d=0.519, candidate 692224/799352
+[poresize    47.0s]     rebuild: 5799 live, d=0.101, candidate 774144/799352
+[poresize    47.0s]     rebuild: 2762 live, d=0.034, candidate 790528/799352
+[poresize    47.0s]     rebuild: 264 live, d=0.002, candidate 798720/799352
+[poresize    71.4s]   n=96: lower mean 5.0208 median 5.5000 p95 7.1340 | upper mean 5.8667 (47s)
+[poresize    71.9s] grid n=128 h=0.2153 rho=0.1865: 2045433 cells
+[poresize   108.7s]     rebuild: 182531 live, d=5.429, candidate 20480/1890665

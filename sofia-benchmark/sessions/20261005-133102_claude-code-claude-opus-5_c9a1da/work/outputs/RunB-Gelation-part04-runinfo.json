@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "start_step": 150000000,
+  "final_step": 200000000,
+  "gel_steps_this_chunk": 50000000,
+  "steps_requested": 50000000,
+  "diverged_at_step": null,
+  "diverged_what": null,
+  "tps": 9529.954075151312,
+  "period": 10000,
+  "live_every": 10,
+  "dt": 0.001,
+  "D0_kT": 20.0,
+  "kT": 0.1,
+  "kappa": 30.0,
+  "f_contact": 100.0,
+  "bond_cutoff": 2.1,
+  "box_L": [
+    50.08833694458008,
+    50.08833694458008,
+    50.08833694458008
+  ],
+  "N": 3000,
+  "seed": 104,
+  "gsd": "outputs/RunB-Gelation-part04.gsd",
+  "live_csv": "outputs/runB-live-part04.csv"
+}

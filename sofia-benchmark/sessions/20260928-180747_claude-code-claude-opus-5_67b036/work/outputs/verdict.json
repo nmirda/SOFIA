@@ -1,0 +1,239 @@
+{
+  "verdict": "arrested_not_percolating",
+  "arrest_criterion_used": "the catalogue's test (b): D(equilibrium)/D(gel) = 423 >= 10 with settled potential energy and a flat largest-cluster fraction.  The task's test (a) is NOT met: the late-window slope is 0.678 > 0.35",
+  "arrested_by_task_criterion": false,
+  "arrested_by_catalogue_criterion": true,
+  "percolating": false,
+  "sustained_3d_percolation_began_at_step": null,
+  "evidence": {
+    "run_status_from_simulation": "completed",
+    "gelation_steps_run": 100000000,
+    "max_steps_allowed": 100000000,
+    "reached_upper_bound": true,
+    "box_L": 27.564674377441406,
+    "box_L_in_diameters": 13.782337188720703,
+    "N": 500,
+    "bond_cutoff_contact_gap": 2.1,
+    "gelation_started_from_equilibrium_step": 64000,
+    "extension_table": [
+      {
+        "gelation_steps": 10000000,
+        "late_window_slope": 0.7406942118127888,
+        "plateau_msd_R2": 0.1627880168144005,
+        "D_ratio_eq_over_gel": 100.36960889369476,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.064,
+        "percolates_xyz": [
+          true,
+          false,
+          false
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 20000000,
+        "late_window_slope": 0.6531551135142021,
+        "plateau_msd_R2": 0.15724483150823507,
+        "D_ratio_eq_over_gel": 206.3091031371739,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.104,
+        "percolates_xyz": [
+          true,
+          false,
+          false
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 30000000,
+        "late_window_slope": 0.6810185451799111,
+        "plateau_msd_R2": 0.19427061197014903,
+        "D_ratio_eq_over_gel": 247.46349425226524,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.116,
+        "percolates_xyz": [
+          true,
+          false,
+          false
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 50000000,
+        "late_window_slope": 0.6470045520837807,
+        "plateau_msd_R2": 0.2146528040722365,
+        "D_ratio_eq_over_gel": 370.3083392664934,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.12,
+        "percolates_xyz": [
+          true,
+          false,
+          false
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 70000000,
+        "late_window_slope": 0.6225713973843204,
+        "plateau_msd_R2": 0.2671406486422356,
+        "D_ratio_eq_over_gel": 415.19901645894726,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.132,
+        "percolates_xyz": [
+          true,
+          false,
+          false
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      },
+      {
+        "gelation_steps": 100000000,
+        "late_window_slope": 0.6777886007175661,
+        "plateau_msd_R2": 0.37472211569958147,
+        "D_ratio_eq_over_gel": 422.6884689599222,
+        "largest_cluster_fraction": 1.0,
+        "n_clusters": 1,
+        "mean_coordination": 6.132,
+        "percolates_xyz": [
+          true,
+          false,
+          true
+        ],
+        "criterion_a": false,
+        "criterion_b": false,
+        "criterion_c": true,
+        "ARRESTED": false
+      }
+    ],
+    "arrest_task_test": {
+      "late_window_slope": 0.6777886007175661,
+      "late_window_slope_no_com_removal": 0.865509262862723,
+      "com_drift_over_window_R": 1.0741332961024872,
+      "window_steps": [
+        75000000,
+        100000000
+      ],
+      "window_n_frames": 2501,
+      "fit_decade_time": [
+        625.0,
+        6250.0
+      ],
+      "fit_n_points": 24,
+      "n_origins_at_lag_max": 1876,
+      "plateau_msd_R2": 0.37472211569958147,
+      "criterion_a_slope_le_0.35": false,
+      "criterion_b_two_successive": false,
+      "criterion_c_pe_and_nclusters_flat": true,
+      "ARRESTED": false,
+      "slope_trend_over_extensions": [
+        0.7406942118127888,
+        0.6531551135142021,
+        0.6810185451799111,
+        0.6470045520837807,
+        0.6225713973843204,
+        0.6777886007175661
+      ],
+      "slope_falling": true,
+      "slope_change_first_to_last": -0.06290561109522275
+    },
+    "arrest_catalogue_test_b": {
+      "D_gel_secant": 9.992589751988839e-06,
+      "D_eq_secant": 0.004223752463212771,
+      "D_ratio_eq_over_gel": 422.6884689599222,
+      "D_ratio_eq_over_gel_from_linear_fit": 505.629841520633,
+      "potential_energy_flat_over_window": true,
+      "largest_cluster_fraction_flat": true,
+      "satisfied": true
+    },
+    "structural": {
+      "sustained_3d_percolation_10_frames": false,
+      "sustained_3d_percolation_began_at_step": null,
+      "first_step_perc_1d": 470000,
+      "first_step_perc_2d": 92020000,
+      "first_step_perc_3d": null,
+      "longest_3d_run_frames": 0,
+      "percolates_xyz_final_frame": [
+        true,
+        false,
+        true
+      ],
+      "largest_cluster_fraction_final": 1.0,
+      "n_clusters_final": 1,
+      "mean_coordination_final": 6.132,
+      "Z_random_expectation": 0.9261000300968998,
+      "last_quarter_lccf_mean": 1.0,
+      "last_quarter_lccf_std": 0.0,
+      "last_quarter_nclusters_mean": 1.0,
+      "last_quarter_nclusters_std": 0.0,
+      "largest_cluster_fraction_flat": true,
+      "n_clusters_flat": true
+    },
+    "integrity": {
+      "has_nan": false,
+      "n_overlapping_pairs_final": 9,
+      "max_interpenetration_over_run": 0.02869619309907656,
+      "serious_interpenetration": false,
+      "interpenetration_note": "a bonded Morse pair sits at the potential minimum r0 = 2R and rattles about it with rms sqrt(kT/(2 D0 kappa^2)) = 0.0053, so a few pairs per frame fall below the 2R - 0.01 overlap threshold by a few thousandths of R.  That is thermal motion in the bond, not integrator failure; failure would show as interpenetration growing to a sizeable fraction of R.",
+      "kinetic_temperature_mean": 0.09997606578721106,
+      "kT_target": 0.1,
+      "kT_drift_vs_target_fraction": -0.00023934212788942477,
+      "kT_runaway": false
+    },
+    "thermodynamic": {
+      "potential_energy_final": -2861.64167778354,
+      "potential_energy_trend": "flat",
+      "potential_energy_drift_over_late_window": -0.00293824254850963,
+      "pressure_mean": -0.003244524747265631,
+      "tps": 12421.78252538843
+    },
+    "dynamical": {
+      "measurement": "WHOLE RUN, all time origins -- this is what the catalogue standard fig_msd.png plots.  It is NOT the arrest number: averaging over the whole run mixes the fast early aggregation stage into the answer and understates the slowdown.  The arrest number is in evidence[\"arrest_task_test\"], measured on the last quarter only.",
+      "gel_loglog_slope_late": 0.7243570381629513,
+      "gel_regime": "sub-diffusive",
+      "gel_D_effective": 1.6169764135951828e-05,
+      "equilibrium_D": 0.004472907635787876,
+      "D_ratio_gel_over_equilibrium": 0.0036150453916322864,
+      "msd_ratio_at_max_common_lag": 0.41276694212378623,
+      "equilibrium_loglog_slope_late": 0.9657116041518466,
+      "equilibrium_regime": "diffusive"
+    },
+    "equilibration_baseline": {
+      "verdict": "EQUILIBRATED",
+      "zero_overlap_window_start_step": 1000,
+      "gel_start_step_used": 64000,
+      "why_later_than_zero_overlap": "overlaps clear at step 1,000 but Z is still 0.56 there; the catalogue also requires Z measurably below the random-placement expectation, which is only true once Z settles at ~0.17",
+      "Z_measured": 0.16636,
+      "Z_random_expectation": 0.9261000300968998,
+      "largest_cluster_fraction_final": 0.006,
+      "percolates_final_frame": [
+        false,
+        false,
+        false
+      ],
+      "equilibrium_loglog_slope": 0.9657116041518466,
+      "equilibrium_regime": "diffusive",
+      "equilibrium_D": 0.004472907635787876
+    }
+  },
+  "recommended_next_step": "The dynamics are arrested but the 3-direction winding test was never satisfied. This box is only 13.8 diameters across, so one coarsening void plane can block a whole direction: repeat at larger N and with independent seeds. D0 is already 20 kT, so raising D0 is NOT the lever."
+}

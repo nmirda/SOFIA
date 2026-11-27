@@ -1,0 +1,317 @@
+#!/usr/bin/env python
+"""postprocessing_catalog(name="ovito_render") for an explicit-solvent DPD run.
+
+Renders ONE frame of a colloid+solvent .gsd from four viewpoints (front, right,
+top, perspective) and combines each set of four into a single figure:
+
+  fig_render.png               colloids only, solvent deleted   <- the required figure
+  fig_render_with_solvent.png  colloids + solvent, with a cut-away and a
+                               transparent solvent, as a genuine attempt to keep
+                               the network visible through the solvent
+
+Both figures use the SAME camera, the SAME zoom and the SAME colloid colour, so
+they can be laid side by side. The camera is computed once by zoom_all() on the
+FULL system (solvent included) and then re-applied verbatim to every render, so
+deleting the solvent cannot silently re-zoom the picture.
+
+Particle radii are the real ones: the OVITO GSD reader maps the stored diameters
+onto a per-particle Radius property, so nothing here sets a marker size.
+
+Two things that are easy to get wrong and both look like "the renderer is broken":
+
+  * TachyonRenderer.max_ray_recursion defaults to 50. At solvent density rho ~ 3
+    a line of sight crosses ~60 solvent spheres, so with a transparent solvent
+    the rays run out of recursion before they reach a colloid and the panel
+    comes back nearly blank white. Raise it (--max-ray-recursion) or the second
+    figure is meaningless.
+  * zoom_all() fits the cell exactly, so particles straddling the periodic
+    boundary are clipped at the image edge. --margin pads the field of view.
+
+MUST run under the OVITO venv, which is separate from the HOOMD environment, and
+needs the venv's gllibs on LD_LIBRARY_PATH or the import fails with
+'libOpenGL.so.0: cannot open shared object file':
+
+  export LD_LIBRARY_PATH=/projects/props/Narges/software/postproc-venv/gllibs:$LD_LIBRARY_PATH
+  /projects/props/Narges/software/postproc-venv/bin/python scripts/render_ovito_dpd.py --gsd ...
+
+Rendering uses the Tachyon offscreen renderer, so no display is needed.
+"""
+import argparse
+import json
+import os
+import textwrap
+import time
+
+import numpy as np
+from ovito.io import import_file
+from ovito.modifiers import (ComputePropertyModifier, DeleteSelectedModifier,
+                             ExpressionSelectionModifier)
+from ovito.vis import TachyonRenderer, Viewport
+
+# ---------------------------------------------------------------- conventions
+# Fixed colours: keep these identical across runs and across agents so the
+# images can be compared side by side.
+COLLOID_RGB = (0.855, 0.196, 0.157)   # crimson   -- colloids, both figures
+SOLVENT_RGB = (0.478, 0.612, 0.788)   # pale blue -- solvent, second figure only
+
+ALL_VIEWS = [('front', Viewport.Type.Front),
+             ('right', Viewport.Type.Right),
+             ('top', Viewport.Type.Top),
+             ('perspective', Viewport.Type.Perspective)]
+PERSPECTIVE_DIR = (-2.0, 1.0, -1.0)
+
+
+def colour_modifier(colloid_type):
+    """Per-particle Color: colloid crimson, everything else pale blue."""
+    def expr(i):
+        return f'ParticleType=={colloid_type} ? {COLLOID_RGB[i]} : {SOLVENT_RGB[i]}'
+    return ComputePropertyModifier(output_property='Color',
+                                   expressions=(expr(0), expr(1), expr(2)))
+
+
+def build_camera(views, size, margin, persp_margin):
+    """zoom_all() on the full system once; reuse for every later render."""
+    cams = {}
+    for name, vtype in views:
+        vp = Viewport(type=vtype)
+        persp = vtype == Viewport.Type.Perspective
+        if persp:
+            vp.camera_dir = PERSPECTIVE_DIR
+        vp.zoom_all(size=tuple(size))
+        cams[name] = dict(pos=tuple(float(c) for c in vp.camera_pos),
+                          dir=tuple(float(c) for c in vp.camera_dir),
+                          fov=float(vp.fov) * (persp_margin if persp else margin))
+    return cams
+
+
+def halfspace_expression(cam, solvent_type):
+    """Delete the solvent in the half of the box NEAREST the camera.
+
+    The camera looks along cam['dir'], so a particle's depth is
+    s = Position . dir_hat; small s is near the camera. The box is centred on
+    the origin, so s < 0 is the near half. Only the solvent is ever cut -- the
+    colloid network is complete in every panel.
+    """
+    d = np.asarray(cam['dir'], dtype=float)
+    d /= np.linalg.norm(d)
+    return (f'ParticleType=={solvent_type} && '
+            f'({d[0]:.6f}*Position.X + {d[1]:.6f}*Position.Y '
+            f'+ {d[2]:.6f}*Position.Z) < 0')
+
+
+def render_set(pipeline, cams, views, size, outdir, prefix, renderer, frame,
+               per_view_cut=None):
+    """Render every view. per_view_cut(cam) -> selection expression or None."""
+    paths, counts = [], {}
+    for name, vtype in views:
+        cam = cams[name]
+        cut_mods = []
+        if per_view_cut is not None:
+            expr = per_view_cut(cam)
+            if expr:
+                cut_mods = [ExpressionSelectionModifier(expression=expr),
+                            DeleteSelectedModifier()]
+                for m in cut_mods:
+                    pipeline.modifiers.append(m)
+        counts[name] = int(pipeline.compute(frame).particles.count)
+
+        vp = Viewport(type=vtype)
+        vp.camera_pos = cam['pos']
+        vp.camera_dir = cam['dir']
+        vp.fov = cam['fov']
+        fn = os.path.join(outdir, f'{prefix}_{name}.png')
+        t0 = time.time()
+        vp.render_image(size=tuple(size), filename=fn, renderer=renderer,
+                        frame=frame, background=(1, 1, 1))
+        print(f'  {prefix}/{name} -> {fn}  ({counts[name]} drawn, '
+              f'{time.time() - t0:.1f} s)', flush=True)
+        paths.append(fn)
+
+        for m in cut_mods:
+            pipeline.modifiers.remove(m)
+    return paths, counts
+
+
+def combine(paths, views, out, suptitle, caption, panel=5.0, wrap=118):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.image as mpimg
+    import matplotlib.pyplot as plt
+
+    cap = '\n'.join(line for para in caption.split('\n')
+                    for line in textwrap.wrap(para, wrap) or [''])
+    ncap = cap.count('\n') + 1
+    fig, axes = plt.subplots(2, 2, figsize=(2 * panel, 2 * panel + 0.55 + 0.22 * ncap))
+    for ax, (name, _), fn in zip(axes.ravel(), views, paths):
+        ax.imshow(mpimg.imread(fn))
+        ax.set_title(name, fontsize=13, pad=4)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for s in ax.spines.values():
+            s.set_visible(False)
+    fig.suptitle(suptitle, fontsize=14)
+    fig.text(0.5, 0.004, cap, ha='center', va='bottom', fontsize=10)
+    top = 1.0 - 0.7 / (2 * panel)
+    bot = (0.10 + 0.19 * ncap) / (2 * panel)
+    fig.tight_layout(rect=[0, bot, 1, top])
+    os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
+    fig.savefig(out, dpi=150)
+    plt.close(fig)
+    print(f'combined -> {out}', flush=True)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--gsd', required=True)
+    p.add_argument('--frame', type=int, default=-1, help='-1 = last frame')
+    p.add_argument('--size', type=int, nargs=2, default=[900, 900])
+    p.add_argument('--outdir', default='figures')
+    p.add_argument('--title', default='')
+    p.add_argument('--colloid-type', type=int, default=1)
+    p.add_argument('--solvent-type', type=int, default=0)
+    p.add_argument('--solvent-transparency', type=float, default=0.97)
+    p.add_argument('--cut-mode', default='halfspace',
+                   choices=['halfspace', 'octant', 'none'],
+                   help='which solvent cut-away to use in the solvent figure')
+    p.add_argument('--max-ray-recursion', type=int, default=400)
+    p.add_argument('--cell-line-width', type=float, default=0.13)
+    p.add_argument('--margin', type=float, default=1.14,
+                   help='fov safety margin for the parallel views')
+    p.add_argument('--persp-margin', type=float, default=0.93)
+    p.add_argument('--ambient-occlusion', type=int, default=1)
+    p.add_argument('--solvent-ambient-occlusion', type=int, default=0)
+    p.add_argument('--views', default='front,right,top,perspective')
+    p.add_argument('--only', default='both', choices=['both', 'colloids', 'solvent'])
+    p.add_argument('--fig-colloids', default='')
+    p.add_argument('--fig-solvent', default='')
+    p.add_argument('--tag', default='')
+    p.add_argument('--json-out', default='outputs/render.json')
+    a = p.parse_args()
+
+    want = [v.strip() for v in a.views.split(',') if v.strip()]
+    views = [v for v in ALL_VIEWS if v[0] in want]
+    fig_colloids = a.fig_colloids or os.path.join(a.outdir, 'fig_render.png')
+    fig_solvent = a.fig_solvent or os.path.join(a.outdir,
+                                                'fig_render_with_solvent.png')
+
+    os.makedirs(a.outdir, exist_ok=True)
+    pipeline = import_file(a.gsd)
+    nframes = pipeline.source.num_frames
+    frame = (nframes - 1) if a.frame < 0 else a.frame
+
+    data = pipeline.compute(frame)
+    step = int(data.attributes['Timestep'])
+    tid = np.asarray(data.particles['Particle Type'])
+    rad = np.asarray(data.particles['Radius'])
+    n_colloid = int((tid == a.colloid_type).sum())
+    n_solvent = int((tid == a.solvent_type).sum())
+    r_colloid = float(np.unique(rad[tid == a.colloid_type])[0])
+    r_solvent = float(np.unique(rad[tid == a.solvent_type])[0])
+    L = float(np.asarray(data.cell)[0, 0])
+    print(f'frame {frame}/{nframes - 1}  timestep {step}  L={L:.3f}\n'
+          f'  colloids {n_colloid} r={r_colloid}   solvent {n_solvent} r={r_solvent}',
+          flush=True)
+
+    # Draw the simulation cell, a little heavier than the OVITO default so it
+    # survives being downscaled into a 2x2 panel.
+    cell_vis = pipeline.source.data.cell.vis
+    cell_vis.enabled = True
+    cell_vis.line_width = a.cell_line_width
+    cell_vis.rendering_color = (0.0, 0.0, 0.0)
+
+    pipeline.add_to_scene()
+    cams = build_camera(views, a.size, a.margin, a.persp_margin)
+
+    head = a.title or os.path.basename(a.gsd)
+    stamp = f'final frame, index {frame} of {nframes} frames, timestep {step:,}'
+    info = {'gsd': a.gsd, 'frame_rendered': frame, 'n_frames': nframes,
+            'timestep_rendered': step, 'view_list': [v[0] for v in views],
+            'box_L': L, 'n_colloid': n_colloid, 'n_solvent': n_solvent,
+            'colloid_radius': r_colloid, 'solvent_radius': r_solvent,
+            'colloid_colour_rgb': COLLOID_RGB, 'solvent_colour_rgb': SOLVENT_RGB,
+            'camera': cams, 'size': a.size, 'image_paths': [],
+            'max_ray_recursion': a.max_ray_recursion}
+
+    # ------------------------------------------------ figure 1: colloids only
+    if a.only in ('both', 'colloids'):
+        print('rendering colloids only (solvent deleted)', flush=True)
+        pipeline.modifiers.clear()
+        pipeline.modifiers.append(colour_modifier(a.colloid_type))
+        pipeline.modifiers.append(
+            ExpressionSelectionModifier(expression=f'ParticleType=={a.solvent_type}'))
+        pipeline.modifiers.append(DeleteSelectedModifier())
+        assert pipeline.compute(frame).particles.count == n_colloid
+        renderer = TachyonRenderer(shadows=False, direct_light_intensity=1.1,
+                                   ambient_occlusion=bool(a.ambient_occlusion),
+                                   max_ray_recursion=a.max_ray_recursion)
+        paths, _ = render_set(pipeline, cams, views, a.size, a.outdir,
+                              'render_colloids' + a.tag, renderer, frame)
+        combine(paths, views, fig_colloids,
+                f'{head} — colloid network, solvent hidden\n{stamp}',
+                f'{n_colloid} colloids drawn at their real radius r = {r_colloid:g} '
+                f'(from the stored diameters); the {n_solvent:,} solvent particles '
+                f'are not drawn, as the analysis convention for explicit-solvent '
+                f'runs requires.\n'
+                f'Cubic periodic cell L = {L:.2f} outlined in black. Same camera, '
+                f'zoom and colloid colour as fig_render_with_solvent.png.')
+        info['image_paths'] += paths + [fig_colloids]
+        info['fig_render'] = fig_colloids
+
+    # -------------------------------- figure 2: colloids + solvent (cut-away)
+    if a.only in ('both', 'solvent'):
+        print(f'rendering colloids + solvent (transparency '
+              f'{a.solvent_transparency}, cut {a.cut_mode}, '
+              f'max_ray_recursion {a.max_ray_recursion})', flush=True)
+        pipeline.modifiers.clear()
+        pipeline.modifiers.append(colour_modifier(a.colloid_type))
+        pipeline.modifiers.append(ComputePropertyModifier(
+            output_property='Transparency',
+            expressions=(f'ParticleType=={a.solvent_type} ? '
+                         f'{a.solvent_transparency} : 0.0',)))
+        per_view_cut = None
+        if a.cut_mode == 'halfspace':
+            per_view_cut = lambda cam: halfspace_expression(cam, a.solvent_type)
+        elif a.cut_mode == 'octant':
+            pipeline.modifiers.append(ExpressionSelectionModifier(
+                expression=(f'ParticleType=={a.solvent_type} && Position.X>0 '
+                            f'&& Position.Y>0 && Position.Z>0')))
+            pipeline.modifiers.append(DeleteSelectedModifier())
+        renderer = TachyonRenderer(
+            shadows=False, direct_light_intensity=1.1,
+            ambient_occlusion=bool(a.solvent_ambient_occlusion),
+            max_ray_recursion=a.max_ray_recursion)
+        paths, counts = render_set(pipeline, cams, views, a.size, a.outdir,
+                                   'render_solvent' + a.tag, renderer, frame,
+                                   per_view_cut=per_view_cut)
+        shown = [c - n_colloid for c in counts.values()]
+        lo, hi = min(shown), max(shown)
+        shown_txt = (f'{lo:,}' if lo == hi else f'{lo:,}–{hi:,}')
+        cut = {'halfspace': 'in each panel the solvent in the half of the cell '
+                            'nearest the camera is cut away, so the near half of '
+                            'the network is seen against the remaining solvent',
+               'octant': 'one corner octant of the solvent is cut away',
+               'none': 'no cut-away'}[a.cut_mode]
+        combine(paths, views, fig_solvent,
+                f'{head} — colloids AND solvent\n{stamp}',
+                f'All {n_colloid} colloids drawn opaque at r = {r_colloid:g} in the '
+                f'same crimson as fig_render.png, plus {shown_txt} of the '
+                f'{n_solvent:,} solvent particles at their real r = {r_solvent:g} '
+                f'with transparency {a.solvent_transparency:g}; {cut}.\n'
+                f'Cubic periodic cell L = {L:.2f} outlined in black. Same camera '
+                f'and zoom as fig_render.png. Compare with fig_render.png: the '
+                f'solvent number density is ~3, so even at this transparency it '
+                f'veils the network.')
+        info['image_paths'] += paths + [fig_solvent]
+        info['fig_render_with_solvent'] = fig_solvent
+        info['solvent_transparency'] = a.solvent_transparency
+        info['cut_mode'] = a.cut_mode
+        info['n_drawn_per_view'] = counts
+
+    os.makedirs(os.path.dirname(a.json_out) or '.', exist_ok=True)
+    with open(a.json_out, 'w') as f:
+        json.dump(info, f, indent=2)
+    print(json.dumps({k: v for k, v in info.items() if k != 'camera'}, indent=2))
+
+
+if __name__ == '__main__':
+    main()

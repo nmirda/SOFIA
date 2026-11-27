@@ -1,0 +1,37 @@
+=== seed 101: 201 frames, steps 0..2000000
+   step        0  kT= 0.10139  PE=       0.000  P=    0.0024
+   step    10000  kT= 0.10147  PE=       0.000  P=    0.0024
+   step    20000  kT= 0.09720  PE=       0.000  P=    0.0087
+   step    50000  kT= 0.09837  PE=       0.000  P=    0.0055
+   step   100000  kT= 0.10176  PE=       0.000  P=    0.0024
+   step   200000  kT= 0.10016  PE=       0.000  P=    0.0056
+   step   400000  kT= 0.09688  PE=       0.000  P=    0.0023
+   step   800000  kT= 0.09980  PE=       0.000  P=    0.0024
+   step  2000000  kT= 0.09682  PE=       0.000  P=    0.0023
+   -> kT within 5%% of target for 10 straight frames from step: 530000
+   -> PE mean(last quarter)=0.0000  std=0.0000  |  PE at first frame=0.000
+=== seed 202: 201 frames, steps 0..2000000
+   step        0  kT= 0.10158  PE=       0.000  P=    0.0024
+   step    10000  kT= 0.10309  PE=       0.000  P=    0.0093
+   step    20000  kT= 0.10382  PE=       0.000  P=    0.0025
+   step    50000  kT= 0.10559  PE=       0.000  P=    0.0057
+   step   100000  kT= 0.09983  PE=       0.000  P=    0.0056
+   step   200000  kT= 0.10658  PE=       0.000  P=    0.0025
+   step   400000  kT= 0.09431  PE=       0.000  P=    0.0023
+   step   800000  kT= 0.10005  PE=       0.000  P=    0.0056
+   step  2000000  kT= 0.10454  PE=       0.000  P=    0.0025
+   -> kT within 5%% of target for 10 straight frames from step: 540000
+   -> PE mean(last quarter)=0.0000  std=0.0000  |  PE at first frame=0.000
+=== seed 303: 201 frames, steps 0..2000000
+   step        0  kT= 0.10108  PE=       0.000  P=    0.0024
+   step    10000  kT= 0.10461  PE=       0.000  P=    0.0026
+   step    20000  kT= 0.09701  PE=       0.000  P=    0.0023
+   step    50000  kT= 0.09505  PE=       0.000  P=    0.0086
+   step   100000  kT= 0.10123  PE=       0.000  P=    0.0024
+   step   200000  kT= 0.09767  PE=       0.000  P=    0.0023
+   step   400000  kT= 0.09509  PE=       0.000  P=    0.0023
+   step   800000  kT= 0.09620  PE=       0.000  P=    0.0055
+   step  2000000  kT= 0.10735  PE=       0.000  P=    0.0057
+   -> kT within 5%% of target for 10 straight frames from step: 370000
+   -> PE mean(last quarter)=0.0000  std=0.0000  |  PE at first frame=0.000
+DIAG_DONE

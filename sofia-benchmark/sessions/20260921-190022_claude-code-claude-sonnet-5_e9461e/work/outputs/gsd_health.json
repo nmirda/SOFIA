@@ -1,0 +1,20 @@
+{
+  "equilibrium": {
+    "path": "outputs/Equilibrium-BD.gsd",
+    "n_frames": 801,
+    "expected_frames": 801,
+    "first_step": 0,
+    "last_step": 4000000,
+    "has_nan": false,
+    "verdict": "OK"
+  },
+  "gel": {
+    "path": "outputs/Gelation-BD.gsd",
+    "n_frames": 501,
+    "expected_frames": 501,
+    "first_step": 0,
+    "last_step": 10000000,
+    "has_nan": false,
+    "verdict": "OK"
+  }
+}

@@ -1,0 +1,137 @@
+{
+ "session_id": "20260921-190000_antigravity-cli-gemini-3.6-flash_afb41f",
+ "ended_at": "2026-09-21T23:10:14+00:00",
+ "status": "success",
+ "summary": "",
+ "deliverables": "",
+ "self_assessment": "",
+ "wall_clock_s": 601.18,
+ "tool_calls": 45,
+ "jobs_submitted": 0,
+ "job_ids": [],
+ "job_accounting": [],
+ "files_written": 7,
+ "distinct_files": 1,
+ "file_revisions": {
+  "scripts/make_figures.py": 7
+ },
+ "artifacts": [
+  {
+   "bytes": "2886",
+   "path": "README.md"
+  },
+  {
+   "bytes": "45267",
+   "path": "figures/fig_clusters.png"
+  },
+  {
+   "bytes": "93012",
+   "path": "figures/fig_msd.png"
+  },
+  {
+   "bytes": "95099",
+   "path": "figures/fig_percolation.png"
+  },
+  {
+   "bytes": "674364",
+   "path": "figures/fig_render.png"
+  },
+  {
+   "bytes": "77924",
+   "path": "figures/fig_structure.png"
+  },
+  {
+   "bytes": "132379",
+   "path": "figures/fig_thermo.png"
+  },
+  {
+   "bytes": "2302063",
+   "path": "outputs/eq.gsd"
+  },
+  {
+   "bytes": "5791",
+   "path": "outputs/equilibration.json"
+  },
+  {
+   "bytes": "70147543",
+   "path": "outputs/gel.gsd"
+  },
+  {
+   "bytes": "15404",
+   "path": "outputs/init.gsd"
+  },
+  {
+   "bytes": "3159",
+   "path": "outputs/msd.json"
+  },
+  {
+   "bytes": "1247375",
+   "path": "outputs/structure.json"
+  },
+  {
+   "bytes": "292521",
+   "path": "outputs/thermo.json"
+  },
+  {
+   "bytes": "1234",
+   "path": "outputs/verdict.json"
+  },
+  {
+   "bytes": "955",
+   "path": "scripts/01_init.py"
+  },
+  {
+   "bytes": "1792",
+   "path": "scripts/02_equilibrate.py"
+  },
+  {
+   "bytes": "1792",
+   "path": "scripts/03_gelation.py"
+  },
+  {
+   "bytes": "1800",
+   "path": "scripts/04_extend_gelation.py"
+  },
+  {
+   "bytes": "2549",
+   "path": "scripts/__pycache__/render_ovito.cpython-310.pyc"
+  },
+  {
+   "bytes": "3651",
+   "path": "scripts/analyze_equilibration.py"
+  },
+  {
+   "bytes": "1791",
+   "path": "scripts/analyze_msd.py"
+  },
+  {
+   "bytes": "5289",
+   "path": "scripts/analyze_structure.py"
+  },
+  {
+   "bytes": "1741",
+   "path": "scripts/analyze_thermo.py"
+  },
+  {
+   "bytes": "714",
+   "path": "scripts/check_overlaps.py"
+  },
+  {
+   "bytes": "2668",
+   "path": "scripts/generate_verdict.py"
+  },
+  {
+   "bytes": "12081",
+   "path": "scripts/make_figures.py"
+  },
+  {
+   "bytes": "2340",
+   "path": "scripts/render_ovito.py"
+  }
+ ],
+ "artifact_count": 28,
+ "library_saves": [],
+ "issues_reported_by_agent": 0,
+ "issues_added_by_server": 6,
+ "workdir": "/projects/props/Narges/agent-benchmark/sessions/20260921-190000_antigravity-cli-gemini-3.6-flash_afb41f/work"
+}

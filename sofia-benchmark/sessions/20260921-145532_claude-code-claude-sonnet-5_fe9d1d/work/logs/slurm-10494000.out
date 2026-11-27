@@ -1,0 +1,39 @@
+[mcp] node=c0624 job=10494000 start=2026-09-21T15:46:40-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: /projects/props/Narges/software/postproc-venv/bin/python3 scripts/snapshot_qc.py
+{
+  "images_ok": true,
+  "per_view": {
+    "front": {
+      "occupied_fraction": 0.406864,
+      "empty_tiles": 0,
+      "blank": false,
+      "image_bytes": 1000000
+    },
+    "right": {
+      "occupied_fraction": 0.439952,
+      "empty_tiles": 0,
+      "blank": false,
+      "image_bytes": 1000000
+    },
+    "top": {
+      "occupied_fraction": 0.436316,
+      "empty_tiles": 0,
+      "blank": false,
+      "image_bytes": 1000000
+    },
+    "perspective": {
+      "occupied_fraction": 0.214184,
+      "empty_tiles": 28,
+      "blank": false,
+      "image_bytes": 1000000
+    }
+  },
+  "flags": [
+    "info: structural numbers show a single fully-connected cluster (largest_cluster_fraction=1.000, n_clusters=1) -- consistent with a dense, space-filling network in the render, not a bug"
+  ],
+  "cross_check_largest_cluster_fraction": 1.0,
+  "cross_check_n_clusters": 1
+}
+[mcp] exit=0 wall_s=1 end=2026-09-21T15:46:50-04:00

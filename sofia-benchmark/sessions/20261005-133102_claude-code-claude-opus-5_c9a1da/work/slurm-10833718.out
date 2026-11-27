@@ -1,0 +1,110 @@
+[mcp] node=c0620 job=10833718 start=2026-10-05T15:10:42-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: SKIP_TABLE=1 bash scripts/run_verdicts.sh 2>&1 | tail -60 && bash scripts/run_figures.sh
+               last eighth    0.500 of window      1.0   yes      420   0.974
+               last eighth    0.250 of window      1.0   yes      629   0.842
+               last eighth    0.125 of window      1.0   yes      734   0.655
+
+slope range over all variants: 0.533 to 0.974
+any variant <= 0.35: False
+
+the late-window slope stays above the 0.35 arrest threshold under every window and lag-range choice tried, so the negative result is a property of the state point and not of the protocol choices
+
+wrote outputs/runA-arrest-sensitivity.json
+
+################ run B verdict ################
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20261005-133102_claude-code-claude-opus-5_c9a1da/work/scripts/verdict.py", line 332, in <module>
+    main()
+  File "/projects/props/Narges/agent-benchmark/sessions/20261005-133102_claude-code-claude-opus-5_c9a1da/work/scripts/verdict.py", line 45, in main
+    G = json.load(open(a.gel))
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/runB-gel-analysis.json'
+
+################ run B slope trend ################
+=== late-window slope against run length ===
+  all six points     : d(slope)/d(decade) = -0.1159, intercept 1.6868
+                       reaches 0.35 at 10^11.53 = 3.39e+11 steps
+  excluding 1e7      : d(slope)/d(decade) = -0.1500, intercept 1.9429
+                       reaches 0.35 at 10^10.62 = 4.15e+10 steps
+  last five points   : mean 0.8185, s.d. 0.0145  <- flat within its own scatter
+
+=== how far the colloids actually move at the longest lag ===
+   gel steps   lag_max   MSD/R^2   rms/R   free MSD  free rms  slowdown
+-----------------------------------------------------------------------
+  10,000,000       620    0.3106   0.557       16.2      4.03        52
+  25,000,000      1560    0.3138   0.560       40.8      6.39       130
+  39,000,000      2430    0.2721   0.522       63.6      7.98       234
+
+wrote outputs/runB-arrest-trend.json
+
+################ run B protocol sensitivity ################
+=== sensitivity of the late-window slope to the protocol choices ===
+                    window            lag_max  decades   COM  origins   slope
+-----------------------------------------------------------------------------
+                 last half    0.500 of window      1.0   yes     1069   0.965
+                 last half    0.250 of window      1.0   yes     1603   0.863
+                 last half    0.125 of window      1.0   yes     1870   0.774
+   last quarter (the task)    0.500 of window      1.0   yes      535   0.885
+   last quarter (the task)    0.250 of window      1.0   yes      802   0.767
+   last quarter (the task)    0.125 of window      1.0   yes      935   0.665
+   last quarter (the task)    0.250 of window      1.0    NO      802   0.775
+   last quarter (the task)    0.250 of window      0.5   yes      802   0.866
+   last quarter (the task)    0.250 of window      2.0   yes      802   0.662
+               last eighth    0.500 of window      1.0   yes      268   0.632
+               last eighth    0.250 of window      1.0   yes      401   0.575
+               last eighth    0.125 of window      1.0   yes      468   0.541
+
+slope range over all variants: 0.541 to 0.965
+any variant <= 0.35: False
+
+the late-window slope stays above the 0.35 arrest threshold under every window and lag-range choice tried, so the negative result is a property of the state point and not of the protocol choices
+
+wrote outputs/runB-arrest-sensitivity.json
+DONE verdicts
+################ run A catalogue figures ################
+=== per-run catalogue figures, run A -> figures/runA ===
+  wrote figures/runA/fig_msd.png
+  wrote figures/runA/fig_temperature.png
+  wrote figures/runA/fig_energy.png
+  wrote figures/runA/fig_coordination.png
+  wrote figures/runA/fig_percolation.png
+  wrote figures/runA/fig_clusters.png
+  wrote figures/runA/fig_overlap.png
+  wrote figures/runA/fig_gofr.png
+  wrote figures/runA/fig_sofq.png
+  wrote figures/runA/fig_poresize.png
+=== combined task figures -> figures/runA ===
+  wrote figures/runA/fig_arrest.png
+run B: no analysis json, skipped
+################ combined task figures ################
+=== combined task figures -> figures ===
+  wrote figures/fig_arrest.png
+  wrote figures/fig_percolation.png
+  wrote figures/fig_density_profile.png
+DONE figures
+figures:
+total 355
+drwxrws---+ 2 <user> sjamali   4096 Oct  5 15:12 .
+drwxrws---+ 2 <user> sjamali   4096 Oct  5 15:10 ..
+-rw-rw----+ 1 <user> sjamali 215731 Oct  5 15:12 fig_arrest.png
+-rw-rw----+ 1 <user> sjamali  77400 Oct  5 15:12 fig_density_profile.png
+-rw-rw----+ 1 <user> sjamali  69061 Oct  5 15:12 fig_percolation.png
+drwxrws---+ 2 <user> sjamali   4096 Oct  5 15:12 runA
+
+figures/runA:
+total 1157
+drwxrws---+ 2 <user> sjamali   4096 Oct  5 15:12 .
+drwxrws---+ 2 <user> sjamali   4096 Oct  5 15:12 ..
+-rw-rw----+ 1 <user> sjamali 215731 Oct  5 15:12 fig_arrest.png
+-rw-rw----+ 1 <user> sjamali  51793 Oct  5 15:12 fig_clusters.png
+-rw-rw----+ 1 <user> sjamali  63193 Oct  5 15:12 fig_coordination.png
+-rw-rw----+ 1 <user> sjamali  78253 Oct  5 15:12 fig_energy.png
+-rw-rw----+ 1 <user> sjamali  77760 Oct  5 15:12 fig_gofr.png
+-rw-rw----+ 1 <user> sjamali 103682 Oct  5 15:12 fig_msd.png
+-rw-rw----+ 1 <user> sjamali 103895 Oct  5 15:12 fig_overlap.png
+-rw-rw----+ 1 <user> sjamali  84689 Oct  5 15:12 fig_percolation.png
+-rw-rw----+ 1 <user> sjamali 160175 Oct  5 15:12 fig_poresize.png
+-rw-rw----+ 1 <user> sjamali  97294 Oct  5 15:12 fig_sofq.png
+-rw-rw----+ 1 <user> sjamali 145494 Oct  5 15:12 fig_temperature.png
+[mcp] exit=2 wall_s=127 end=2026-10-05T15:12:59-04:00

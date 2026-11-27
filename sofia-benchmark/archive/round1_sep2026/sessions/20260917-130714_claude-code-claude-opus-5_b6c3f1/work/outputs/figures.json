@@ -1,0 +1,23 @@
+{
+  "analysis": "figures",
+  "figure_paths": [
+    "figures/fig_msd.png",
+    "figures/fig_thermo.png",
+    "figures/fig_structure.png",
+    "figures/fig_clusters.png",
+    "figures/fig_render.png"
+  ],
+  "produced_here": [
+    "figures/fig_msd.png",
+    "figures/fig_thermo.png",
+    "figures/fig_structure.png",
+    "figures/fig_clusters.png"
+  ],
+  "produced_by_an_render": [
+    "figures/fig_render.png"
+  ],
+  "style": {
+    "gel": "blue solid",
+    "equilibrium": "orange dashed"
+  }
+}

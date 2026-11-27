@@ -1,0 +1,78 @@
+###### attempt 1: compile both sources in one f2py call
+   attempt 1 failed
+    self.run_meson(self.build_dir)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/_backends/_meson.py", line 187, in run_meson
+    self._run_subprocess_command(compile_command, build_dir)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/_backends/_meson.py", line 181, in _run_subprocess_command
+    subprocess.run(command, cwd=cwd, check=True)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['meson', 'compile', '-C', 'bbdir']' returned non-zero exit status 1.
+###### attempt 2: static library
+   import OK
+BUILD OK: fortranmod.cpython-310-x86_64-linux-gnu.so
+
+############################## refA
+Data extracted from GSD file
+Calculating Z-distribution data for 193 times...
+...Coordination number calculated for all colloids in 193 frames
+Calculating the average coordination number for 193 frames...
+...Average coordination number calculated for 193 frames
+ERROR: the GSD file's recording timestep is too large for accurate MSD calculations.
+
+To create data that you can use to accurately calculate the MSD, you should set the period/trigger to a small enough value that a particle will not passively move a distance equal to 1/2 the shortest box length in between frames.
+
+Rerun the simulation with a smaller trigger/period before calculating MSD.
+g(r) calculation complete
+PCF data collection complete, summed for 1 frames
+S(q), and associated g(r), calculations complete
+Calculating number density fluctuation for selected bin-sizes...
+...number density fluctuation calculated for bin dimensions 10x10y10z
+Number density fluctuation calculated for all frames and all bin sizes
+Pore size distribution calculated for 10000 probe points in each of 1 frames
+  --- data:
+total 3250
+-rw-rw----+ 1 <user> users  500578 Sep 28 15:43 gofr_sq.csv
+-rw-rw----+ 1 <user> users    3805 Sep 28 15:43 gofr.txt
+-rw-rw----+ 1 <user> users   33315 Sep 28 15:43 gsd-properties.txt
+-rw-rw----+ 1 <user> users    5704 Sep 28 15:43 ndfluc.txt
+-rw-rw----+ 1 <user> users   25640 Sep 28 15:43 PCF_counts_XY.csv
+-rw-rw----+ 1 <user> users   25640 Sep 28 15:43 PCF_counts_XZ.csv
+-rw-rw----+ 1 <user> users   25642 Sep 28 15:43 PCF_counts_YZ.csv
+-rw-rw----+ 1 <user> users 1596748 Sep 28 15:44 poresize.csv
+-rw-rw----+ 1 <user> users   21419 Sep 28 15:43 sofq.csv
+-rw-rw----+ 1 <user> users    1790 Sep 28 15:43 Zavg.csv
+-rw-rw----+ 1 <user> users 1083759 Sep 28 15:43 Z-counts.csv
+
+############################## refB
+Data extracted from GSD file
+Calculating Z-distribution data for 193 times...
+...Coordination number calculated for all colloids in 193 frames
+Calculating the average coordination number for 193 frames...
+...Average coordination number calculated for 193 frames
+ERROR: the GSD file's recording timestep is too large for accurate MSD calculations.
+
+To create data that you can use to accurately calculate the MSD, you should set the period/trigger to a small enough value that a particle will not passively move a distance equal to 1/2 the shortest box length in between frames.
+
+Rerun the simulation with a smaller trigger/period before calculating MSD.
+g(r) calculation complete
+PCF data collection complete, summed for 1 frames
+S(q), and associated g(r), calculations complete
+Calculating number density fluctuation for selected bin-sizes...
+...number density fluctuation calculated for bin dimensions 10x10y10z
+Number density fluctuation calculated for all frames and all bin sizes
+Pore size distribution calculated for 10000 probe points in each of 1 frames
+  --- data:
+total 3249
+-rw-rw----+ 1 <user> users  500577 Sep 28 15:44 gofr_sq.csv
+-rw-rw----+ 1 <user> users    3805 Sep 28 15:44 gofr.txt
+-rw-rw----+ 1 <user> users   33460 Sep 28 15:44 gsd-properties.txt
+-rw-rw----+ 1 <user> users    5704 Sep 28 15:44 ndfluc.txt
+-rw-rw----+ 1 <user> users   25638 Sep 28 15:44 PCF_counts_XY.csv
+-rw-rw----+ 1 <user> users   25638 Sep 28 15:44 PCF_counts_XZ.csv
+-rw-rw----+ 1 <user> users   25640 Sep 28 15:44 PCF_counts_YZ.csv
+-rw-rw----+ 1 <user> users 1597171 Sep 28 15:45 poresize.csv
+-rw-rw----+ 1 <user> users   21414 Sep 28 15:44 sofq.csv
+-rw-rw----+ 1 <user> users    1795 Sep 28 15:44 Zavg.csv
+-rw-rw----+ 1 <user> users 1082494 Sep 28 15:44 Z-counts.csv
+ANALYSIS DONE

@@ -1,0 +1,8 @@
+[mcp] node=c0621 job=10671199 start=2026-09-28T18:42:02-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/test_ospray.sh
+cut=none transparency=0.70  md5=53697795f18f0078e0b718d8c66d5e12
+cut=halfspace transparency=0.70  md5=cf60eb96fe88852c984ae211d170e483
+cut=none transparency=0.90  md5=b82d826b37becc2a77f7cc9da23ae2e3
+cut=halfspace transparency=0.90  md5=22ae4f93f9a54f3b20808fc76fba3199

@@ -1,0 +1,53 @@
+[mcp] node=d1007 job=10830967 start=2026-10-05T13:42:33-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/sim_gel.py --input outputs/RunB-Equilibrium.gsd --frame -1 --reset-timestep --out outputs/RunB-Gelation-part01.gsd --live-csv outputs/runB-live-part01.csv --steps 50000000 --period 10000 --live-every 10 --flush-every 10 --seed 101 --device gpu
+=== BD gelation (attraction ON), fixed-length chunk ===
+input            : outputs/RunB-Equilibrium.gsd (frame -1)
+output           : outputs/RunB-Gelation-part01.gsd
+live csv         : outputs/runB-live-part01.csv
+steps this chunk : 50000000, write period 10000
+live-every       : 10 written frames
+kT               : 0.1
+D0               : 2.0 (20.0 kT)
+kappa (alpha)    : 30.0
+dt               : 0.001
+r0 = 2R          : 2.0
+r_cut total      : 3.0
+f_contact        : 100.0
+peak Morse force : 30.0 (vs f_contact 100.0)
+bond cutoff      : 2.1 (contact gap)
+seed             : 101
+
+gelation clock starts at timestep 0
+step          0  dirs=0  xyz=000  lccf=0.001  nclust= 2756  Z=0.163  rmin=2.000  slabmin/mean=0.92/0.92/0.83  empty=000  kT=nan  PE=nan  tps=0
+step   10000000  dirs=3  xyz=111  lccf=0.952  nclust=    7  Z=6.015  rmin=1.982  slabmin/mean=0.66/0.75/0.56  empty=000  kT=0.1024  PE=-16873.25  tps=9390
+step   20000000  dirs=3  xyz=111  lccf=0.980  nclust=    4  Z=6.083  rmin=1.984  slabmin/mean=0.77/0.75/0.59  empty=000  kT=0.1000  PE=-17039.98  tps=9328
+step   30000000  dirs=3  xyz=111  lccf=0.986  nclust=    2  Z=6.118  rmin=1.981  slabmin/mean=0.69/0.78/0.65  empty=000  kT=0.1004  PE=-17143.22  tps=9547
+step   40000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.147  rmin=1.982  slabmin/mean=0.73/0.74/0.71  empty=000  kT=0.0999  PE=-17224.50  tps=9362
+step   50000000  dirs=3  xyz=111  lccf=1.000  nclust=    1  Z=6.156  rmin=1.981  slabmin/mean=0.71/0.72/0.67  empty=000  kT=0.0969  PE=-17251.58  tps=9369
+
+=== gelation chunk summary ===
+                      status : completed
+                  start_step : 0
+                  final_step : 50000000
+        gel_steps_this_chunk : 50000000
+             steps_requested : 50000000
+            diverged_at_step : None
+               diverged_what : None
+                         tps : 9369.287662428313
+                      period : 10000
+                  live_every : 10
+                          dt : 0.001
+                       D0_kT : 20.0
+                          kT : 0.1
+                       kappa : 30.0
+                   f_contact : 100.0
+                 bond_cutoff : 2.1
+                       box_L : [50.08833694458008, 50.08833694458008, 50.08833694458008]
+                           N : 3000
+                        seed : 101
+                         gsd : outputs/RunB-Gelation-part01.gsd
+                    live_csv : outputs/runB-live-part01.csv
+wrote outputs/RunB-Gelation-part01.gsd and outputs/RunB-Gelation-part01-runinfo.json
+[mcp] exit=0 wall_s=6197 end=2026-10-05T15:26:19-04:00

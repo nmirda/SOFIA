@@ -1,0 +1,29 @@
+{
+  "out": "outputs/init-DPD.gsd",
+  "seed": 42,
+  "box_L": 27.564674676045307,
+  "box_L_in_colloid_diameters": 13.782337338022653,
+  "V_total": 20943.951023931953,
+  "N_colloid": 500,
+  "N_solvent": 56548,
+  "N_total": 57048,
+  "phi_colloid": 0.1,
+  "rho_requested": 3.0,
+  "rho_in_free_volume": 2.9999645739868326,
+  "rho_overall": 2.6999681165881495,
+  "R_colloid": 1.0,
+  "R_solvent": 0.5,
+  "m_colloid": 12.566370614359172,
+  "m_solvent": 1.0,
+  "types": [
+    "A",
+    "B"
+  ],
+  "typeid_meaning": {
+    "0": "A = solvent",
+    "1": "B = colloid"
+  },
+  "colloid_overlapping_pairs_at_t0": 202,
+  "deepest_colloid_interpenetration_at_t0": 1.5219039941727073,
+  "min_solvent_colloid_centre_distance": 1.000018337602759
+}

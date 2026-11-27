@@ -1,0 +1,7 @@
+[mcp] node=d1027 job=10493079 start=2026-09-21T15:02:00-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/02_equilibrate.py --N 500 --steps 500000 --period 5000
+Starting equilibration for 500000 steps with D0=0.0...
+Equilibration complete.
+[mcp] exit=0 wall_s=36 end=2026-09-21T15:03:03-04:00

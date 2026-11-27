@@ -1,0 +1,7 @@
+[mcp] node=d1002 job=10493963 start=2026-09-21T15:44:38-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/04_extend_gelation.py --steps 10000000 --period 10000
+Extending gelation run for 10000000 additional steps starting from step 20500000...
+Extended gelation run completed.
+[mcp] exit=0 wall_s=715 end=2026-09-21T15:56:42-04:00

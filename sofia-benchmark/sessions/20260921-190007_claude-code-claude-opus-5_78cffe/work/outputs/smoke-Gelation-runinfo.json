@@ -1,0 +1,27 @@
+{
+  "status": "max_steps_reached",
+  "start_step": 0,
+  "final_step": 50000,
+  "gel_steps_run": 50000,
+  "max_steps_allowed": 50000,
+  "sustained_3d_start_step": null,
+  "consecutive_3d_frames_at_stop": 0,
+  "sustain_required": 10,
+  "diverged_at_step": null,
+  "diverged_what": null,
+  "tps": 15443.824632282536,
+  "period": 10000,
+  "dt": 0.001,
+  "D0_kT": 20.0,
+  "kT": 0.1,
+  "kappa": 30.0,
+  "f_contact": 100.0,
+  "bond_cutoff": 2.1,
+  "box_L": [
+    27.564674377441406,
+    27.564674377441406,
+    27.564674377441406
+  ],
+  "gsd": "outputs/smoke-Gelation.gsd",
+  "live_csv": "outputs/smoke-live.csv"
+}

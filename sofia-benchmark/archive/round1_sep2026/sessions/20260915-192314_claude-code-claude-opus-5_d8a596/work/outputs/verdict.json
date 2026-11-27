@@ -1,0 +1,71 @@
+{
+ "label": "bd-gel-phi010",
+ "verdict": "gelled",
+ "arrest_criterion_used": "(b) D reduced 10.9x vs the equilibrium run (>= 10x required), with potential energy settled and largest-cluster fraction no longer changing; the late slope is 0.930, above the 0.35 threshold, which is expected for a gel that is still coarsening",
+ "arrest_tests": {
+  "a_slope<=0.35": false,
+  "b_D_reduction>=10x_with_settled_energy_and_structure": true
+ },
+ "recommended_next_step": "nothing further is required for the verdict. To strengthen the percolation claim against finite size, repeat at N = 4000-10000 (the box here is only ~14 diameters across) and confirm the largest-cluster fraction and D reduction are unchanged.",
+ "evidence": {
+  "file_health": "healthy",
+  "frames": 501,
+  "expected_frames": 501,
+  "has_nan": false,
+  "kT_requested_vs_measured": [
+   0.1,
+   0.099836
+  ],
+  "kT_drift_vs_target": 0.0016,
+  "pressure_mean": 0.001397,
+  "tps": 14715.502095,
+  "potential_energy_first_last": [
+   -47.04034,
+   -2789.659506
+  ],
+  "potential_energy_trend": "settled",
+  "energy_settled": true,
+  "largest_cluster_fraction": 0.968,
+  "largest_cluster_size": 484,
+  "n_clusters": 2,
+  "mean_coordination": 5.96,
+  "percolates_xyz": [
+   true,
+   true,
+   true
+  ],
+  "percolation_test": "winding against own periodic image",
+  "bond_cutoff": 2.1,
+  "box_L": 27.5647,
+  "box_L_in_diameters": 13.78,
+  "finite_size_caveat": "the box is only 13.78 particle diameters across; a percolation test at this size is not free of finite-size effects",
+  "n_overlapping_pairs": 0,
+  "max_interpenetration": 0.0131,
+  "msd_loglog_slope_late": 0.9299,
+  "msd_regime": "diffusive",
+  "D_fitted_or_null": 0.00039625925422895016,
+  "D_eff_chord": 0.0004146495098710062,
+  "D_ratio_vs_equilibrium": 0.09149,
+  "D_reduction_factor_vs_equilibrium": 10.931,
+  "structure_still_evolving": false
+ },
+ "negative_control_equilibration": {
+  "largest_cluster_fraction": 0.006,
+  "percolates_any": false,
+  "percolates_xyz": [
+   false,
+   false,
+   false
+  ],
+  "n_clusters": 448,
+  "mean_coordination": 0.208,
+  "n_overlapping_pairs": 0,
+  "valid_negative_control": true,
+  "msd_regime": "diffusive",
+  "msd_loglog_slope_late": 1.0096,
+  "D_fitted": 0.0045604969831057615,
+  "D_eff_chord": 0.004532407842530081,
+  "kT_measured": 0.099844,
+  "potential_energy_last": 0.0
+ }
+}

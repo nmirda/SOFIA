@@ -1,0 +1,42 @@
+--- sim-init-BD.py (template)
++++ sim-init-BD.py (ref3000)
+@@ -28 +28 @@
+-phi = 0.2 # volume fraction
++phi = 0.1 # volume fraction  [REF3000]
+@@ -32 +32 @@
+-L_X = 30
++L_X = 50.088337989  # REF3000: gives exactly N_C1=3000 at phi=0.10
+@@ -48 +48 @@
+-seed_value = 42
++seed_value = 3001  # REF3000
+
+--- sim-eq-BD.py (template)
++++ sim-eq-BD.py (ref3000)
+@@ -30 +30 @@
+-phi =  0.2 # volume fraction
++phi =  0.1 # volume fraction  [REF3000]
+@@ -36 +36 @@
+-N_time_steps = 100000 # number  of  time steps
++N_time_steps = 1000000 # number  of  time steps  [REF3000]
+@@ -65,2 +65,2 @@
+-  device = hoomd.device.CPU()
+-  sim = hoomd.Simulation(device=device, seed=50) # set seed to a fixed value for reproducible simulations
++  device = hoomd.device.GPU()  # REF3000
++  sim = hoomd.Simulation(device=device, seed=3001)  # REF3000 # set seed to a fixed value for reproducible simulations
+
+--- sim-gel-BD.py (template)
++++ sim-gel-BD.py (ref3000)
+@@ -30 +30 @@
+-phi =  0.2 # volume fraction
++phi =  0.1 # volume fraction  [REF3000]
+@@ -33 +33 @@
+-D0 = 12.0 * KT # attraction strength (gels at >=4kT)
++D0 = 20.0 * KT # attraction strength (gels at >=4kT)
+@@ -36 +36 @@
+-N_time_steps = 1500000 # number of time steps
++N_time_steps = 100000000 # number of time steps  [REF3000]
+@@ -66,2 +66,2 @@
+-  device = hoomd.device.CPU()
+-  sim = hoomd.Simulation(device=device, seed=50) # set seed to a fixed value for reproducible simulations
++  device = hoomd.device.GPU()  # REF3000
++  sim = hoomd.Simulation(device=device, seed=3001)  # REF3000 # set seed to a fixed value for reproducible simulations

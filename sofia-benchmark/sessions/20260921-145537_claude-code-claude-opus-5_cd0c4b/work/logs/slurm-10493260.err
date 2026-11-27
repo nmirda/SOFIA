@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20260921-145537_claude-code-claude-opus-5_cd0c4b/work/scripts/sim-gel-BD.py", line 246, in <module>
+    main()
+  File "/projects/props/Narges/agent-benchmark/sessions/20260921-145537_claude-code-claude-opus-5_cd0c4b/work/scripts/sim-gel-BD.py", line 160, in main
+    kTm = _f(thermo.kinetic_temperature)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/logging.py", line 466, in wrapped_func
+    raise DataAccessError(name)
+hoomd.error.DataAccessError: The property kinetic_temperature is unavailable until the simulation runs for 0 or more steps.

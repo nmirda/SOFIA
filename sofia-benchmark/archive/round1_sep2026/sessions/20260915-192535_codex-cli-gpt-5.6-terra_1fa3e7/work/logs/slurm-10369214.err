@@ -1,0 +1,2 @@
+/projects/props/Narges/agent-benchmark/sessions/20260915-192535_codex-cli-gpt-5.6-terra_1fa3e7/work/analyze_bd_gel.py:92: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  if q=="kinetic_temperature":ax.axhline(KT,color="k",lw=.8);ax.legend()

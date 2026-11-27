@@ -1,0 +1,11 @@
+{
+  "images_ok": true,
+  "occupied_fraction": {
+    "front": 0.4951,
+    "right": 0.5136,
+    "top": 0.468,
+    "perspective": 0.2145
+  },
+  "empty_tiles": [],
+  "flags": []
+}

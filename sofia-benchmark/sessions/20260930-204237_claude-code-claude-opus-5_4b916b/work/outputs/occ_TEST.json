@@ -1,0 +1,260 @@
+{
+  "label": "TEST",
+  "title": "TEST",
+  "gsd": "/projects/props/Narges/agent-benchmark/reference-dpd/refA/3-gelation/Gelation-DPD.gsd",
+  "frame": 192,
+  "n_frames": 193,
+  "timestep": 2920000,
+  "box_L": 27.564674377441406,
+  "box_volume": 20943.950343284105,
+  "n_colloid": 500,
+  "n_solvent": 56548,
+  "R_colloid": 1.0,
+  "solvent_radius_used": 0.5,
+  "phi_target": 0.1,
+  "phi_from_radii": 0.1000000032498542,
+  "naive_sum_of_solvent_volumes_over_box": 1.4137000459431888,
+  "grid_sweep": [
+    {
+      "n": 32,
+      "grid_spacing": 0.861396074295044,
+      "solvent_radius": 0.5,
+      "frac_colloid": 0.1011962890625,
+      "frac_solvent_filled": 0.833038330078125,
+      "frac_neither": 0.065765380859375,
+      "sum_fractions": 1.0,
+      "cells": 32768,
+      "frac_neither_of_noncolloid": 0.07316990357191362,
+      "frac_of_apparent_hole_that_is_colloid": 0.6061049168342167,
+      "boolean_poisson_void_prediction": 0.20744925955572488
+    },
+    {
+      "n": 48,
+      "grid_spacing": 0.5742640495300293,
+      "solvent_radius": 0.5,
+      "frac_colloid": 0.10013382523148148,
+      "frac_solvent_filled": 0.8359827112268519,
+      "frac_neither": 0.06388346354166667,
+      "sum_fractions": 1.0,
+      "cells": 110592,
+      "frac_neither_of_noncolloid": 0.0709921823187765,
+      "frac_of_apparent_hole_that_is_colloid": 0.6105077457412206,
+      "boolean_poisson_void_prediction": 0.2078348656169464
+    }
+  ],
+  "radius_sweep": [
+    {
+      "n": 48,
+      "grid_spacing": 0.5742640495300293,
+      "solvent_radius": 0.4,
+      "frac_colloid": 0.10013382523148148,
+      "frac_solvent_filled": 0.5931170428240741,
+      "frac_neither": 0.3067491319444444,
+      "sum_fractions": 1.0,
+      "cells": 110592,
+      "frac_neither_of_noncolloid": 0.3408830563315179,
+      "frac_of_apparent_hole_that_is_colloid": 0.24609982665896263,
+      "boolean_poisson_void_prediction": 0.44737511532716934
+    },
+    {
+      "n": 48,
+      "grid_spacing": 0.5742640495300293,
+      "solvent_radius": 0.5,
+      "frac_colloid": 0.10013382523148148,
+      "frac_solvent_filled": 0.8359827112268519,
+      "frac_neither": 0.06388346354166667,
+      "sum_fractions": 1.0,
+      "cells": 110592,
+      "frac_neither_of_noncolloid": 0.0709921823187765,
+      "frac_of_apparent_hole_that_is_colloid": 0.6105077457412206,
+      "boolean_poisson_void_prediction": 0.2078348656169464
+    },
+    {
+      "n": 48,
+      "grid_spacing": 0.5742640495300293,
+      "solvent_radius": 0.6,
+      "frac_colloid": 0.10013382523148148,
+      "frac_solvent_filled": 0.8965205439814815,
+      "frac_neither": 0.003345630787037037,
+      "sum_fractions": 1.0,
+      "cells": 110592,
+      "frac_neither_of_noncolloid": 0.0037179203762133487,
+      "frac_of_apparent_hole_that_is_colloid": 0.9676686473261098,
+      "boolean_poisson_void_prediction": 0.06622430417453483
+    }
+  ],
+  "radius_sweep_check": [
+    {
+      "n": 32,
+      "grid_spacing": 0.861396074295044,
+      "solvent_radius": 0.4,
+      "frac_colloid": 0.1011962890625,
+      "frac_solvent_filled": 0.59423828125,
+      "frac_neither": 0.3045654296875,
+      "sum_fractions": 1.0,
+      "cells": 32768,
+      "frac_neither_of_noncolloid": 0.3388564443840826,
+      "frac_of_apparent_hole_that_is_colloid": 0.24939831528279183,
+      "boolean_poisson_void_prediction": 0.4469499439938815
+    },
+    {
+      "n": 32,
+      "grid_spacing": 0.861396074295044,
+      "solvent_radius": 0.5,
+      "frac_colloid": 0.1011962890625,
+      "frac_solvent_filled": 0.833038330078125,
+      "frac_neither": 0.065765380859375,
+      "sum_fractions": 1.0,
+      "cells": 32768,
+      "frac_neither_of_noncolloid": 0.07316990357191362,
+      "frac_of_apparent_hole_that_is_colloid": 0.6061049168342167,
+      "boolean_poisson_void_prediction": 0.20744925955572488
+    },
+    {
+      "n": 32,
+      "grid_spacing": 0.861396074295044,
+      "solvent_radius": 0.6,
+      "frac_colloid": 0.1011962890625,
+      "frac_solvent_filled": 0.895355224609375,
+      "frac_neither": 0.003448486328125,
+      "sum_fractions": 1.0,
+      "cells": 32768,
+      "frac_neither_of_noncolloid": 0.00383675132418851,
+      "frac_of_apparent_hole_that_is_colloid": 0.9670457859434237,
+      "boolean_poisson_void_prediction": 0.06601212969724178
+    }
+  ],
+  "slice": {
+    "slice_axis": 2,
+    "slice_index": 24,
+    "slice_coord": 0.28713202476501465,
+    "grid_spacing": 0.5742640495300293,
+    "neither_clusters": {
+      "n_clusters": 5629,
+      "largest_cells": 9,
+      "largest_volume": 1.7044230422594486,
+      "largest_frac_of_box": 8.138020833333333e-05,
+      "largest_equiv_radius": 0.7410194304080795,
+      "largest_share_of_phase": 0.0012738853503184713,
+      "median_cluster_cells": 1.0
+    },
+    "apparent_hole_clusters": {
+      "n_clusters": 5021,
+      "largest_cells": 11806,
+      "largest_volume": 2235.824270768339,
+      "largest_frac_of_box": 0.10675274884259259,
+      "largest_equiv_radius": 8.11178352456433,
+      "largest_share_of_phase": 0.6508627818512597,
+      "median_cluster_cells": 1.0
+    },
+    "colloid_clusters": {
+      "n_clusters": 1,
+      "largest_cells": 11074,
+      "largest_volume": 2097.197863331237,
+      "largest_frac_of_box": 0.10013382523148147,
+      "largest_equiv_radius": 7.94054416748987,
+      "largest_share_of_phase": 1.0,
+      "median_cluster_cells": 11074.0
+    }
+  },
+  "neither_clusters": {
+    "n_clusters": 5629,
+    "largest_cells": 9,
+    "largest_volume": 1.7044230422594486,
+    "largest_frac_of_box": 8.138020833333333e-05,
+    "largest_equiv_radius": 0.7410194304080795,
+    "largest_share_of_phase": 0.0012738853503184713,
+    "median_cluster_cells": 1.0
+  },
+  "apparent_hole_clusters": {
+    "n_clusters": 5021,
+    "largest_cells": 11806,
+    "largest_volume": 2235.824270768339,
+    "largest_frac_of_box": 0.10675274884259259,
+    "largest_equiv_radius": 8.11178352456433,
+    "largest_share_of_phase": 0.6508627818512597,
+    "median_cluster_cells": 1.0
+  },
+  "colloid_clusters": {
+    "n_clusters": 1,
+    "largest_cells": 11074,
+    "largest_volume": 2097.197863331237,
+    "largest_frac_of_box": 0.10013382523148147,
+    "largest_equiv_radius": 7.94054416748987,
+    "largest_share_of_phase": 1.0,
+    "median_cluster_cells": 11074.0
+  },
+  "production": {
+    "n": 48,
+    "grid_spacing": 0.5742640495300293,
+    "solvent_radius": 0.5,
+    "frac_colloid": 0.10013382523148148,
+    "frac_solvent_filled": 0.8359827112268519,
+    "frac_neither": 0.06388346354166667,
+    "sum_fractions": 1.0,
+    "cells": 110592,
+    "frac_neither_of_noncolloid": 0.0709921823187765,
+    "frac_of_apparent_hole_that_is_colloid": 0.6105077457412206,
+    "boolean_poisson_void_prediction": 0.2078348656169464
+  },
+  "convergence": {
+    "grid_spacings": [
+      0.5742640495300293,
+      0.861396074295044
+    ],
+    "frac_colloid": [
+      0.10013382523148148,
+      0.1011962890625
+    ],
+    "frac_solvent_filled": [
+      0.8359827112268519,
+      0.833038330078125
+    ],
+    "frac_neither": [
+      0.06388346354166667,
+      0.065765380859375
+    ],
+    "delta_frac_neither_two_finest": 0.0018819173177083287,
+    "delta_frac_colloid_two_finest": 0.0010624638310185175,
+    "delta_frac_solvent_two_finest": 0.00294438114872686,
+    "rel_delta_frac_neither_two_finest": 0.029458598726114574,
+    "extrapolated_h0_frac_colloid": 0.09800889756944439,
+    "extrapolated_h0_frac_solvent_filled": 0.8418714735243049,
+    "extrapolated_h0_frac_neither": 0.06011962890624999
+  },
+  "sensitivity_to_solvent_radius": {
+    "reference_radius": 0.5,
+    "radii": [
+      0.4,
+      0.5,
+      0.6
+    ],
+    "frac_neither": [
+      0.3067491319444444,
+      0.06388346354166667,
+      0.003345630787037037
+    ],
+    "at_0p8x": 0.3067491319444444,
+    "at_1p0x": 0.06388346354166667,
+    "at_1p2x": 0.003345630787037037,
+    "ratio_1p2x_over_1p0x": 0.052370842179759375,
+    "ratio_0p8x_over_1p0x": 4.801698513800424
+  },
+  "frac_colloid_vs_phi": {
+    "frac_colloid": 0.10013382523148148,
+    "phi_from_radii": 0.1000000032498542,
+    "phi_target": 0.1,
+    "abs_error_vs_phi_from_radii": 0.00013382198162728565,
+    "rel_error_vs_phi_from_radii": 0.001338219772782665,
+    "abs_error_vs_phi_target": 0.00013382523148147696,
+    "note": "frac_colloid < phi means colloids overlap; the grid measures the UNION of the spheres, phi sums them."
+  },
+  "sum_is_one": {
+    "values": [
+      1.0,
+      1.0
+    ],
+    "max_abs_deviation": 0.0
+  },
+  "elapsed_s": 2.424309492111206
+}

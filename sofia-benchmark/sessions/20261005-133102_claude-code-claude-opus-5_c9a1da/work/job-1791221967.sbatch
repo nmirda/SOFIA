@@ -1,0 +1,24 @@
+#!/bin/bash
+#SBATCH -J runA-baseline
+#SBATCH --partition=gpu
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --gres=gpu:v100-sxm2:1
+#SBATCH -t 4:00:00
+#SBATCH -o slurm-%j.out
+#SBATCH -e slurm-%j.err
+
+
+echo "[mcp] node=$(hostname) job=$SLURM_JOB_ID start=$(date -Is)"
+nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null || echo "[mcp] no gpu"
+source /projects/props/Narges/software/hoomd_mod_env.sh
+python -c "import hoomd; print('[mcp] hoomd', hoomd.version.version, 'gpu', hoomd.version.gpu_enabled)"
+cd /projects/props/Narges/agent-benchmark/sessions/20261005-133102_claude-code-claude-opus-5_c9a1da/work
+
+echo "[mcp] command: python scripts/sim_eq.py --input outputs/RefEquilibrium-BD.gsd --frame -1 --stage baseline --out outputs/RunA-EqBaseline.gsd --steps 50000000 --period 10000 --reset-timestep --seed 51 --device gpu"
+start=$(date +%s)
+python scripts/sim_eq.py --input outputs/RefEquilibrium-BD.gsd --frame -1 --stage baseline --out outputs/RunA-EqBaseline.gsd --steps 50000000 --period 10000 --reset-timestep --seed 51 --device gpu
+rc=$?
+echo "[mcp] exit=$rc wall_s=$(( $(date +%s) - start )) end=$(date -Is)"
+exit $rc

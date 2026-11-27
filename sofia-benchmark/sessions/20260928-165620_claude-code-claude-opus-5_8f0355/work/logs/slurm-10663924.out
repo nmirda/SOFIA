@@ -1,0 +1,71 @@
+[mcp] node=d1002 job=10663924 start=2026-09-28T15:45:25-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/sim-gel-BD.py --input outputs/Equilibrated-frame.gsd --out outputs/Gelation-BD-part00.gsd --live-csv outputs/gel-live-part00.csv --steps 100000000 --period 10000 --flush-every 10 --kT 0.1 --D0_kT 20 --kappa 30 --dt 1e-3 --R 1.0 --r_c 1.0 --f_contact 100 --bond-gap 0.1 --reset-timestep --device gpu
+=== BD gelation (attraction ON), fixed-length chunk ===
+input            : outputs/Equilibrated-frame.gsd (frame -1)
+output           : outputs/Gelation-BD-part00.gsd
+live csv         : outputs/gel-live-part00.csv
+steps this chunk : 100000000, write period 10000
+kT               : 0.1
+D0               : 2.0 (20.0 kT)
+kappa (alpha)    : 30.0
+dt               : 0.001
+r0 = 2R          : 2.0
+r_cut total      : 3.0
+f_contact        : 100.0
+peak Morse force : 30.0 (vs f_contact 100.0)
+bond cutoff      : 2.1 (contact gap)
+
+gelation clock starts at timestep 0
+step          0  dirs=0  xyz=000  lccf=0.008  nclust= 456  Z=0.176  rmin=2.005  kT=nan  PE=nan  tps=0
+step    1000000  dirs=1  xyz=100  lccf=0.904  nclust=  10  Z=5.200  rmin=1.980  kT=0.0989  PE=-2429.83  tps=12798
+step    2000000  dirs=1  xyz=100  lccf=0.934  nclust=   6  Z=5.620  rmin=1.982  kT=0.0973  PE=-2635.19  tps=12609
+step    3000000  dirs=1  xyz=100  lccf=0.962  nclust=   4  Z=5.796  rmin=1.980  kT=0.1014  PE=-2703.45  tps=12296
+step    4000000  dirs=1  xyz=100  lccf=0.982  nclust=   2  Z=5.928  rmin=1.985  kT=0.0983  PE=-2770.05  tps=12366
+step    5000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=5.976  rmin=1.986  kT=0.1020  PE=-2795.20  tps=12202
+step    6000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.008  rmin=1.984  kT=0.0967  PE=-2800.57  tps=12198
+step    7000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.028  rmin=1.982  kT=0.0991  PE=-2818.08  tps=12085
+step    8000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.036  rmin=1.987  kT=0.1012  PE=-2828.31  tps=12381
+step    9000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.052  rmin=1.979  kT=0.1016  PE=-2822.86  tps=12462
+step   10000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.064  rmin=1.986  kT=0.1015  PE=-2838.61  tps=12307
+step   11000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.084  rmin=1.985  kT=0.0958  PE=-2847.55  tps=12412
+step   12000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.088  rmin=1.988  kT=0.0996  PE=-2839.55  tps=12421
+step   13000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.088  rmin=1.983  kT=0.1042  PE=-2843.52  tps=12447
+step   14000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.092  rmin=1.983  kT=0.1010  PE=-2844.92  tps=12413
+step   15000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.092  rmin=1.984  kT=0.0967  PE=-2841.20  tps=12373
+step   16000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.092  rmin=1.986  kT=0.1022  PE=-2845.75  tps=12401
+step   17000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.096  rmin=1.987  kT=0.1016  PE=-2854.01  tps=12335
+step   18000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.096  rmin=1.986  kT=0.1004  PE=-2845.02  tps=12345
+step   19000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.096  rmin=1.979  kT=0.1003  PE=-2834.45  tps=12356
+step   20000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.104  rmin=1.983  kT=0.1004  PE=-2836.64  tps=12312
+step   21000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.096  rmin=1.986  kT=0.1014  PE=-2839.94  tps=12339
+step   22000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.100  rmin=1.985  kT=0.1063  PE=-2839.55  tps=12416
+step   23000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.096  rmin=1.987  kT=0.1048  PE=-2852.27  tps=12297
+step   24000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.096  rmin=1.987  kT=0.1022  PE=-2855.85  tps=12700
+step   25000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.096  rmin=1.983  kT=0.0946  PE=-2844.01  tps=12321
+step   26000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.096  rmin=1.985  kT=0.0976  PE=-2839.93  tps=12478
+step   27000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.108  rmin=1.982  kT=0.0990  PE=-2839.45  tps=12466
+step   28000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.100  rmin=1.987  kT=0.0960  PE=-2851.33  tps=12511
+step   29000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.116  rmin=1.988  kT=0.1012  PE=-2852.21  tps=12605
+step   30000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.116  rmin=1.987  kT=0.1049  PE=-2861.84  tps=12463
+step   31000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.116  rmin=1.978  kT=0.0987  PE=-2865.50  tps=12511
+step   32000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.108  rmin=1.985  kT=0.1004  PE=-2844.98  tps=12358
+step   33000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.104  rmin=1.987  kT=0.1013  PE=-2860.56  tps=12458
+step   34000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.104  rmin=1.986  kT=0.1088  PE=-2847.66  tps=12443
+step   35000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.104  rmin=1.977  kT=0.1045  PE=-2836.07  tps=12525
+step   36000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.112  rmin=1.984  kT=0.1021  PE=-2857.58  tps=12525
+step   37000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.108  rmin=1.982  kT=0.1006  PE=-2858.71  tps=12488
+step   38000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.112  rmin=1.986  kT=0.1010  PE=-2852.63  tps=12445
+step   39000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.112  rmin=1.985  kT=0.0981  PE=-2850.78  tps=12384
+step   40000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.104  rmin=1.986  kT=0.1029  PE=-2842.13  tps=12406
+step   41000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.120  rmin=1.985  kT=0.1015  PE=-2854.71  tps=12403
+step   42000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.112  rmin=1.985  kT=0.0981  PE=-2854.44  tps=12433
+step   43000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.124  rmin=1.980  kT=0.0968  PE=-2853.97  tps=12305
+step   44000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.112  rmin=1.984  kT=0.0980  PE=-2838.02  tps=12402
+step   45000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.120  rmin=1.982  kT=0.0976  PE=-2853.10  tps=12498
+step   46000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.116  rmin=1.984  kT=0.0980  PE=-2852.36  tps=12538
+step   47000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.116  rmin=1.982  kT=0.0931  PE=-2860.92  tps=12412
+step   48000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.108  rmin=1.979  kT=0.0986  PE=-2855.70  tps=12483
+step   49000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.112  rmin=1.988  kT=0.1075  PE=-2860.31  tps=12528
+step   50000000  dirs=1  xyz=100  lccf=1.000  nclust=   1  Z=6.120  rmin=1.977  kT=0.1044  PE=-2855.63  tps=12405

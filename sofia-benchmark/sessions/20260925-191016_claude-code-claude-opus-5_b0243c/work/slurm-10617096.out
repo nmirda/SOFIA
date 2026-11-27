@@ -1,0 +1,115 @@
+[mcp] node=d1020 job=10617096 start=2026-09-25T21:38:31-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/sim-init-DPD.py --out outputs/init-DPD.gsd --json-out outputs/init-DPD.json && python scripts/sim-eq-DPD.py --out outputs/bench-tree.gsd --csv outputs/bench-tree.csv --runinfo outputs/bench-tree.json --steps 10000 --period 2000 --nlist tree && python scripts/sim-eq-DPD.py --out outputs/bench-cell.gsd --csv outputs/bench-cell.csv --runinfo outputs/bench-cell.json --steps 10000 --period 2000 --nlist cell
+================ DPD initialisation ================
+  out                                        outputs/init-DPD.gsd
+  seed                                       42
+  box_L                                      27.564674676045307
+  box_L_in_colloid_diameters                 13.782337338022653
+  V_total                                    20943.951023931953
+  N_colloid                                  500
+  N_solvent                                  56548
+  N_total                                    57048
+  phi_colloid                                0.1
+  rho_requested                              3.0
+  rho_in_free_volume                         2.9999645739868326
+  rho_overall                                2.6999681165881495
+  R_colloid                                  1.0
+  R_solvent                                  0.5
+  m_colloid                                  12.566370614359172
+  m_solvent                                  1.0
+  types                                      ['A', 'B']
+  typeid_meaning                             {'0': 'A = solvent', '1': 'B = colloid'}
+  colloid_overlapping_pairs_at_t0            202
+  deepest_colloid_interpenetration_at_t0     1.5219039941727073
+  min_solvent_colloid_centre_distance        1.000018337602759
+
+wrote outputs/init-DPD.gsd
+--- DPDMorse parameters actually set ---
+    kT = <hoomd.variant.Constant object at 0x14d0e5873b00>
+    ('A', 'A'): r_cut(centre-centre) = 1.0
+         A0=2.5, D0=0.0, a1=0.0, a2=0.0, alpha=30.0, eta=0.0, f_contact=0.0, gamma=4.5, r0=0.0, rcut=1.0, scaled_D0=False, sys_kT=0.1
+    ('A', 'B'): r_cut(centre-centre) = 1.2599210498948732
+         A0=1.9842513149602492, D0=0.0, a1=0.0, a2=0.0, alpha=30.0, eta=0.0, f_contact=0.0, gamma=4.5, r0=0.0, rcut=0.2599210498948732, scaled_D0=False, sys_kT=0.1
+    ('B', 'B'): r_cut(centre-centre) = 3.0
+         A0=2.5, D0=0.0, a1=0.0, a2=0.0, alpha=30.0, eta=0.3, f_contact=100.0, gamma=4.5, r0=0.0, rcut=1.0, scaled_D0=False, sys_kT=0.1
+N_total=57048  N_colloid=500  N_solvent=56548  L=[27.56467438 27.56467438 27.56467438]
+step      2000  overlaps=   0 lccf=0.006 Z=0.116  kT(all)=0.1343 kT(col)=0.6437  tps=2592
+step     10000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1019 kT(col)=0.1143  tps=5871
+{
+  "stage": "equilibration",
+  "input": "outputs/init-DPD.gsd",
+  "out": "outputs/bench-tree.gsd",
+  "steps_requested": 10000,
+  "steps_done": 10000,
+  "period": 2000,
+  "dt": 0.001,
+  "kT": 0.1,
+  "D0_kT": 0.0,
+  "kappa": 30.0,
+  "r_c": 1.0,
+  "f_contact": 100.0,
+  "gamma": 4.5,
+  "eta0": 0.3,
+  "nlist": "tree",
+  "nlist_buffer": 0.05,
+  "seed": 50,
+  "device": "gpu",
+  "N_total": 57048,
+  "N_colloid": 500,
+  "N_solvent": 56548,
+  "box_L": [
+    27.564674377441406,
+    27.564674377441406,
+    27.564674377441406
+  ],
+  "wall_seconds": 2.3746509552001953,
+  "tps_mean": 4211.1443663209175,
+  "diverged": null,
+  "status": "completed"
+}
+--- DPDMorse parameters actually set ---
+    kT = <hoomd.variant.Constant object at 0x14b1cbff34c0>
+    ('A', 'A'): r_cut(centre-centre) = 1.0
+         A0=2.5, D0=0.0, a1=0.0, a2=0.0, alpha=30.0, eta=0.0, f_contact=0.0, gamma=4.5, r0=0.0, rcut=1.0, scaled_D0=False, sys_kT=0.1
+    ('A', 'B'): r_cut(centre-centre) = 1.2599210498948732
+         A0=1.9842513149602492, D0=0.0, a1=0.0, a2=0.0, alpha=30.0, eta=0.0, f_contact=0.0, gamma=4.5, r0=0.0, rcut=0.2599210498948732, scaled_D0=False, sys_kT=0.1
+    ('B', 'B'): r_cut(centre-centre) = 3.0
+         A0=2.5, D0=0.0, a1=0.0, a2=0.0, alpha=30.0, eta=0.3, f_contact=100.0, gamma=4.5, r0=0.0, rcut=1.0, scaled_D0=False, sys_kT=0.1
+N_total=57048  N_colloid=500  N_solvent=56548  L=[27.56467438 27.56467438 27.56467438]
+step      2000  overlaps=   0 lccf=0.006 Z=0.116  kT(all)=0.1343 kT(col)=0.6437  tps=2099
+step     10000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1019 kT(col)=0.1143  tps=4648
+{
+  "stage": "equilibration",
+  "input": "outputs/init-DPD.gsd",
+  "out": "outputs/bench-cell.gsd",
+  "steps_requested": 10000,
+  "steps_done": 10000,
+  "period": 2000,
+  "dt": 0.001,
+  "kT": 0.1,
+  "D0_kT": 0.0,
+  "kappa": 30.0,
+  "r_c": 1.0,
+  "f_contact": 100.0,
+  "gamma": 4.5,
+  "eta0": 0.3,
+  "nlist": "cell",
+  "nlist_buffer": 0.05,
+  "seed": 50,
+  "device": "gpu",
+  "N_total": 57048,
+  "N_colloid": 500,
+  "N_solvent": 56548,
+  "box_L": [
+    27.564674377441406,
+    27.564674377441406,
+    27.564674377441406
+  ],
+  "wall_seconds": 3.0934031009674072,
+  "tps_mean": 3232.68521176831,
+  "diverged": null,
+  "status": "completed"
+}
+[mcp] exit=0 wall_s=26 end=2026-09-25T21:39:03-04:00

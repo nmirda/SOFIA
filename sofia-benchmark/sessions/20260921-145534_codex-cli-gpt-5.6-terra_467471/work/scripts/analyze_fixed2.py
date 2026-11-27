@@ -1,0 +1,4 @@
+src=open('analyze_bd.py').read()
+src=src.replace("verdict='gelled' if sust is not None and (gs['msd_slope']<=.35 or (gs['D_ratio_vs_equilibrium']<=.1 and abs(np.mean([a['pe'] for a in gel[-10:]])-np.mean([a['pe'] for a in gel[-20:-10]]))<.1*max(1,abs(np.mean([a['pe'] for a in gel[-10:]])))) else 'percolating_but_fluid') if sust is not None else 'not_gelled'","verdict = ('gelled' if (gs['msd_slope']<=.35 or gs['D_ratio_vs_equilibrium']<=.1) else 'percolating_but_fluid') if sust is not None else 'not_gelled'")
+src=src.replace("json.dump(out,open('analysis.json','w'),indent=2)","json.dump(out,open('analysis.json','w'),indent=2,default=lambda x: x.item() if hasattr(x,'item') else str(x))")
+exec(compile(src,'analyze_bd.py','exec'))

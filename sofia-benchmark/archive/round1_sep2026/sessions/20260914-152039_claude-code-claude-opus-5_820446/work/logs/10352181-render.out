@@ -1,0 +1,11 @@
+{
+ "figure": "fig_render.png",
+ "views": [
+  "front",
+  "right",
+  "top",
+  "perspective"
+ ],
+ "frame_rendered": 500,
+ "n_frames": 501
+}

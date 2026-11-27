@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/reference-dpd/refA/3-gelation/analysis/sim-analysis-DPD.py", line 43, in <module>
+    import fortranmod as module
+ImportError: /projects/props/Narges/agent-benchmark/reference-dpd/refA/3-gelation/analysis/fortranmod.cpython-310-x86_64-linux-gnu.so: undefined symbol: solvopt_
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/reference-dpd/refB/3-gelation/analysis/sim-analysis-DPD.py", line 43, in <module>
+    import fortranmod as module
+ImportError: /projects/props/Narges/agent-benchmark/reference-dpd/refB/3-gelation/analysis/fortranmod.cpython-310-x86_64-linux-gnu.so: undefined symbol: solvopt_

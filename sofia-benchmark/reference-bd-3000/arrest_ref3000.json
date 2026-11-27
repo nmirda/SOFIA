@@ -1,0 +1,135 @@
+{
+ "seed_dir": "/projects/props/Narges/agent-benchmark/reference-bd-3000/ref3000",
+ "L": 50.08833694458008,
+ "R": 1.0,
+ "N": 3000,
+ "gel_frames": 10001,
+ "gel_last_step": 101000000,
+ "eq_frames": 101,
+ "extensions": [
+  {
+   "gelation_steps": 10000000,
+   "late_window_slope": 0.9287118808037206,
+   "plateau_msd_R2": 0.330891398545077,
+   "n_origins_at_max_lag": 189,
+   "n_fit_points": 22,
+   "mean_coordination": 6.027333333333333,
+   "n_clusters": 5,
+   "largest_cluster_fraction": 0.979,
+   "percolates": [
+    true,
+    true,
+    true
+   ],
+   "n_percolating": 3,
+   "n_overlapping_pairs": 60
+  },
+  {
+   "gelation_steps": 20000000,
+   "late_window_slope": 0.7814748696833628,
+   "plateau_msd_R2": 0.24912610699176074,
+   "n_origins_at_max_lag": 376,
+   "n_fit_points": 24,
+   "mean_coordination": 6.1066666666666665,
+   "n_clusters": 1,
+   "largest_cluster_fraction": 1.0,
+   "percolates": [
+    true,
+    true,
+    true
+   ],
+   "n_percolating": 3,
+   "n_overlapping_pairs": 64
+  },
+  {
+   "gelation_steps": 30000000,
+   "late_window_slope": 0.7752359410349381,
+   "plateau_msd_R2": 0.2494166155873355,
+   "n_origins_at_max_lag": 564,
+   "n_fit_points": 24,
+   "mean_coordination": 6.1353333333333335,
+   "n_clusters": 1,
+   "largest_cluster_fraction": 1.0,
+   "percolates": [
+    true,
+    true,
+    true
+   ],
+   "n_percolating": 3,
+   "n_overlapping_pairs": 66
+  },
+  {
+   "gelation_steps": 50000000,
+   "late_window_slope": 0.7659116314269208,
+   "plateau_msd_R2": 0.2691363341570654,
+   "n_origins_at_max_lag": 939,
+   "n_fit_points": 23,
+   "mean_coordination": 6.168666666666667,
+   "n_clusters": 1,
+   "largest_cluster_fraction": 1.0,
+   "percolates": [
+    true,
+    true,
+    true
+   ],
+   "n_percolating": 3,
+   "n_overlapping_pairs": 61
+  },
+  {
+   "gelation_steps": 70000000,
+   "late_window_slope": 0.5882108426270589,
+   "plateau_msd_R2": 0.16238328025844193,
+   "n_origins_at_max_lag": 1314,
+   "n_fit_points": 24,
+   "mean_coordination": 6.182,
+   "n_clusters": 1,
+   "largest_cluster_fraction": 1.0,
+   "percolates": [
+    true,
+    true,
+    true
+   ],
+   "n_percolating": 3,
+   "n_overlapping_pairs": 75
+  },
+  {
+   "gelation_steps": 100000000,
+   "late_window_slope": 0.645461545866846,
+   "plateau_msd_R2": 0.20057477268357485,
+   "n_origins_at_max_lag": 1876,
+   "n_fit_points": 23,
+   "mean_coordination": 6.191333333333334,
+   "n_clusters": 1,
+   "largest_cluster_fraction": 1.0,
+   "percolates": [
+    true,
+    true,
+    true
+   ],
+   "n_percolating": 3,
+   "n_overlapping_pairs": 67
+  }
+ ],
+ "D_eq": 0.004500293421419019,
+ "D_gel": 5.348660604895329e-06,
+ "D_ratio_eq_over_gel": 841.3869852389125,
+ "eq_late_slope": 0.9637364755374166,
+ "pore_final": {
+  "void_fraction": 0.9000225,
+  "torquato": {
+   "mean": 2.2590246379478955,
+   "median": 2.091962139165091,
+   "p95": 4.9704975871672685,
+   "max": 9.049197253513459
+  },
+  "bg": {
+   "mean": 5.27993631362915,
+   "median": 5.599999904632568,
+   "p95": 8.149999618530273,
+   "max": 9.0
+  },
+  "grid": 160,
+  "dr": 0.05
+ },
+ "seconds": 322.1684396266937
+}

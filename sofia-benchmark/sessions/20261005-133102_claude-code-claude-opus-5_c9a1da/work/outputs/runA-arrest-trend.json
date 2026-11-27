@@ -1,0 +1,68 @@
+{
+ "slopes": [
+  0.911417492212706,
+  0.8235310186399623,
+  0.318189357289812,
+  0.4043223042222452
+ ],
+ "steps": [
+  10000000.0,
+  25000000.0,
+  50000000.0,
+  59000000.0
+ ],
+ "fit_all": {
+  "d_slope_per_decade": -0.7742509941766698,
+  "intercept": 6.395651153445582,
+  "log10_steps_to_threshold": 7.808386684571795,
+  "steps_to_threshold": 64326020.46607815
+ },
+ "fit_excluding_first": {
+  "d_slope_per_decade": -1.2870354138902753,
+  "intercept": 10.325887414097332,
+  "log10_steps_to_threshold": 7.7510589890790795,
+  "steps_to_threshold": 56371421.844824284
+ },
+ "last_five_mean": 0.5153475600506732,
+ "last_five_std": 0.2207374069610894,
+ "threshold": 0.35,
+ "displacement": [
+  {
+   "gelation_steps": 10000000,
+   "lag_max_time": 620.0,
+   "plateau_msd_R2": 0.30574638625708533,
+   "rms_displacement_R": 0.5529433843144209,
+   "free_diffusion_msd_R2": 16.060246844208837,
+   "free_diffusion_rms_R": 4.007523779618636,
+   "slowdown_in_msd": 52.52800218120864
+  },
+  {
+   "gelation_steps": 25000000,
+   "lag_max_time": 1560.0,
+   "plateau_msd_R2": 0.39227029629895666,
+   "rms_displacement_R": 0.626314853966403,
+   "free_diffusion_msd_R2": 40.40965334994481,
+   "free_diffusion_rms_R": 6.356858764354043,
+   "slowdown_in_msd": 103.01481843312409
+  },
+  {
+   "gelation_steps": 50000000,
+   "lag_max_time": 3120.0,
+   "plateau_msd_R2": 0.07321417762056846,
+   "rms_displacement_R": 0.27058118489756167,
+   "free_diffusion_msd_R2": 80.81930669988962,
+   "free_diffusion_rms_R": 8.989955878639762,
+   "slowdown_in_msd": 1103.8750871277234
+  },
+  {
+   "gelation_steps": 59000000,
+   "lag_max_time": 3680.0,
+   "plateau_msd_R2": 0.0961364744469287,
+   "rms_displacement_R": 0.31005882417200886,
+   "free_diffusion_msd_R2": 95.32533610756212,
+   "free_diffusion_rms_R": 9.763469470816311,
+   "slowdown_in_msd": 991.5626369280437
+  }
+ ],
+ "caveat": "the extrapolation is a straight line through six points spanning one decade of run length; it is meant only to say whether the threshold is one decade away or many"
+}

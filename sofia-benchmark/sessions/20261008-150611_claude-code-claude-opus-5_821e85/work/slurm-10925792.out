@@ -1,0 +1,57 @@
+[mcp] node=c0612 job=10925792 start=2026-10-08T15:50:33-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/prebuild_equil.py && python scripts/run_sweep.py --spec specs/sweep_0.json --outdir outputs/sweep --results outputs/sweep_res_0.json
+equilibrating at kT=1.0 for 500.0 time units = 2210 structural relaxation times (tau_struct = 0.2262)
+  built   outputs/equil/equil_N300_s2000_t500_kT1.gsd  (21.7s)
+  built   outputs/equil/equil_N300_s2097_t500_kT1.gsd  (21.5s)
+  built   outputs/equil/equil_N300_s2194_t500_kT1.gsd  (21.5s)
+  built   outputs/equil/equil_N300_s2291_t500_kT1.gsd  (21.5s)
+  built   outputs/equil/equil_N300_s2388_t500_kT1.gsd  (21.5s)
+  built   outputs/equil/equil_N300_s3000_t500_kT1.gsd  (21.5s)
+  built   outputs/equil/equil_N300_s3097_t500_kT1.gsd  (21.5s)
+  built   outputs/equil/equil_N300_s3194_t500_kT1.gsd  (21.6s)
+  built   outputs/equil/equil_N300_s4000_t500_kT1.gsd  (21.5s)
+  built   outputs/equil/equil_N300_s4097_t500_kT1.gsd  (21.6s)
+  built   outputs/equil/equil_N300_s4194_t500_kT1.gsd  (21.6s)
+  built   outputs/equil/equil_N600_s4000_t500_kT1.gsd  (43.0s)
+  built   outputs/equil/equil_N600_s4097_t500_kT1.gsd  (43.3s)
+  built   outputs/equil/equil_N600_s4194_t500_kT1.gsd  (43.1s)
+  built   outputs/equil/equil_N1200_s4000_t500_kT1.gsd  (91.1s)
+  built   outputs/equil/equil_N1200_s4097_t500_kT1.gsd  (91.0s)
+  built   outputs/equil/equil_N1200_s4194_t500_kT1.gsd  (91.0s)
+  built   outputs/equil/equil_N2400_s4000_t500_kT1.gsd  (178.8s)
+  built   outputs/equil/equil_N2400_s4097_t500_kT1.gsd  (178.2s)
+  built   outputs/equil/equil_N2400_s4194_t500_kT1.gsd  (176.8s)
+  built   outputs/equil/equil_N4800_s4000_t500_kT1.gsd  (378.3s)
+  built   outputs/equil/equil_N4800_s4097_t500_kT1.gsd  (377.2s)
+  built   outputs/equil/equil_N4800_s4194_t500_kT1.gsd  (373.4s)
+  cached  outputs/equil/equil_N300_s5000_t500_kT1.gsd
+  cached  outputs/equil/equil_N300_s5097_t500_kT1.gsd
+  cached  outputs/equil/equil_N300_s5194_t500_kT1.gsd
+  cached  outputs/equil/equil_N300_s6000_t500_kT1.gsd
+  cached  outputs/equil/equil_N300_s6097_t500_kT1.gsd
+  cached  outputs/equil/equil_N300_s6194_t500_kT1.gsd
+  cached  outputs/equil/equil_N300_s7000_t500_kT1.gsd
+  cached  outputs/equil/equil_N300_s7097_t500_kT1.gsd
+  cached  outputs/equil/equil_N300_s7194_t500_kT1.gsd
+done, 23 new configurations
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x14a73da40160>
+15 runs queued (shard 0/1)
+[1/15] sw_kT1em06_s0: kT=1e-06 D=3.57829e-06 slope=1.122 kT_meas=9.937376954912208e-07 (21.5s)
+[2/15] sw_kT3p16228em06_s3: kT=3.162277660168379e-06 D=1.17623e-05 slope=1.132 kT_meas=3.1956298487749265e-06 (21.4s)
+[3/15] sw_kT1em05_s1: kT=1e-05 D=3.30385e-05 slope=1.085 kT_meas=1.001584635029809e-05 (21.4s)
+[4/15] sw_kT1p77828em05_s4: kT=1.778279410038923e-05 D=5.62893e-05 slope=1.064 kT_meas=1.7788936132246505e-05 (21.4s)
+[5/15] sw_kT5p62341em05_s2: kT=5.623413251903491e-05 D=0.000153215 slope=1.027 kT_meas=5.6205819595101166e-05 (21.4s)
+[6/15] sw_kT0p000177828_s0: kT=0.00017782794100389227 D=0.000436699 slope=1.029 kT_meas=0.0001772376816362466 (21.6s)
+[7/15] sw_kT0p000316228_s3: kT=0.00031622776601683794 D=0.000748718 slope=1.041 kT_meas=0.0003155436542186498 (21.9s)
+[8/15] sw_kT0p001_s1: kT=0.001 D=0.00201476 slope=1.043 kT_meas=0.0010004930249299998 (22.4s)
+[9/15] sw_kT0p00177828_s4: kT=0.0017782794100389228 D=0.00338903 slope=1.048 kT_meas=0.001786497377868377 (22.6s)
+[10/15] sw_kT0p00562341_s2: kT=0.005623413251903491 D=0.00848741 slope=1.033 kT_meas=0.0056784976056336554 (23.7s)
+[11/15] sw_kT0p0177828_s0: kT=0.01778279410038923 D=0.0202965 slope=1.020 kT_meas=0.017995614062079838 (25.4s)
+[12/15] sw_kT0p0316228_s3: kT=0.03162277660168379 D=0.0307338 slope=1.017 kT_meas=0.03202259463073104 (26.7s)
+[13/15] sw_kT0p316228_s1: kT=0.31622776601683794 D=0.139145 slope=0.995 kT_meas=0.3186862801729328 (36.2s)
+[14/15] sw_kT1_s4: kT=1.0 D=0.291809 slope=1.016 kT_meas=1.0021316110288276 (43.2s)
+[15/15] sw_kT10_s2: kT=10.0 D=0.971401 slope=0.982 kT_meas=10.094863505071734 (64.3s)
+all done in 416.8s, 15/15 ok -> outputs/sweep_res_0.json
+[mcp] exit=0 wall_s=2721 end=2026-10-08T16:35:58-04:00

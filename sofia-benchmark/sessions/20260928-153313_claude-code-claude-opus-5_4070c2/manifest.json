@@ -1,0 +1,16 @@
+{
+ "session_id": "20260928-153313_claude-code-claude-opus-5_4070c2",
+ "agent_name": "claude-code",
+ "model": "claude-opus-5",
+ "task_id": "bd-gel-arrest",
+ "task_prompt": "",
+ "harness": "claude-code",
+ "notes": "BD gelation to dynamical arrest, phi=0.10, N=500, Morse D0=20kT kappa=30. Reusing prior bd-gel-phi010 library scripts where possible.",
+ "started_at": "2026-09-28T19:33:14+00:00",
+ "cluster": {
+  "host": "<user>@<cluster-host>",
+  "env_script": "/projects/props/Narges/software/hoomd_mod_env.sh",
+  "hoomd_pkg": "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd"
+ },
+ "server_version": "1.0.0"
+}

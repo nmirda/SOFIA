@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20260915-192301_antigravity-cli-gemini-3.6-flash_2f5459/work/run_all.py", line 6, in <module>
+    print(f"HOOMD: {hoomd.__version__}")
+AttributeError: module 'hoomd' has no attribute '__version__'

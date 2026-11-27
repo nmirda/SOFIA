@@ -1,0 +1,147 @@
+[mcp] node=d1007 job=10617657 start=2026-09-25T22:15:56-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/sim-eq-DPD.py --input outputs/init-DPD.gsd --out outputs/Equilibrium-DPD.gsd --csv outputs/eq-live.csv --runinfo outputs/eq-runinfo.json --steps 1000000 --period 1000 --nlist tree --device gpu
+--- DPDMorse parameters actually set ---
+    kT = <hoomd.variant.Constant object at 0x14e45c427ba0>
+    ('A', 'A'): r_cut(centre-centre) = 1.0
+         A0=2.5, D0=0.0, a1=0.0, a2=0.0, alpha=30.0, eta=0.0, f_contact=0.0, gamma=4.5, r0=0.0, rcut=1.0, scaled_D0=False, sys_kT=0.1
+    ('A', 'B'): r_cut(centre-centre) = 1.2599210498948732
+         A0=1.9842513149602492, D0=0.0, a1=0.0, a2=0.0, alpha=30.0, eta=0.0, f_contact=0.0, gamma=4.5, r0=0.0, rcut=0.2599210498948732, scaled_D0=False, sys_kT=0.1
+    ('B', 'B'): r_cut(centre-centre) = 3.0
+         A0=2.5, D0=0.0, a1=0.0, a2=0.0, alpha=30.0, eta=0.3, f_contact=100.0, gamma=4.5, r0=0.0, rcut=1.0, scaled_D0=False, sys_kT=0.1
+N_total=57048  N_colloid=500  N_solvent=56548  L=[27.56467438 27.56467438 27.56467438]
+step      1000  overlaps=   0 lccf=0.010 Z=0.268  kT(all)=0.1750 kT(col)=1.8992  tps=1620
+step     11000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1017 kT(col)=0.1142  tps=5473
+step     21000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1001 kT(col)=0.0996  tps=5601
+step     31000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1003 kT(col)=0.0988  tps=5605
+step     41000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1004 kT(col)=0.0951  tps=5552
+step     51000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1000 kT(col)=0.0936  tps=5536
+step     61000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1001 kT(col)=0.0969  tps=5647
+step     71000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0999 kT(col)=0.0971  tps=5651
+step     81000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1002 kT(col)=0.0912  tps=5691
+step     91000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1001 kT(col)=0.0891  tps=5529
+step    101000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0994 kT(col)=0.0938  tps=5586
+step    111000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1001 kT(col)=0.0893  tps=5652
+step    121000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0999 kT(col)=0.0936  tps=5630
+step    131000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1000 kT(col)=0.0923  tps=2959
+step    141000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0949  tps=5658
+step    151000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1000 kT(col)=0.0959  tps=5555
+step    161000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0942  tps=5643
+step    171000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0993 kT(col)=0.0955  tps=5628
+step    181000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0994 kT(col)=0.0944  tps=5581
+step    191000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1000 kT(col)=0.0920  tps=5613
+step    201000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1000 kT(col)=0.0936  tps=5527
+step    211000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1002 kT(col)=0.0941  tps=5600
+step    221000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0919  tps=5654
+step    231000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0981  tps=5647
+step    241000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0999 kT(col)=0.0887  tps=5598
+step    251000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0997 kT(col)=0.0931  tps=5709
+step    261000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0997 kT(col)=0.0948  tps=5594
+step    271000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0997 kT(col)=0.0977  tps=5438
+step    281000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1004 kT(col)=0.0884  tps=5599
+step    291000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0996 kT(col)=0.0945  tps=5664
+step    301000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1001 kT(col)=0.0931  tps=5665
+step    311000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0996 kT(col)=0.0961  tps=5672
+step    321000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0997 kT(col)=0.0936  tps=5660
+step    331000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1000 kT(col)=0.0932  tps=5667
+step    341000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0996 kT(col)=0.0975  tps=5639
+step    351000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0962  tps=5631
+step    361000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1000 kT(col)=0.0949  tps=5639
+step    371000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0994 kT(col)=0.0985  tps=5682
+step    381000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1001 kT(col)=0.0948  tps=5682
+step    391000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0931  tps=5604
+step    401000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1000 kT(col)=0.0924  tps=5659
+step    411000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.1013  tps=5645
+step    421000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0997 kT(col)=0.0955  tps=5673
+step    431000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0967  tps=5621
+step    441000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0980  tps=5700
+step    451000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0996 kT(col)=0.0952  tps=5644
+step    461000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0996 kT(col)=0.0967  tps=2909
+step    471000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1002 kT(col)=0.0901  tps=5691
+step    481000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1002 kT(col)=0.0918  tps=5683
+step    491000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1000 kT(col)=0.0946  tps=5612
+step    501000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0996 kT(col)=0.0975  tps=5614
+step    511000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0996  tps=5647
+step    521000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1003 kT(col)=0.0991  tps=5695
+step    531000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0995 kT(col)=0.0955  tps=5620
+step    541000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0999 kT(col)=0.0986  tps=5636
+step    551000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1003 kT(col)=0.0966  tps=5636
+step    561000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0999 kT(col)=0.0953  tps=5612
+step    571000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0994 kT(col)=0.0946  tps=5721
+step    581000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0946  tps=5657
+step    591000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1006 kT(col)=0.0930  tps=5660
+step    601000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1006 kT(col)=0.0943  tps=5651
+step    611000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0997 kT(col)=0.0904  tps=5625
+step    621000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0999 kT(col)=0.0946  tps=5595
+step    631000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0997 kT(col)=0.0954  tps=5570
+step    641000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0935  tps=5622
+step    651000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0996 kT(col)=0.0954  tps=5605
+step    661000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0996 kT(col)=0.0884  tps=5624
+step    671000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0997 kT(col)=0.0961  tps=5674
+step    681000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0996 kT(col)=0.0955  tps=5616
+step    691000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1000 kT(col)=0.0966  tps=5666
+step    701000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0934  tps=5766
+step    711000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1001 kT(col)=0.0927  tps=5540
+step    721000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0999 kT(col)=0.0918  tps=5572
+step    731000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1002 kT(col)=0.0964  tps=5605
+step    741000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1002 kT(col)=0.0953  tps=5609
+step    751000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0994 kT(col)=0.0908  tps=5629
+step    761000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0997 kT(col)=0.0918  tps=5628
+step    771000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1000 kT(col)=0.0949  tps=5572
+step    781000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1006 kT(col)=0.1024  tps=5658
+step    791000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1001 kT(col)=0.0906  tps=2659
+step    801000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0996 kT(col)=0.0887  tps=5654
+step    811000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0935  tps=5652
+step    821000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1004 kT(col)=0.0951  tps=5719
+step    831000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0995 kT(col)=0.0888  tps=5630
+step    841000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1003 kT(col)=0.1022  tps=5660
+step    851000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0995 kT(col)=0.0924  tps=5592
+step    861000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1004 kT(col)=0.0916  tps=5633
+step    871000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0994 kT(col)=0.0949  tps=5677
+step    881000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1000 kT(col)=0.0966  tps=5693
+step    891000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1000 kT(col)=0.0897  tps=5583
+step    901000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1001 kT(col)=0.0932  tps=5661
+step    911000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0998 kT(col)=0.0910  tps=5593
+step    921000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0996 kT(col)=0.0902  tps=5693
+step    931000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1002 kT(col)=0.0995  tps=5650
+step    941000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1002 kT(col)=0.0974  tps=5603
+step    951000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1004 kT(col)=0.0932  tps=5620
+step    961000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1002 kT(col)=0.0960  tps=5695
+step    971000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1004 kT(col)=0.0870  tps=5669
+step    981000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.0995 kT(col)=0.0941  tps=5670
+step    991000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1001 kT(col)=0.0955  tps=5710
+step   1000000  overlaps=   0 lccf=0.002 Z=0.000  kT(all)=0.1001 kT(col)=0.0952  tps=5561
+{
+  "stage": "equilibration",
+  "input": "outputs/init-DPD.gsd",
+  "out": "outputs/Equilibrium-DPD.gsd",
+  "steps_requested": 1000000,
+  "steps_done": 1000000,
+  "period": 1000,
+  "dt": 0.001,
+  "kT": 0.1,
+  "D0_kT": 0.0,
+  "kappa": 30.0,
+  "r_c": 1.0,
+  "f_contact": 100.0,
+  "gamma": 4.5,
+  "eta0": 0.3,
+  "nlist": "tree",
+  "nlist_buffer": 0.05,
+  "seed": 50,
+  "device": "gpu",
+  "N_total": 57048,
+  "N_colloid": 500,
+  "N_solvent": 56548,
+  "box_L": [
+    27.564674377441406,
+    27.564674377441406,
+    27.564674377441406
+  ],
+  "wall_seconds": 206.14036560058594,
+  "tps_mean": 4851.063455250995,
+  "diverged": null,
+  "status": "completed"
+}
+[mcp] exit=0 wall_s=208 end=2026-09-25T22:19:30-04:00

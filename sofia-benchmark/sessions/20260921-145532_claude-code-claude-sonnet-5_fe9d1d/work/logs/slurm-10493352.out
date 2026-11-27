@@ -1,0 +1,23 @@
+[mcp] node=c0281 job=10493352 start=2026-09-21T15:15:30-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python3 scripts/analyze_equilibration.py
+{
+  "path": "outputs/Equilibrium-BD.gsd",
+  "n_frames": 801,
+  "box_L": 27.564674377441406,
+  "number_density": 0.023873241618275642,
+  "bond_cutoff": 2.1,
+  "Z_random_expectation": 0.926099956035614,
+  "equilibrated_at_step": 265000,
+  "Z_measured_post_equilibration": 0.15766310160427807,
+  "largest_cluster_fraction_post_equilibration_mean": 0.007002673796791445,
+  "largest_cluster_fraction_post_equilibration_max": 0.014,
+  "kT_target": 0.1,
+  "kT_measured_mean": null,
+  "kT_measured_min": null,
+  "kT_measured_max": null,
+  "verdict": "overlaps reached 0 and stayed 0 for >=10 frames starting at step 265000; Z_measured=0.1577 vs Z_random=0.9261 (ratio 0.17) -- below random as expected for excluded volume; largest_cluster_fraction post-equilibration mean=0.0070 max=0.0140 (should be small, no attraction)"
+}
+Wrote outputs/equilibration_analysis.json
+[mcp] exit=0 wall_s=34 end=2026-09-21T15:16:30-04:00

@@ -1,0 +1,13 @@
+file 7: frame 150, step 1600000, 105 drawn, stored radius 0.1-0.1
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/gsd_analysis/paper_render/retile_cohort.py", line 153, in <module>
+    main()
+  File "/projects/props/Narges/agent-benchmark/gsd_analysis/paper_render/retile_cohort.py", line 125, in main
+    f2both = render_file2_both()
+  File "/projects/props/Narges/agent-benchmark/gsd_analysis/paper_render/retile_cohort.py", line 101, in render_file2_both
+    data = pipe.compute(frame)
+  File "/projects/props/Narges/software/postproc-venv/lib/python3.10/site-packages/ovito/pipeline/_pipeline_class.py", line 218, in _Pipeline_compute
+    state = self._evaluate(frame)
+  File "/projects/props/Narges/agent-benchmark/gsd_analysis/paper_render/retile_cohort.py", line 93, in style
+    col = np.where(t[:, None] == 1, np.array(COL_RGB), np.array(SOL_RGB))
+NameError: name 'SOL_RGB' is not defined. Did you mean: 'COL_RGB'?

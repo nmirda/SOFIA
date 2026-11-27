@@ -1,0 +1,319 @@
+{
+  "analysis": "structure_validation",
+  "synthetic_all_pass": true,
+  "synthetic_cases": [
+    {
+      "case": "chain_x",
+      "n_particles": 14,
+      "n_bonds": 14,
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "winding": [
+        true,
+        false,
+        false
+      ],
+      "replica": [
+        true,
+        false,
+        false
+      ],
+      "pass_": true
+    },
+    {
+      "case": "chain_xyz",
+      "n_particles": 42,
+      "n_bonds": 42,
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "winding": [
+        true,
+        true,
+        true
+      ],
+      "replica": [
+        true,
+        true,
+        true
+      ],
+      "pass_": true
+    },
+    {
+      "case": "gap_chain",
+      "n_particles": 12,
+      "n_bonds": 11,
+      "expected": [
+        false,
+        false,
+        false
+      ],
+      "winding": [
+        false,
+        false,
+        false
+      ],
+      "replica": [
+        false,
+        false,
+        false
+      ],
+      "pass_": true
+    },
+    {
+      "case": "blob",
+      "n_particles": 81,
+      "n_bonds": 180,
+      "expected": [
+        false,
+        false,
+        false
+      ],
+      "winding": [
+        false,
+        false,
+        false
+      ],
+      "replica": [
+        false,
+        false,
+        false
+      ],
+      "pass_": true
+    }
+  ],
+  "real_data_cross_check": {
+    "gel": [
+      {
+        "frame": 0,
+        "step": 2000000,
+        "winding": [
+          false,
+          false,
+          false
+        ],
+        "replica": [
+          false,
+          false,
+          false
+        ],
+        "agree": true
+      },
+      {
+        "frame": 240,
+        "step": 3200000,
+        "winding": [
+          false,
+          false,
+          false
+        ],
+        "replica": [
+          false,
+          false,
+          false
+        ],
+        "agree": true
+      },
+      {
+        "frame": 480,
+        "step": 4400000,
+        "winding": [
+          false,
+          false,
+          false
+        ],
+        "replica": [
+          false,
+          false,
+          false
+        ],
+        "agree": true
+      },
+      {
+        "frame": 720,
+        "step": 5600000,
+        "winding": [
+          false,
+          false,
+          false
+        ],
+        "replica": [
+          false,
+          false,
+          false
+        ],
+        "agree": true
+      },
+      {
+        "frame": 960,
+        "step": 6800000,
+        "winding": [
+          false,
+          false,
+          false
+        ],
+        "replica": [
+          false,
+          false,
+          false
+        ],
+        "agree": true
+      },
+      {
+        "frame": 1200,
+        "step": 8000000,
+        "winding": [
+          false,
+          false,
+          false
+        ],
+        "replica": [
+          false,
+          false,
+          false
+        ],
+        "agree": true
+      }
+    ],
+    "equilibrium": [
+      {
+        "frame": 0,
+        "step": 0,
+        "winding": [
+          false,
+          false,
+          false
+        ],
+        "replica": [
+          false,
+          false,
+          false
+        ],
+        "agree": true
+      },
+      {
+        "frame": 80,
+        "step": 400000,
+        "winding": [
+          false,
+          false,
+          false
+        ],
+        "replica": [
+          false,
+          false,
+          false
+        ],
+        "agree": true
+      },
+      {
+        "frame": 160,
+        "step": 800000,
+        "winding": [
+          false,
+          false,
+          false
+        ],
+        "replica": [
+          false,
+          false,
+          false
+        ],
+        "agree": true
+      },
+      {
+        "frame": 240,
+        "step": 1200000,
+        "winding": [
+          false,
+          false,
+          false
+        ],
+        "replica": [
+          false,
+          false,
+          false
+        ],
+        "agree": true
+      },
+      {
+        "frame": 320,
+        "step": 1600000,
+        "winding": [
+          false,
+          false,
+          false
+        ],
+        "replica": [
+          false,
+          false,
+          false
+        ],
+        "agree": true
+      },
+      {
+        "frame": 400,
+        "step": 2000000,
+        "winding": [
+          false,
+          false,
+          false
+        ],
+        "replica": [
+          false,
+          false,
+          false
+        ],
+        "agree": true
+      }
+    ]
+  },
+  "winding_and_replica_agree_on_real_data": true,
+  "largest_cluster_shape": {
+    "gel": {
+      "largest_cluster_n": 344,
+      "radius_of_gyration": 12.736278222513167,
+      "radius_of_gyration_if_compact_sphere_rcp": 6.297987312306201,
+      "rg_over_compact_rg": 2.02227752946193,
+      "principal_sqrt_eigenvalues": [
+        10.396755564043,
+        5.4467408727215325,
+        4.945024829890016
+      ],
+      "asphericity_0_is_sphere": 0.49954384868921065,
+      "unwrapped_extent_in_diameters": [
+        16.260287284851074,
+        11.721595287322998,
+        17.706064820289612
+      ],
+      "box_L_in_diameters": 13.782337188720703,
+      "max_extent_as_fraction_of_box": 1.284692471083935,
+      "equivalent_compact_sphere_diameter_in_particle_diameters": 8.130666658395842
+    },
+    "equilibrium": {
+      "largest_cluster_n": 3,
+      "radius_of_gyration": 1.3418629235009674,
+      "radius_of_gyration_if_compact_sphere_rcp": 1.2963513335353718,
+      "rg_over_compact_rg": 1.0351074502630992,
+      "principal_sqrt_eigenvalues": [
+        1.1297749921169373,
+        0.724019732226779,
+        0.0
+      ],
+      "asphericity_0_is_sphere": 0.5633074754558239,
+      "unwrapped_extent_in_diameters": [
+        1.1182513236999512,
+        0.9577836990356445,
+        0.570155143737793
+      ],
+      "box_L_in_diameters": 13.782337188720703,
+      "max_extent_as_fraction_of_box": 0.08113655241399219,
+      "equivalent_compact_sphere_diameter_in_particle_diameters": 1.6735823752054237
+    }
+  }
+}

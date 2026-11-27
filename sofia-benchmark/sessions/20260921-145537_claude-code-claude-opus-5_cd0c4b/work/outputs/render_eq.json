@@ -1,0 +1,23 @@
+{
+  "image_paths": [
+    "figures/render_eq_front.png",
+    "figures/render_eq_right.png",
+    "figures/render_eq_top.png",
+    "figures/render_eq_perspective.png",
+    "figures/fig_render_equilibrium.png"
+  ],
+  "frame_rendered": 200,
+  "n_frames": 201,
+  "timestep_rendered": 1000000,
+  "view_list": [
+    "front",
+    "right",
+    "top",
+    "perspective"
+  ],
+  "gsd": "outputs/Equilibrium-BD.gsd",
+  "size": [
+    700,
+    700
+  ]
+}

@@ -1,0 +1,78 @@
+[mcp] node=c0624 job=10924635 start=2026-10-08T15:19:15-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/run_sweep.py --spec specs/pilot.json --outdir outputs/pilot --results outputs/pilot_results.json
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x14c8e6a77c40>
+7 runs queued
+[1/7] pilot_kT10_seed1001: FAILED
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/run_sweep.py", line 63, in main
+    meta = dpd_solvent.run_one(out=gsd_path, device=device, **item)
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/dpd_solvent.py", line 165, in run_one
+    sim.timestep = 0
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/simulation.py", line 105, in timestep
+    raise RuntimeError("State must not be set to change timestep.")
+RuntimeError: State must not be set to change timestep.
+
+[2/7] pilot_kT1_seed1001: FAILED
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/run_sweep.py", line 63, in main
+    meta = dpd_solvent.run_one(out=gsd_path, device=device, **item)
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/dpd_solvent.py", line 165, in run_one
+    sim.timestep = 0
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/simulation.py", line 105, in timestep
+    raise RuntimeError("State must not be set to change timestep.")
+RuntimeError: State must not be set to change timestep.
+
+[3/7] pilot_kT0p1_seed1001: FAILED
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/run_sweep.py", line 63, in main
+    meta = dpd_solvent.run_one(out=gsd_path, device=device, **item)
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/dpd_solvent.py", line 165, in run_one
+    sim.timestep = 0
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/simulation.py", line 105, in timestep
+    raise RuntimeError("State must not be set to change timestep.")
+RuntimeError: State must not be set to change timestep.
+
+[4/7] pilot_kT0p01_seed1001: FAILED
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/run_sweep.py", line 63, in main
+    meta = dpd_solvent.run_one(out=gsd_path, device=device, **item)
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/dpd_solvent.py", line 165, in run_one
+    sim.timestep = 0
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/simulation.py", line 105, in timestep
+    raise RuntimeError("State must not be set to change timestep.")
+RuntimeError: State must not be set to change timestep.
+
+[5/7] pilot_kT0p001_seed1001: FAILED
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/run_sweep.py", line 63, in main
+    meta = dpd_solvent.run_one(out=gsd_path, device=device, **item)
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/dpd_solvent.py", line 165, in run_one
+    sim.timestep = 0
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/simulation.py", line 105, in timestep
+    raise RuntimeError("State must not be set to change timestep.")
+RuntimeError: State must not be set to change timestep.
+
+[6/7] pilot_kT0p0001_seed1001: FAILED
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/run_sweep.py", line 63, in main
+    meta = dpd_solvent.run_one(out=gsd_path, device=device, **item)
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/dpd_solvent.py", line 165, in run_one
+    sim.timestep = 0
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/simulation.py", line 105, in timestep
+    raise RuntimeError("State must not be set to change timestep.")
+RuntimeError: State must not be set to change timestep.
+
+[7/7] pilot_kT1em05_seed1001: FAILED
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/run_sweep.py", line 63, in main
+    meta = dpd_solvent.run_one(out=gsd_path, device=device, **item)
+  File "/projects/props/Narges/agent-benchmark/sessions/20261008-150611_claude-code-claude-opus-5_821e85/work/scripts/dpd_solvent.py", line 165, in run_one
+    sim.timestep = 0
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/simulation.py", line 105, in timestep
+    raise RuntimeError("State must not be set to change timestep.")
+RuntimeError: State must not be set to change timestep.
+
+all done in 47.0s -> outputs/pilot_results.json
+[mcp] exit=0 wall_s=48 end=2026-10-08T15:20:14-04:00

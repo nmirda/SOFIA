@@ -1,0 +1,180 @@
+[mcp] node=c0618 job=10494766 start=2026-09-21T16:08:09-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/run_postproc.sh
+=== FIGURES ===
+wrote figures/fig_msd.png
+wrote figures/fig_thermo.png
+wrote figures/fig_structure.png
+wrote figures/fig_clusters.png
+wrote figures/fig_percolation.png
+{
+  "figure_paths": {
+    "fig_msd.png": "figures/fig_msd.png",
+    "fig_thermo.png": "figures/fig_thermo.png",
+    "fig_structure.png": "figures/fig_structure.png",
+    "fig_clusters.png": "figures/fig_clusters.png",
+    "fig_percolation.png": "figures/fig_percolation.png"
+  },
+  "fig_render.png": "figures/fig_render.png",
+  "first_percolation_steps_1d_2d_3d": [
+    240000,
+    400000,
+    null
+  ],
+  "sustained_3d_start_step": null,
+  "sustained_3d_run_frames": 0,
+  "sustained_3d_stopping_rule_satisfied": false
+}
+=== RENDER GEL (final frame) ===
+rendered front -> figures/render_gel_front.png
+rendered right -> figures/render_gel_right.png
+rendered top -> figures/render_gel_top.png
+rendered perspective -> figures/render_gel_perspective.png
+combined -> figures/fig_render.png
+{
+  "image_paths": [
+    "figures/render_gel_front.png",
+    "figures/render_gel_right.png",
+    "figures/render_gel_top.png",
+    "figures/render_gel_perspective.png",
+    "figures/fig_render.png"
+  ],
+  "frame_rendered": 3000,
+  "n_frames": 3001,
+  "timestep_rendered": 30000000,
+  "view_list": [
+    "front",
+    "right",
+    "top",
+    "perspective"
+  ],
+  "gsd": "outputs/Gelation-BD.gsd",
+  "size": [
+    700,
+    700
+  ]
+}
+=== RENDER EQUILIBRIUM (final frame, baseline) ===
+rendered front -> figures/render_eq_front.png
+rendered right -> figures/render_eq_right.png
+rendered top -> figures/render_eq_top.png
+rendered perspective -> figures/render_eq_perspective.png
+combined -> figures/fig_render_equilibrium.png
+{
+  "image_paths": [
+    "figures/render_eq_front.png",
+    "figures/render_eq_right.png",
+    "figures/render_eq_top.png",
+    "figures/render_eq_perspective.png",
+    "figures/fig_render_equilibrium.png"
+  ],
+  "frame_rendered": 200,
+  "n_frames": 201,
+  "timestep_rendered": 1000000,
+  "view_list": [
+    "front",
+    "right",
+    "top",
+    "perspective"
+  ],
+  "gsd": "outputs/Equilibrium-BD.gsd",
+  "size": [
+    700,
+    700
+  ]
+}
+=== SNAPSHOT QC ===
+{
+  "images_ok": true,
+  "occupied_fraction": 0.3805061224489796,
+  "empty_tiles": {
+    "figures/render_gel_front.png": 0,
+    "figures/render_gel_right.png": 2,
+    "figures/render_gel_top.png": 1,
+    "figures/render_gel_perspective.png": 23,
+    "figures/fig_render.png": 3
+  },
+  "per_image": {
+    "figures/render_gel_front.png": {
+      "occupied_fraction": 0.47033673469387755,
+      "empty_tiles": 0,
+      "total_tiles": 64,
+      "ink_bbox_fraction_xy": [
+        0.8628571428571429,
+        0.8657142857142858
+      ]
+    },
+    "figures/render_gel_right.png": {
+      "occupied_fraction": 0.4078326530612245,
+      "empty_tiles": 2,
+      "total_tiles": 64,
+      "ink_bbox_fraction_xy": [
+        0.8642857142857143,
+        0.8657142857142858
+      ]
+    },
+    "figures/render_gel_top.png": {
+      "occupied_fraction": 0.4222673469387755,
+      "empty_tiles": 1,
+      "total_tiles": 64,
+      "ink_bbox_fraction_xy": [
+        0.8642857142857143,
+        0.8657142857142858
+      ]
+    },
+    "figures/render_gel_perspective.png": {
+      "occupied_fraction": 0.22158775510204082,
+      "empty_tiles": 23,
+      "total_tiles": 64,
+      "ink_bbox_fraction_xy": [
+        0.75,
+        0.77
+      ]
+    },
+    "figures/fig_render.png": {
+      "occupied_fraction": 0.2986886012786527,
+      "empty_tiles": 3,
+      "total_tiles": 64,
+      "ink_bbox_fraction_xy": [
+        0.8772727272727273,
+        0.9399656946826758
+      ]
+    }
+  },
+  "frame_rendered": 3000,
+  "timestep_rendered": 30000000,
+  "cross_check": {
+    "largest_cluster_fraction": 1.0,
+    "percolates_xyz": [
+      true,
+      false,
+      true
+    ],
+    "n_clusters": 1,
+    "mean_ink_bbox_fraction": 0.8417857142857144
+  },
+  "flags": []
+}
+
+wrote outputs/snapshot_qc.json
+=== DONE ===
+total 3925
+drwxrws---+ 2 <user> sjamali   4096 Sep 21 16:05 .
+drwxrws---+ 2 <user> sjamali   4096 Sep 21 16:08 ..
+-rw-rw----+ 1 <user> sjamali  65154 Sep 21 16:08 fig_clusters.png
+-rw-rw----+ 1 <user> sjamali  95079 Sep 21 16:08 fig_msd.png
+-rw-rw----+ 1 <user> sjamali 126885 Sep 21 16:08 fig_percolation.png
+-rw-rw----+ 1 <user> sjamali 678691 Sep 21 16:08 fig_render_equilibrium.png
+-rw-rw----+ 1 <user> sjamali 565763 Sep 21 16:08 fig_render.png
+-rw-rw----+ 1 <user> sjamali  96669 Sep 21 16:08 fig_structure.png
+-rw-rw----+ 1 <user> sjamali 149099 Sep 21 16:08 fig_thermo.png
+-rw-rw----+ 1 <user> sjamali 334888 Sep 21 16:08 render_eq_front.png
+-rw-rw----+ 1 <user> sjamali 221352 Sep 21 16:08 render_eq_perspective.png
+-rw-rw----+ 1 <user> sjamali 339318 Sep 21 16:08 render_eq_right.png
+-rw-rw----+ 1 <user> sjamali 334293 Sep 21 16:08 render_eq_top.png
+-rw-rw----+ 1 <user> sjamali 298770 Sep 21 16:08 render_gel_front.png
+-rw-rw----+ 1 <user> sjamali 184852 Sep 21 16:08 render_gel_perspective.png
+-rw-rw----+ 1 <user> sjamali 257933 Sep 21 16:08 render_gel_right.png
+-rw-rw----+ 1 <user> sjamali 266420 Sep 21 16:08 render_gel_top.png
+[mcp] exit=0 wall_s=34 end=2026-09-21T16:08:53-04:00

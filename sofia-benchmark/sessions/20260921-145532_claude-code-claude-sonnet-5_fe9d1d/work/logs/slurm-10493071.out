@@ -1,0 +1,9 @@
+[mcp] node=c0589 job=10493071 start=2026-09-21T15:02:00-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python3 scripts/sim-init-BD.py
+Creating new BD initialization file for N=500, phi=0.100
+Wrote outputs/init-BD.gsd
+L_X = L_Y = L_Z = 27.564674676045307
+phi = 0.1  N = 500  R = 1.0
+[mcp] exit=0 wall_s=1 end=2026-09-21T15:02:18-04:00

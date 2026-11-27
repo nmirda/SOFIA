@@ -1,0 +1,21 @@
+{
+  "stage": "baseline",
+  "gsd": "outputs/RunB-EqBaseline.gsd",
+  "start_step": 0,
+  "final_step": 50000000,
+  "steps_run": 50000000,
+  "period": 10000,
+  "dt": 0.001,
+  "kT": 0.1,
+  "D0_kT": 0.0,
+  "tps": 13143.682472984068,
+  "positions_finite": true,
+  "kinetic_temperature_final": 0.10081391999952964,
+  "potential_energy_final": 0.0,
+  "box_L": [
+    50.08833694458008,
+    50.08833694458008,
+    50.08833694458008
+  ],
+  "free_draining_D": 0.005305164769729845
+}

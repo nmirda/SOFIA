@@ -1,0 +1,26 @@
+[mcp] node=c0607 job=10926067 start=2026-10-08T16:10:30-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/run_sweep.py --spec specs/pair.json --outdir outputs/pairx --results outputs/pair_results.json
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x14fa34100370>
+18 runs queued (shard 0/1)
+[1/18] pairx_kT1_dpdmorse_s0: kT=1.0 D=0.292543 slope=1.014 kT_meas=0.9980318504195832 (64.7s)
+[2/18] pairx_kT1_dpdmorse_s1: kT=1.0 D=0.28899 slope=1.011 kT_meas=1.0102381114975088 (64.5s)
+[3/18] pairx_kT1_dpdmorse_s2: kT=1.0 D=0.280433 slope=1.001 kT_meas=1.0058509617154772 (64.5s)
+[4/18] pairx_kT1_dpd_s0: kT=1.0 D=0.280369 slope=0.996 kT_meas=1.0148928932228558 (38.9s)
+[5/18] pairx_kT1_dpd_s1: kT=1.0 D=0.293238 slope=1.016 kT_meas=1.0050297466577967 (38.0s)
+[6/18] pairx_kT1_dpd_s2: kT=1.0 D=0.278847 slope=0.999 kT_meas=1.0051006056722336 (37.7s)
+[7/18] pairx_kT0p01_dpdmorse_s0: kT=0.01 D=0.0132185 slope=1.042 kT_meas=0.009845011867855758 (24.3s)
+[8/18] pairx_kT0p01_dpdmorse_s1: kT=0.01 D=0.0128234 slope=1.011 kT_meas=0.010018656639031214 (25.5s)
+[9/18] pairx_kT0p01_dpdmorse_s2: kT=0.01 D=0.0133288 slope=1.034 kT_meas=0.010042504233806378 (25.3s)
+[10/18] pairx_kT0p01_dpd_s0: kT=0.01 D=0.0131827 slope=1.036 kT_meas=0.00996793507532179 (19.8s)
+[11/18] pairx_kT0p01_dpd_s1: kT=0.01 D=0.013303 slope=1.030 kT_meas=0.009940266544275864 (19.3s)
+[12/18] pairx_kT0p01_dpd_s2: kT=0.01 D=0.0126716 slope=1.013 kT_meas=0.009829743693272372 (20.1s)
+[13/18] pairx_kT0p0001_dpdmorse_s0: kT=0.0001 D=0.000263072 slope=1.038 kT_meas=0.00010079462220916289 (22.5s)
+[14/18] pairx_kT0p0001_dpdmorse_s1: kT=0.0001 D=0.00025549 slope=1.024 kT_meas=0.00010064746345428477 (22.8s)
+[15/18] pairx_kT0p0001_dpdmorse_s2: kT=0.0001 D=0.000250675 slope=1.016 kT_meas=9.846613030850921e-05 (22.1s)
+[16/18] pairx_kT0p0001_dpd_s0: kT=0.0001 D=0.000263072 slope=1.038 kT_meas=0.00010079462209074773 (16.6s)
+[17/18] pairx_kT0p0001_dpd_s1: kT=0.0001 D=0.00025549 slope=1.024 kT_meas=0.0001006474600532871 (16.5s)
+[18/18] pairx_kT0p0001_dpd_s2: kT=0.0001 D=0.000250675 slope=1.016 kT_meas=9.846613904708164e-05 (16.5s)
+all done in 562.9s, 18/18 ok -> outputs/pair_results.json
+[mcp] exit=0 wall_s=568 end=2026-10-08T16:20:32-04:00

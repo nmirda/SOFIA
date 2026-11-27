@@ -1,0 +1,14 @@
+[mcp] node=c0652 job=10671132 start=2026-09-28T18:37:59-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/test_transparency.sh
+cut=none transparency=0.0  md5=dabcea4170381419ba6ac52dbba67551
+cut=halfspace transparency=0.0  md5=5d5b2341ea07de63d0a1557c5cd6bc23
+cut=none transparency=0.50  md5=df37ea35518a3f5828137c172386f76e
+cut=halfspace transparency=0.50  md5=bb64a0241b2a05eec402cd1ed9224ab7
+cut=none transparency=0.90  md5=df37ea35518a3f5828137c172386f76e
+cut=halfspace transparency=0.90  md5=bb64a0241b2a05eec402cd1ed9224ab7
+cut=none transparency=0.99  md5=df37ea35518a3f5828137c172386f76e
+cut=halfspace transparency=0.99  md5=bb64a0241b2a05eec402cd1ed9224ab7
+=== done
+[mcp] exit=0 wall_s=33 end=2026-09-28T18:38:41-04:00

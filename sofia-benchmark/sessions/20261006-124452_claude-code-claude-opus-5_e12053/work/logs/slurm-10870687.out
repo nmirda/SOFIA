@@ -1,0 +1,1284 @@
+[mcp] node=c0669 job=10870687 start=2026-10-06T12:51:52-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/run_postproc_B_finish.sh && SKIP_TABLE=1 bash scripts/run_verdicts.sh && bash scripts/run_figures.sh
+run B gelation files: outputs/RunB-Gelation-part01.gsd
+outputs/RunB-Gelation-part02.gsd
+outputs/RunB-Gelation-part03.gsd
+outputs/RunB-Gelation-part04.gsd
+################ run B gelation ################
+================ runB-gel ================
+--- gsd_health ---
+  n_frames                       20001
+  n_frames_loaded                10001
+  expected_frames                20001
+  first_step                     0
+  last_step                      200000000
+  has_nan                        False
+  N                              3000
+  box_L_in_diameters             25.04416847229004
+  verdict                        OK
+--- log_analysis ---
+  kinetic_temperature_mean       0.10000169039586598
+  kinetic_temperature_std        0.0014945108998890442
+  kT_target                      0.1
+  kT_drift_vs_target_fraction    1.690395865977523e-05
+  potential_energy_final         -17331.90088911703
+  potential_energy_per_particle_final -5.777300296372344
+  potential_energy_trend         flat
+  pressure_mean                  -0.004126107303461398
+  tps                            9400.151668990298
+  verdict                        OK
+--- structure (final frame) ---
+  largest_cluster_fraction       1.0
+  n_clusters                     1
+  mean_coordination              6.192
+  percolates_xyz                 [True, True, True]
+  n_overlapping_pairs            73
+  max_interpenetration           0.022272453888303234
+  Z_random_expectation           0.9261
+  bond_cutoff                    2.1
+--- percolation history ---
+  first_step_perc_1d             700000
+  first_step_perc_2d             2800000
+  first_step_perc_3d             4200000
+  longest_3d_run_frames          1959
+  longest_3d_run_start_step      4200000
+  sustained_3d_10frames          True
+  sustained_3d_start_step        4200000
+  last_quarter_lccf_mean         1.0
+  last_quarter_lccf_std          0.0
+  last_quarter_nclusters_mean    1.0
+  last_quarter_nclusters_std     0.0
+--- slab density profile (20 slabs, width 2.504) ---
+  final min/mean (x,y,z)         0.6467 0.7133 0.6533
+  final n_empty (x,y,z)          [0, 0, 0]
+  first step with empty slab     None
+--- msd (whole run) ---
+  loglog_slope_late              0.6863883527063201
+  regime                         sub-diffusive
+  D_effective                    6.761603552908523e-06
+  D_reported                     None
+  fit_window_time                [5000.0, 50000.0]
+  msd_at_max_common_lag          2.3346755712153207
+
+wrote outputs/runB-gel-analysis.json
+################ run B D0=0 baseline ################
+================ runB-eqbaseline ================
+--- gsd_health ---
+  n_frames                       5001
+  n_frames_loaded                5001
+  expected_frames                5001
+  first_step                     0
+  last_step                      50000000
+  has_nan                        False
+  N                              3000
+  box_L_in_diameters             25.04416847229004
+  verdict                        OK
+--- log_analysis ---
+  kinetic_temperature_mean       0.09997907545208598
+  kinetic_temperature_std        0.0014903907076782579
+  kT_target                      0.1
+  kT_drift_vs_target_fraction    -0.00020924547914025204
+  potential_energy_final         0.0
+  potential_energy_per_particle_final 0.0
+  potential_energy_trend         identically_zero
+  pressure_mean                  0.003643225610128047
+  tps                            13122.974488160795
+  verdict                        OK
+--- structure (final frame) ---
+  largest_cluster_fraction       0.0013333333333333333
+  n_clusters                     2770
+  mean_coordination              0.15333333333333332
+  percolates_xyz                 [False, False, False]
+  n_overlapping_pairs            0
+  max_interpenetration           0.0
+  Z_random_expectation           0.9261
+  bond_cutoff                    2.1
+--- percolation history ---
+  first_step_perc_1d             None
+  first_step_perc_2d             None
+  first_step_perc_3d             None
+  longest_3d_run_frames          0
+  longest_3d_run_start_step      None
+  sustained_3d_10frames          False
+  sustained_3d_start_step        None
+  last_quarter_lccf_mean         0.0014892473118279575
+  last_quarter_lccf_std          0.0002447860739318755
+  last_quarter_nclusters_mean    2761.0967741935483
+  last_quarter_nclusters_std     13.795405590290718
+--- slab density profile (20 slabs, width 2.504) ---
+  final min/mean (x,y,z)         0.8933 0.8533 0.8800
+  final n_empty (x,y,z)          [0, 0, 0]
+  first step with empty slab     None
+--- msd (whole run) ---
+  loglog_slope_late              0.9913362145112877
+  regime                         diffusive
+  D_effective                    0.004273351339925047
+  D_reported                     0.004273351339925047
+  fit_window_time                [1250.0, 12500.0]
+  msd_at_max_common_lag          321.59646573141134
+
+wrote outputs/runB-eqbase-analysis.json
+################ run B rdf / S(q) / pcf / ndf / slab ################
+=== runB-gel: 20001 frames, steps 0 - 200,000,000, N = 3000, L = 50.088337 (25.04 diameters) ===
+--- rdf ---
+  bin width 0.1, r up to 6.0, L/2 = 25.044
+  first peak           r = 2.050, g = 41.547
+  contact-shell neighbours/particle (r<=2R+0.1) = 6.192
+  g(r) mean over 4.80-6.00 (should be ~1) = 1.489
+--- structure_factor ---
+  q_min = 0.1254, nmax = 63, 63 shells, 37294 q vectors
+  q_peak = 0.2798  -> 2pi/q_peak = 22.453  (S_peak = 16.586)
+  S(q_min) = 16.523, low-q log-log slope = -0.154  -> rising towards q_min (large-scale heterogeneity)
+--- pair_correlation ---
+  bins 0.25, max dim 10.0, slice thickness 0.5, 1 frame(s)
+  far-field means xy/xz/yz = 1.160, 1.091, 1.152  spread 6.1%  -> isotropic to within 10%
+--- density_fluctuation + slab profile ---
+  bin width requested 2.5 -> achieved 2.504 (20^3 bins): var/mean initial 0.767, final 1.658   (Poisson = 1)
+  bin width requested 5 -> achieved 5.009 (10^3 bins): var/mean initial 0.613, final 4.944   (Poisson = 1)
+  bin width requested 10 -> achieved 10.018 (5^3 bins): var/mean initial 0.504, final 11.375   (Poisson = 1)
+  slab profile, 20 slabs of width 2.504:
+    final min/mean (x,y,z) = 0.6467 0.7133 0.6533
+    final n_empty  (x,y,z) = [0, 0, 0]
+    first step with an empty slab = None
+
+wrote outputs/runB-gel-extras.json
+=== runB-eqbaseline: 5001 frames, steps 0 - 50,000,000, N = 3000, L = 50.088337 (25.04 diameters) ===
+--- rdf ---
+  bin width 0.1, r up to 6.0, L/2 = 25.044
+  first peak           r = 2.450, g = 1.274
+  contact-shell neighbours/particle (r<=2R+0.1) = 0.153
+  g(r) mean over 4.80-6.00 (should be ~1) = 1.003
+--- structure_factor ---
+  q_min = 0.1254, nmax = 63, 63 shells, 37294 q vectors
+  q_peak = 3.1395  -> 2pi/q_peak = 2.001  (S_peak = 1.166)
+  S(q_min) = 0.663, low-q log-log slope = -0.158  -> rising towards q_min (large-scale heterogeneity)
+--- pair_correlation ---
+  bins 0.25, max dim 10.0, slice thickness 0.5, 1 frame(s)
+  far-field means xy/xz/yz = 1.005, 0.996, 0.990  spread 1.5%  -> isotropic to within 10%
+--- density_fluctuation + slab profile ---
+  bin width requested 2.5 -> achieved 2.504 (20^3 bins): var/mean initial 0.767, final 0.754   (Poisson = 1)
+  bin width requested 5 -> achieved 5.009 (10^3 bins): var/mean initial 0.613, final 0.657   (Poisson = 1)
+  bin width requested 10 -> achieved 10.018 (5^3 bins): var/mean initial 0.504, final 0.593   (Poisson = 1)
+  slab profile, 20 slabs of width 2.504:
+    final min/mean (x,y,z) = 0.8933 0.8533 0.8800
+    final n_empty  (x,y,z) = [0, 0, 0]
+    first step with an empty slab = None
+
+wrote outputs/runB-eqbase-extras.json
+################ run B independent percolation cross-check ################
+file outputs/RunB-Gelation-part04.gsd, frame 5000 of 5001, timestep 200000000
+bond cutoff 2.1, box [50.08833694 50.08833694 50.08833694]
+BFS winding test        : [True, True, True] (largest cluster)
+BFS winding, any cluster: [True, True, True]
+replicated-image test   : [True, True, True]
+AGREE                   : True
+n_clusters 1, largest_cluster_fraction 1.000, Z 6.192
+overlaps 73, max interpenetration 0.0223
+
+density profile (14 bins across the box, particle counts):
+  x: [157, 169, 249, 262, 193, 199, 210, 239, 195, 183, 219, 325, 219, 181]  empty bins: 0
+  y: [176, 224, 169, 223, 221, 210, 237, 224, 210, 216, 276, 235, 208, 171]  empty bins: 0
+  z: [246, 199, 159, 235, 319, 252, 171, 174, 258, 232, 238, 185, 161, 171]  empty bins: 0
+DONE run B finish
+-rw-rw----+ 1 <user> sjamali  729878 Oct  6 13:15 outputs/runB-eqbase-analysis.json
+-rw-rw----+ 1 <user> sjamali  406583 Oct  6 13:15 outputs/runB-eqbase-extras.json
+-rw-rw----+ 1 <user> sjamali 3048721 Oct  6 13:12 outputs/runB-gel-analysis.json
+-rw-rw----+ 1 <user> sjamali  607570 Oct  6 13:15 outputs/runB-gel-extras.json
+################ table rebuild SKIPPED (SKIP_TABLE=1) ################
+run A: 18 rows -> outputs/arrest-table-A.json  (slopes: 0.911, 0.720, 0.885, 0.890, 0.318, 0.418, 0.645, 0.578, 0.391, 0.309, 0.189, 0.140, 0.211, 0.065, 0.056, 0.111, 0.209, 0.209)
+run B: 14 rows -> outputs/arrest-table-B.json  (slopes: 0.874, 0.898, 0.717, 0.790, 0.621, 0.530, 0.516, 0.457, 0.596, 0.579, 0.357, 0.299, 0.343, 0.460)
+
+################ run A verdict ################
+==================== VERDICT ====================
+verdict                     : gelled
+percolating (sustained 3-D) : True  (began at step 6260000)
+arrested, task criterion    : True   [(a) True, (b) True, (c) True]
+arrested, catalogue test    : True
+arrest_criterion_used       : the task's test: (a) late-window slope 0.209 <= 0.35, (b) satisfied in two successive extensions, (c) potential energy and cluster count flat over the same window
+box                         : L = 27.565 = 13.78 particle diameters, N = 500 -- finite-size effects on a percolation test are not negligible at this size
+
+--- extension table ---
+   gel steps   slope  plateau/R^2  D_eq/D_gel   lccf  nclust      Z   perc  (a)  (b)  (c)  ARR
+----------------------------------------------------------------------------------------------
+  10,000,000   0.911       0.3057        53.6  1.000       1   5.98    xyz False False True   no
+  20,000,000   0.720       0.2612       125.8  1.000       1   6.02    xyz False False True   no
+  30,000,000   0.885       0.4653       105.0  1.000       1   6.07    xyz False False True   no
+  40,000,000   0.890       0.3426       189.7  1.000       1   6.10    xyz False False True   no
+  50,000,000   0.318       0.0732      1105.6  1.000       1   6.11    xyz True False True   no
+  60,000,000   0.418       0.1030       943.0  1.000       1   6.13    xyz False False True   no
+  70,000,000   0.645       0.1973       572.7  1.000       1   6.15    xyz False False True   no
+  80,000,000   0.578       0.1511       854.6  1.000       1   6.16    xyz False False True   no
+  90,000,000   0.391       0.0975      1489.2  1.000       1   6.16    xyz False False True   no
+ 100,000,000   0.309       0.0913      1770.0  1.000       1   6.15    xyz True False True   no
+ 125,000,000   0.189       0.0659      3075.0  1.000       1   6.15    xyz True True True  YES
+ 150,000,000   0.140       0.0559      4352.2  1.000       1   6.16    xyz True True True  YES
+ 175,000,000   0.211       0.0638      4459.8  1.000       1   6.16    xyz True True True  YES
+ 200,000,000   0.065       0.0419      7768.8  1.000       1   6.16    xyz True True True  YES
+ 225,000,000   0.056       0.0414      8865.7  1.000       1   6.16    xyz True True True  YES
+ 250,000,000   0.111       0.0499      8179.2  1.000       1   6.16    xyz True True True  YES
+ 275,000,000   0.209       0.0631      7130.7  1.000       1   6.16    xyz True True True  YES
+ 300,000,000   0.209       0.0670      7347.9  1.000       1   6.16    xyz True True True  YES
+
+--- evidence ---
+{
+  "run_status_from_simulation": "completed",
+  "gelation_steps_run": 300000000,
+  "max_steps_allowed": 300000000,
+  "reached_upper_bound": true,
+  "box_L": 27.564674377441406,
+  "box_L_in_diameters": 13.782337188720703,
+  "N": 500,
+  "bond_cutoff_contact_gap": 2.1,
+  "gelation_started_from_equilibrium_step": 110000,
+  "extension_table": [
+    {
+      "gelation_steps": 10000000,
+      "late_window_slope": 0.911417492212706,
+      "plateau_msd_R2": 0.30574638625708533,
+      "D_ratio_eq_over_gel": 53.642225361166346,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 5.976,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 20000000,
+      "late_window_slope": 0.7200847625841496,
+      "plateau_msd_R2": 0.261151890106107,
+      "D_ratio_eq_over_gel": 125.83557208176191,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.016,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 30000000,
+      "late_window_slope": 0.8851875452769292,
+      "plateau_msd_R2": 0.4653477456100568,
+      "D_ratio_eq_over_gel": 105.0073101350718,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.072,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 40000000,
+      "late_window_slope": 0.889619511494064,
+      "plateau_msd_R2": 0.3426390116553046,
+      "D_ratio_eq_over_gel": 189.66726474857418,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.104,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 50000000,
+      "late_window_slope": 0.318189357289812,
+      "plateau_msd_R2": 0.07321417762056846,
+      "D_ratio_eq_over_gel": 1105.6033311621343,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.108,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": true,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 60000000,
+      "late_window_slope": 0.4176043063784546,
+      "plateau_msd_R2": 0.10299220668941411,
+      "D_ratio_eq_over_gel": 943.0236751324992,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.128,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 70000000,
+      "late_window_slope": 0.6445158398066785,
+      "plateau_msd_R2": 0.1973002366834529,
+      "D_ratio_eq_over_gel": 572.7150663271511,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.152,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 80000000,
+      "late_window_slope": 0.5779175878713214,
+      "plateau_msd_R2": 0.15114152313461468,
+      "D_ratio_eq_over_gel": 854.6481371794589,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.156,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 90000000,
+      "late_window_slope": 0.390818833069259,
+      "plateau_msd_R2": 0.09747507814086252,
+      "D_ratio_eq_over_gel": 1489.181081732891,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.156,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 100000000,
+      "late_window_slope": 0.30921410680380396,
+      "plateau_msd_R2": 0.0913399592067296,
+      "D_ratio_eq_over_gel": 1770.0438287210827,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.148,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": true,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 125000000,
+      "late_window_slope": 0.18911689284858962,
+      "plateau_msd_R2": 0.0658837011863078,
+      "D_ratio_eq_over_gel": 3075.0105717423708,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.152,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": true,
+      "criterion_b": true,
+      "criterion_c": true,
+      "ARRESTED": true
+    },
+    {
+      "gelation_steps": 150000000,
+      "late_window_slope": 0.14040460455225692,
+      "plateau_msd_R2": 0.05591320791922879,
+      "D_ratio_eq_over_gel": 4352.206051081475,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.16,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": true,
+      "criterion_b": true,
+      "criterion_c": true,
+      "ARRESTED": true
+    },
+    {
+      "gelation_steps": 175000000,
+      "late_window_slope": 0.21070098022888248,
+      "plateau_msd_R2": 0.06377190984246665,
+      "D_ratio_eq_over_gel": 4459.811018766726,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.156,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": true,
+      "criterion_b": true,
+      "criterion_c": true,
+      "ARRESTED": true
+    },
+    {
+      "gelation_steps": 200000000,
+      "late_window_slope": 0.06466428824921047,
+      "plateau_msd_R2": 0.04192238201046182,
+      "D_ratio_eq_over_gel": 7768.826290287443,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.156,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": true,
+      "criterion_b": true,
+      "criterion_c": true,
+      "ARRESTED": true
+    },
+    {
+      "gelation_steps": 225000000,
+      "late_window_slope": 0.055577739202246915,
+      "plateau_msd_R2": 0.04135424032402269,
+      "D_ratio_eq_over_gel": 8865.650674859695,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.156,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": true,
+      "criterion_b": true,
+      "criterion_c": true,
+      "ARRESTED": true
+    },
+    {
+      "gelation_steps": 250000000,
+      "late_window_slope": 0.11064523151741548,
+      "plateau_msd_R2": 0.0499053052776489,
+      "D_ratio_eq_over_gel": 8179.209614708636,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.16,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": true,
+      "criterion_b": true,
+      "criterion_c": true,
+      "ARRESTED": true
+    },
+    {
+      "gelation_steps": 275000000,
+      "late_window_slope": 0.20875217810123725,
+      "plateau_msd_R2": 0.0631183504145857,
+      "D_ratio_eq_over_gel": 7130.654453256334,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.16,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": true,
+      "criterion_b": true,
+      "criterion_c": true,
+      "ARRESTED": true
+    },
+    {
+      "gelation_steps": 300000000,
+      "late_window_slope": 0.20927443722898167,
+      "plateau_msd_R2": 0.06704603588646957,
+      "D_ratio_eq_over_gel": 7347.931574948625,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.16,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": true,
+      "criterion_b": true,
+      "criterion_c": true,
+      "ARRESTED": true
+    }
+  ],
+  "arrest_task_test": {
+    "late_window_slope": 0.20927443722898167,
+    "late_window_slope_no_com_removal": 0.9046857105181788,
+    "com_drift_over_window_R": 2.7819943070769497,
+    "window_steps": [
+      225000000,
+      300000000
+    ],
+    "window_n_frames": 7501,
+    "fit_decade_time": [
+      1875.0,
+      18750.0
+    ],
+    "fit_n_points": 25,
+    "n_origins_at_lag_max": 5626,
+    "plateau_msd_R2": 0.06704603588646957,
+    "criterion_a_slope_le_0.35": true,
+    "criterion_b_two_successive": true,
+    "criterion_c_pe_and_nclusters_flat": true,
+    "ARRESTED": true,
+    "slope_trend_over_extensions": [
+      0.911417492212706,
+      0.7200847625841496,
+      0.8851875452769292,
+      0.889619511494064,
+      0.318189357289812,
+      0.4176043063784546,
+      0.6445158398066785,
+      0.5779175878713214,
+      0.390818833069259,
+      0.30921410680380396,
+      0.18911689284858962,
+      0.14040460455225692,
+      0.21070098022888248,
+      0.06466428824921047,
+      0.055577739202246915,
+      0.11064523151741548,
+      0.20875217810123725,
+      0.20927443722898167
+    ],
+    "slope_falling": true,
+    "slope_change_first_to_last": -0.7021430549837243
+  },
+  "arrest_catalogue_test_b": {
+    "D_gel_secant": 5.95964763435285e-07,
+    "D_eq_secant": 0.004379108302802919,
+    "D_ratio_eq_over_gel": 7347.931574948625,
+    "D_ratio_eq_over_gel_from_linear_fit": 16969.88909010114,
+    "potential_energy_flat_over_window": true,
+    "largest_cluster_fraction_flat": true,
+    "satisfied": true
+  },
+  "structural": {
+    "sustained_3d_percolation_10_frames": true,
+    "sustained_3d_percolation_began_at_step": 6260000,
+    "first_step_perc_1d": 390000,
+    "first_step_perc_2d": 390000,
+    "first_step_perc_3d": 6260000,
+    "longest_3d_run_frames": 29375,
+    "percolates_xyz_final_frame": [
+      true,
+      true,
+      true
+    ],
+    "largest_cluster_fraction_final": 1.0,
+    "n_clusters_final": 1,
+    "mean_coordination_final": 6.16,
+    "Z_random_expectation": 0.9261000300968998,
+    "last_quarter_lccf_mean": 1.0,
+    "last_quarter_lccf_std": 0.0,
+    "last_quarter_nclusters_mean": 1.0,
+    "last_quarter_nclusters_std": 0.0,
+    "largest_cluster_fraction_flat": true,
+    "n_clusters_flat": true
+  },
+  "integrity": {
+    "has_nan": false,
+    "n_overlapping_pairs_final": 5,
+    "max_interpenetration_over_run": 0.03024967943425194,
+    "serious_interpenetration": false,
+    "interpenetration_note": "a bonded Morse pair sits at the potential minimum r0 = 2R and rattles about it with rms sqrt(kT/(2 D0 kappa^2)) = 0.0053, so a few pairs per frame fall below the 2R - 0.01 overlap threshold by a few thousandths of R.  That is thermal motion in the bond, not integrator failure; failure would show as interpenetration growing to a sizeable fraction of R.",
+    "kinetic_temperature_mean": 0.09997092467490451,
+    "kT_target": 0.1,
+    "kT_drift_vs_target_fraction": -0.00029075325095495597,
+    "kT_runaway": false
+  },
+  "thermodynamic": {
+    "potential_energy_final": -2873.2730946593238,
+    "potential_energy_trend": "flat",
+    "potential_energy_drift_over_late_window": 4.467866225969604e-06,
+    "pressure_mean": -0.004153084311370048,
+    "tps": 13447.36728364191
+  },
+  "dynamical": {
+    "measurement": "WHOLE RUN, all time origins -- this is what the catalogue standard fig_msd.png plots.  It is NOT the arrest number: averaging over the whole run mixes the fast early aggregation stage into the answer and understates the slowdown.  The arrest number is in evidence[\"arrest_task_test\"], measured on the last quarter only.",
+    "gel_loglog_slope_late": 1.0780075984098887,
+    "gel_regime": "diffusive",
+    "gel_D_effective": 2.3010456018906852e-05,
+    "equilibrium_D": 0.004350454626027479,
+    "D_ratio_gel_over_equilibrium": 0.00528920722014709,
+    "msd_ratio_at_max_common_lag": 0.030566169073514855,
+    "equilibrium_loglog_slope_late": 0.9988725806067236,
+    "equilibrium_regime": "diffusive"
+  },
+  "equilibration_baseline": {
+    "verdict": "EQUILIBRATED",
+    "zero_overlap_window_start_step": 10000,
+    "gel_start_step_used": 110000,
+    "why_later_than_zero_overlap": "overlaps clear at step 1,000 but Z is still 0.56 there; the catalogue also requires Z measurably below the random-placement expectation, which is only true once Z settles at ~0.17",
+    "Z_measured": 0.17215999999999995,
+    "Z_random_expectation": 0.9261000300968998,
+    "largest_cluster_fraction_final": 0.008,
+    "percolates_final_frame": [
+      false,
+      false,
+      false
+    ],
+    "equilibrium_loglog_slope": 0.9988725806067236,
+    "equilibrium_regime": "diffusive",
+    "equilibrium_D": 0.004350454626027479
+  }
+}
+
+recommended_next_step       : The state point is settled and arrested by the task's own criterion. Repeat with independent seeds and at larger N to bound the finite-size effect (box = 13.8 diameters). D0 is already 20 kT, so raising D0 is NOT the useful lever.
+
+wrote outputs/runA-verdict.json
+
+################ run A slope trend ################
+=== late-window slope against run length ===
+  all six points     : d(slope)/d(decade) = -0.6261, intercept 5.3783
+                       reaches 0.35 at 10^8.03 = 1.08e+08 steps
+  excluding 1e7      : d(slope)/d(decade) = -0.6686, intercept 5.7237
+                       reaches 0.35 at 10^8.04 = 1.09e+08 steps
+  last five points   : mean 0.3731, s.d. 0.2665  <- flat within its own scatter
+
+=== how far the colloids actually move at the longest lag ===
+   gel steps   lag_max   MSD/R^2   rms/R   free MSD  free rms  slowdown
+-----------------------------------------------------------------------
+  10,000,000       620    0.3057   0.553       16.3      4.04        53
+  20,000,000      1250    0.2612   0.511       32.8      5.73       126
+  30,000,000      1870    0.4653   0.682       49.1      7.01       106
+  40,000,000      2500    0.3426   0.585       65.7      8.10       192
+  50,000,000      3120    0.0732   0.271       82.0      9.05      1120
+  60,000,000      3750    0.1030   0.321       98.5      9.93       957
+  70,000,000      4370    0.1973   0.444      114.8     10.72       582
+  80,000,000      5000    0.1511   0.389      131.4     11.46       869
+  90,000,000      5620    0.0975   0.312      147.7     12.15      1515
+ 100,000,000      6250    0.0913   0.302      164.2     12.81      1798
+ 125,000,000      7810    0.0659   0.257      205.2     14.32      3115
+ 150,000,000      9370    0.0559   0.236      246.2     15.69      4403
+ 175,000,000     10930    0.0638   0.253      287.2     16.95      4503
+ 200,000,000     12500    0.0419   0.205      328.4     18.12      7834
+ 225,000,000     14060    0.0414   0.203      369.4     19.22      8933
+ 250,000,000     15620    0.0499   0.223      410.4     20.26      8224
+ 275,000,000     17180    0.0631   0.251      451.4     21.25      7152
+ 300,000,000     18750    0.0670   0.259      492.6     22.20      7348
+
+wrote outputs/runA-arrest-trend.json
+
+################ run A protocol sensitivity ################
+=== sensitivity of the late-window slope to the protocol choices ===
+                    window            lag_max  decades   COM  origins   slope
+-----------------------------------------------------------------------------
+                 last half    0.500 of window      1.0   yes     7501   0.132
+                 last half    0.250 of window      1.0   yes    11251   0.154
+                 last half    0.125 of window      1.0   yes    13126   0.149
+   last quarter (the task)    0.500 of window      1.0   yes     3751   0.207
+   last quarter (the task)    0.250 of window      1.0   yes     5626   0.209
+   last quarter (the task)    0.125 of window      1.0   yes     6564   0.171
+   last quarter (the task)    0.250 of window      1.0    NO     5626   0.905
+   last quarter (the task)    0.250 of window      0.5   yes     5626   0.239
+   last quarter (the task)    0.250 of window      2.0   yes     5626   0.195
+               last eighth    0.500 of window      1.0   yes     1876   0.149
+               last eighth    0.250 of window      1.0   yes     2814   0.172
+               last eighth    0.125 of window      1.0   yes     3283   0.178
+
+slope range over all variants: 0.132 to 0.905
+any variant <= 0.35: True
+
+at least one window/lag choice falls to or below 0.35, so the answer DOES depend on the protocol choices and must be reported that way
+
+wrote outputs/runA-arrest-sensitivity.json
+
+################ run B verdict ################
+==================== VERDICT ====================
+verdict                     : gelled
+percolating (sustained 3-D) : True  (began at step 4200000)
+arrested, task criterion    : False   [(a) False, (b) False, (c) True]
+arrested, catalogue test    : True
+arrest_criterion_used       : the catalogue's test (b): D(equilibrium)/D(gel) = 2410 >= 10 with settled potential energy and a flat largest-cluster fraction.  The task's test (a) is NOT met: the late-window slope is 0.460 > 0.35
+box                         : L = 50.088 = 25.04 particle diameters, N = 3000 -- finite-size effects on a percolation test are not negligible at this size
+
+--- extension table ---
+   gel steps   slope  plateau/R^2  D_eq/D_gel   lccf  nclust      Z   perc  (a)  (b)  (c)  ARR
+----------------------------------------------------------------------------------------------
+  10,000,000   0.874       0.3106        52.9  0.952       7   6.01    xyz False False True   no
+  20,000,000   0.898       0.3726        88.1  0.980       4   6.08    xyz False False False   no
+  30,000,000   0.717       0.2300       212.4  0.986       2   6.12    xyz False False False   no
+  40,000,000   0.790       0.2627       247.7  1.000       1   6.15    xyz False False False   no
+  50,000,000   0.621       0.1567       517.1  1.000       1   6.16    xyz False False True   no
+  60,000,000   0.530       0.1260       770.3  1.000       1   6.16    xyz False False True   no
+  70,000,000   0.516       0.1314       859.1  1.000       1   6.17    xyz False False True   no
+  80,000,000   0.457       0.1156      1116.0  1.000       1   6.18    xyz False False True   no
+  90,000,000   0.596       0.1528       948.3  1.000       1   6.18    xyz False False True   no
+ 100,000,000   0.579       0.1465      1098.7  1.000       1   6.18    xyz False False True   no
+ 125,000,000   0.357       0.0862      2330.7  1.000       1   6.18    xyz False False True   no
+ 150,000,000   0.299       0.0821      2936.4  1.000       1   6.18    xyz True False True   no
+ 175,000,000   0.343       0.0960      2926.5  1.000       1   6.18    xyz True True True  YES
+ 200,000,000   0.460       0.1334      2410.5  1.000       1   6.19    xyz False False True   no
+
+--- evidence ---
+{
+  "run_status_from_simulation": "completed",
+  "gelation_steps_run": 200000000,
+  "max_steps_allowed": 200000000,
+  "reached_upper_bound": true,
+  "box_L": 50.08833694458008,
+  "box_L_in_diameters": 25.04416847229004,
+  "N": 3000,
+  "bond_cutoff_contact_gap": 2.1,
+  "gelation_started_from_equilibrium_step": 92000,
+  "extension_table": [
+    {
+      "gelation_steps": 10000000,
+      "late_window_slope": 0.8739496381673666,
+      "plateau_msd_R2": 0.3105672069752694,
+      "D_ratio_eq_over_gel": 52.93196628630524,
+      "largest_cluster_fraction": 0.951667,
+      "n_clusters": 7,
+      "mean_coordination": 6.014667,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 20000000,
+      "late_window_slope": 0.8981546364878087,
+      "plateau_msd_R2": 0.3726233430183688,
+      "D_ratio_eq_over_gel": 88.07012148406656,
+      "largest_cluster_fraction": 0.979667,
+      "n_clusters": 4,
+      "mean_coordination": 6.083333,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": false,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 30000000,
+      "late_window_slope": 0.7166119575863715,
+      "plateau_msd_R2": 0.23002273726941372,
+      "D_ratio_eq_over_gel": 212.43838957784928,
+      "largest_cluster_fraction": 0.985667,
+      "n_clusters": 2,
+      "mean_coordination": 6.118,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": false,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 40000000,
+      "late_window_slope": 0.7896341722375608,
+      "plateau_msd_R2": 0.26272977275668813,
+      "D_ratio_eq_over_gel": 247.7117028818565,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.146667,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": false,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 50000000,
+      "late_window_slope": 0.6210088833160354,
+      "plateau_msd_R2": 0.15665625866380953,
+      "D_ratio_eq_over_gel": 517.062472018199,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.156,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 60000000,
+      "late_window_slope": 0.5296280705272223,
+      "plateau_msd_R2": 0.1260246800778506,
+      "D_ratio_eq_over_gel": 770.2746503419003,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.16,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 70000000,
+      "late_window_slope": 0.5161244687189228,
+      "plateau_msd_R2": 0.13141224852418304,
+      "D_ratio_eq_over_gel": 859.0555532258593,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.172,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 80000000,
+      "late_window_slope": 0.4573430186681151,
+      "plateau_msd_R2": 0.11558388832523966,
+      "D_ratio_eq_over_gel": 1116.0411624145618,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.177333,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 90000000,
+      "late_window_slope": 0.5961684505642378,
+      "plateau_msd_R2": 0.1527685802785547,
+      "D_ratio_eq_over_gel": 948.2646890316972,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.182,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 100000000,
+      "late_window_slope": 0.5787134199275895,
+      "plateau_msd_R2": 0.14654764718983448,
+      "D_ratio_eq_over_gel": 1098.7383444082454,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.184667,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 125000000,
+      "late_window_slope": 0.3565108687909069,
+      "plateau_msd_R2": 0.0862491487486308,
+      "D_ratio_eq_over_gel": 2330.6722851491377,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.182667,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 150000000,
+      "late_window_slope": 0.2989884658967427,
+      "plateau_msd_R2": 0.08206642178289447,
+      "D_ratio_eq_over_gel": 2936.3772402385775,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.184,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": true,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    },
+    {
+      "gelation_steps": 175000000,
+      "late_window_slope": 0.34280002179908453,
+      "plateau_msd_R2": 0.09604961226464855,
+      "D_ratio_eq_over_gel": 2926.5356715889834,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.184667,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": true,
+      "criterion_b": true,
+      "criterion_c": true,
+      "ARRESTED": true
+    },
+    {
+      "gelation_steps": 200000000,
+      "late_window_slope": 0.4597123642567557,
+      "plateau_msd_R2": 0.13337405239428002,
+      "D_ratio_eq_over_gel": 2410.463138861554,
+      "largest_cluster_fraction": 1.0,
+      "n_clusters": 1,
+      "mean_coordination": 6.192,
+      "percolates_xyz": [
+        true,
+        true,
+        true
+      ],
+      "criterion_a": false,
+      "criterion_b": false,
+      "criterion_c": true,
+      "ARRESTED": false
+    }
+  ],
+  "arrest_task_test": {
+    "late_window_slope": 0.4597123642567557,
+    "late_window_slope_no_com_removal": 0.6161516081307664,
+    "com_drift_over_window_R": 0.3709728228973427,
+    "window_steps": [
+      150000000,
+      200000000
+    ],
+    "window_n_frames": 5001,
+    "fit_decade_time": [
+      1250.0,
+      12500.0
+    ],
+    "fit_n_points": 24,
+    "n_origins_at_lag_max": 3751,
+    "plateau_msd_R2": 0.13337405239428002,
+    "criterion_a_slope_le_0.35": false,
+    "criterion_b_two_successive": false,
+    "criterion_c_pe_and_nclusters_flat": true,
+    "ARRESTED": false,
+    "slope_trend_over_extensions": [
+      0.8739496381673666,
+      0.8981546364878087,
+      0.7166119575863715,
+      0.7896341722375608,
+      0.6210088833160354,
+      0.5296280705272223,
+      0.5161244687189228,
+      0.4573430186681151,
+      0.5961684505642378,
+      0.5787134199275895,
+      0.3565108687909069,
+      0.2989884658967427,
+      0.34280002179908453,
+      0.4597123642567557
+    ],
+    "slope_falling": true,
+    "slope_change_first_to_last": -0.4142372739106109
+  },
+  "arrest_catalogue_test_b": {
+    "D_gel_secant": 1.7783206985904003e-06,
+    "D_eq_secant": 0.0042865764930266875,
+    "D_ratio_eq_over_gel": 2410.463138861554,
+    "D_ratio_eq_over_gel_from_linear_fit": 3337.101093352292,
+    "potential_energy_flat_over_window": true,
+    "largest_cluster_fraction_flat": true,
+    "satisfied": true
+  },
+  "structural": {
+    "sustained_3d_percolation_10_frames": true,
+    "sustained_3d_percolation_began_at_step": 4200000,
+    "first_step_perc_1d": 700000,
+    "first_step_perc_2d": 2800000,
+    "first_step_perc_3d": 4200000,
+    "longest_3d_run_frames": 1959,
+    "percolates_xyz_final_frame": [
+      true,
+      true,
+      true
+    ],
+    "largest_cluster_fraction_final": 1.0,
+    "n_clusters_final": 1,
+    "mean_coordination_final": 6.192,
+    "Z_random_expectation": 0.9261000579075114,
+    "last_quarter_lccf_mean": 1.0,
+    "last_quarter_lccf_std": 0.0,
+    "last_quarter_nclusters_mean": 1.0,
+    "last_quarter_nclusters_std": 0.0,
+    "largest_cluster_fraction_flat": true,
+    "n_clusters_flat": true
+  },
+  "integrity": {
+    "has_nan": false,
+    "n_overlapping_pairs_final": 73,
+    "max_interpenetration_over_run": 0.029993442246093682,
+    "serious_interpenetration": false,
+    "interpenetration_note": "a bonded Morse pair sits at the potential minimum r0 = 2R and rattles about it with rms sqrt(kT/(2 D0 kappa^2)) = 0.0053, so a few pairs per frame fall below the 2R - 0.01 overlap threshold by a few thousandths of R.  That is thermal motion in the bond, not integrator failure; failure would show as interpenetration growing to a sizeable fraction of R.",
+    "kinetic_temperature_mean": 0.10000169039586598,
+    "kT_target": 0.1,
+    "kT_drift_vs_target_fraction": 1.690395865977523e-05,
+    "kT_runaway": false
+  },
+  "thermodynamic": {
+    "potential_energy_final": -17331.90088911703,
+    "potential_energy_trend": "flat",
+    "potential_energy_drift_over_late_window": -0.0017153184555424564,
+    "pressure_mean": -0.004126107303461398,
+    "tps": 9400.151668990298
+  },
+  "dynamical": {
+    "measurement": "WHOLE RUN, all time origins -- this is what the catalogue standard fig_msd.png plots.  It is NOT the arrest number: averaging over the whole run mixes the fast early aggregation stage into the answer and understates the slowdown.  The arrest number is in evidence[\"arrest_task_test\"], measured on the last quarter only.",
+    "gel_loglog_slope_late": 0.6863883527063201,
+    "gel_regime": "sub-diffusive",
+    "gel_D_effective": 6.761603552908523e-06,
+    "equilibrium_D": 0.004273351339925047,
+    "D_ratio_gel_over_equilibrium": 0.0015822718552851588,
+    "msd_ratio_at_max_common_lag": 0.007259643124203916,
+    "equilibrium_loglog_slope_late": 0.9913362145112877,
+    "equilibrium_regime": "diffusive"
+  },
+  "equilibration_baseline": {
+    "verdict": "EQUILIBRATED",
+    "zero_overlap_window_start_step": 1000,
+    "gel_start_step_used": 92000,
+    "why_later_than_zero_overlap": "overlaps clear at step 1,000 but Z is still 0.56 there; the catalogue also requires Z measurably below the random-placement expectation, which is only true once Z settles at ~0.17",
+    "Z_measured": 0.164552,
+    "Z_random_expectation": 0.9261000579075114,
+    "largest_cluster_fraction_final": 0.0013333333333333333,
+    "percolates_final_frame": [
+      false,
+      false,
+      false
+    ],
+    "equilibrium_loglog_slope": 0.9913362145112877,
+    "equilibrium_regime": "diffusive",
+    "equilibrium_D": 0.004273351339925047
+  }
+}
+
+recommended_next_step       : Structurally and dynamically this is a gel, but the task's slope criterion was not met within the step budget. The useful next move is more time, not more D0: the slope is still falling, so extend beyond 1e8 steps, or run at higher phi where the network is stiffer and the slope falls faster. D0 is already 20 kT, so raising it is NOT the lever. Repeat with independent seeds and at larger N to bound the finite-size effect -- this box is only 25.0 diameters across.
+
+wrote outputs/runB-verdict.json
+
+################ run B slope trend ################
+=== late-window slope against run length ===
+  all six points     : d(slope)/d(decade) = -0.4638, intercept 4.1975
+                       reaches 0.35 at 10^8.30 = 1.97e+08 steps
+  excluding 1e7      : d(slope)/d(decade) = -0.5260, intercept 4.6928
+                       reaches 0.35 at 10^8.26 = 1.81e+08 steps
+  last five points   : mean 0.5509, s.d. 0.1701  <- flat within its own scatter
+
+=== how far the colloids actually move at the longest lag ===
+   gel steps   lag_max   MSD/R^2   rms/R   free MSD  free rms  slowdown
+-----------------------------------------------------------------------
+  10,000,000       620    0.3106   0.557       15.9      3.99        51
+  20,000,000      1250    0.3726   0.610       32.1      5.67        86
+  30,000,000      1870    0.2300   0.480       48.1      6.94       209
+  40,000,000      2500    0.2627   0.513       64.3      8.02       245
+  50,000,000      3120    0.1567   0.396       80.2      8.96       512
+  60,000,000      3750    0.1260   0.355       96.4      9.82       765
+  70,000,000      4370    0.1314   0.363      112.4     10.60       855
+  80,000,000      5000    0.1156   0.340      128.6     11.34      1113
+  90,000,000      5620    0.1528   0.391      144.5     12.02       946
+ 100,000,000      6250    0.1465   0.383      160.7     12.68      1097
+ 125,000,000      7810    0.0862   0.294      200.9     14.17      2329
+ 150,000,000      9370    0.0821   0.286      241.0     15.52      2937
+ 175,000,000     10930    0.0960   0.310      281.1     16.77      2927
+ 200,000,000     12500    0.1334   0.365      321.5     17.93      2410
+
+wrote outputs/runB-arrest-trend.json
+
+################ run B protocol sensitivity ################
+=== sensitivity of the late-window slope to the protocol choices ===
+                    window            lag_max  decades   COM  origins   slope
+-----------------------------------------------------------------------------
+                 last half    0.500 of window      1.0   yes     5001   0.568
+                 last half    0.250 of window      1.0   yes     7501   0.454
+                 last half    0.125 of window      1.0   yes     8751   0.384
+   last quarter (the task)    0.500 of window      1.0   yes     2501   0.622
+   last quarter (the task)    0.250 of window      1.0   yes     3751   0.460
+   last quarter (the task)    0.125 of window      1.0   yes     4376   0.366
+   last quarter (the task)    0.250 of window      1.0    NO     3751   0.616
+   last quarter (the task)    0.250 of window      0.5   yes     3751   0.600
+   last quarter (the task)    0.250 of window      2.0   yes     3751   0.402
+               last eighth    0.500 of window      1.0   yes     1251   0.314
+               last eighth    0.250 of window      1.0   yes     1876   0.275
+               last eighth    0.125 of window      1.0   yes     2189   0.309
+
+slope range over all variants: 0.275 to 0.622
+any variant <= 0.35: True
+
+at least one window/lag choice falls to or below 0.35, so the answer DOES depend on the protocol choices and must be reported that way
+
+wrote outputs/runB-arrest-sensitivity.json
+DONE verdicts
+################ run A catalogue figures ################
+=== per-run catalogue figures, run A -> figures/runA ===
+  wrote figures/runA/fig_msd.png
+  wrote figures/runA/fig_temperature.png
+  wrote figures/runA/fig_energy.png
+  wrote figures/runA/fig_coordination.png
+  wrote figures/runA/fig_percolation.png
+  wrote figures/runA/fig_clusters.png
+  wrote figures/runA/fig_overlap.png
+  wrote figures/runA/fig_gofr.png
+  wrote figures/runA/fig_sofq.png
+  wrote figures/runA/fig_poresize.png
+################ run B catalogue figures ################
+=== per-run catalogue figures, run B -> figures/runB ===
+  wrote figures/runB/fig_msd.png
+  wrote figures/runB/fig_temperature.png
+  wrote figures/runB/fig_energy.png
+  wrote figures/runB/fig_coordination.png
+  wrote figures/runB/fig_percolation.png
+  wrote figures/runB/fig_clusters.png
+  wrote figures/runB/fig_overlap.png
+  wrote figures/runB/fig_gofr.png
+  wrote figures/runB/fig_sofq.png
+  wrote figures/runB/fig_poresize.png
+################ combined task figures ################
+=== combined task figures -> figures ===
+  wrote figures/fig_arrest.png
+  wrote figures/fig_percolation.png
+  wrote figures/fig_density_profile.png
+DONE figures
+figures:
+total 468
+drwxrws---+ 2 <user> sjamali   4096 Oct  6 13:26 .
+drwxrws---+ 2 <user> sjamali   4096 Oct  6 13:07 ..
+-rw-rw----+ 1 <user> sjamali 239438 Oct  6 13:26 fig_arrest.png
+-rw-rw----+ 1 <user> sjamali 140687 Oct  6 13:26 fig_density_profile.png
+-rw-rw----+ 1 <user> sjamali  97945 Oct  6 13:26 fig_percolation.png
+drwxrws---+ 2 <user> sjamali   4096 Oct  6 13:26 runA
+drwxrws---+ 2 <user> sjamali   4096 Oct  6 13:26 runB
+
+figures/runA:
+total 1962
+drwxrws---+ 2 <user> sjamali    4096 Oct  6 13:26 .
+drwxrws---+ 2 <user> sjamali    4096 Oct  6 13:26 ..
+-rw-rw----+ 1 <user> sjamali   51793 Oct  6 13:26 fig_clusters.png
+-rw-rw----+ 1 <user> sjamali   51907 Oct  6 13:26 fig_coordination.png
+-rw-rw----+ 1 <user> sjamali   77169 Oct  6 13:26 fig_energy.png
+-rw-rw----+ 1 <user> sjamali   81286 Oct  6 13:26 fig_gofr.png
+-rw-rw----+ 1 <user> sjamali  108558 Oct  6 13:26 fig_msd.png
+-rw-rw----+ 1 <user> sjamali   96038 Oct  6 13:26 fig_overlap.png
+-rw-rw----+ 1 <user> sjamali   85445 Oct  6 13:26 fig_percolation.png
+-rw-rw----+ 1 <user> sjamali  165889 Oct  6 13:26 fig_poresize.png
+-rw-rw----+ 1 <user> sjamali 1049956 Oct  6 13:00 fig_render.png
+-rw-rw----+ 1 <user> sjamali   97152 Oct  6 13:26 fig_sofq.png
+-rw-rw----+ 1 <user> sjamali  140406 Oct  6 13:26 fig_temperature.png
+drwxrws---+ 2 <user> sjamali    4096 Oct  6 12:48 tiles
+
+figures/runB:
+total 2336
+drwxrws---+ 2 <user> sjamali    4096 Oct  6 13:26 .
+drwxrws---+ 2 <user> sjamali    4096 Oct  6 13:26 ..
+-rw-rw----+ 1 <user> sjamali   54292 Oct  6 13:26 fig_clusters.png
+-rw-rw----+ 1 <user> sjamali   55572 Oct  6 13:26 fig_coordination.png
+-rw-rw----+ 1 <user> sjamali   72426 Oct  6 13:26 fig_energy.png
+-rw-rw----+ 1 <user> sjamali   77700 Oct  6 13:26 fig_gofr.png
+-rw-rw----+ 1 <user> sjamali  106874 Oct  6 13:26 fig_msd.png
+-rw-rw----+ 1 <user> sjamali  112622 Oct  6 13:26 fig_overlap.png
+-rw-rw----+ 1 <user> sjamali   86662 Oct  6 13:26 fig_percolation.png
+-rw-rw----+ 1 <user> sjamali  183870 Oct  6 13:26 fig_poresize.png
+-rw-rw----+ 1 <user> sjamali 1418197 Oct  6 13:02 fig_render.png
+-rw-rw----+ 1 <user> sjamali   97961 Oct  6 13:26 fig_sofq.png
+-rw-rw----+ 1 <user> sjamali  123055 Oct  6 13:26 fig_temperature.png
+drwxrws---+ 2 <user> sjamali    4096 Oct  6 12:48 tiles
+[mcp] exit=0 wall_s=2054 end=2026-10-06T13:26:38-04:00

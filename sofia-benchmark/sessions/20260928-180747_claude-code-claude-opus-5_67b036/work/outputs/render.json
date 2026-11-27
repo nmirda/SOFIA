@@ -1,0 +1,23 @@
+{
+  "image_paths": [
+    "figures/render_gel_front.png",
+    "figures/render_gel_right.png",
+    "figures/render_gel_top.png",
+    "figures/render_gel_perspective.png",
+    "figures/fig_render.png"
+  ],
+  "frame_rendered": 10000,
+  "n_frames": 10001,
+  "timestep_rendered": 100000000,
+  "view_list": [
+    "front",
+    "right",
+    "top",
+    "perspective"
+  ],
+  "gsd": "outputs/Gelation-BD-part00.gsd",
+  "size": [
+    700,
+    700
+  ]
+}

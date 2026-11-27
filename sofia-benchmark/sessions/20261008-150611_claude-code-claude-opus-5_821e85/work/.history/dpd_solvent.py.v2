@@ -1,0 +1,203 @@
+"""Single-component DPD solvent, HOOMD-blue 4.2.1-mod (RHEOINF fork).
+
+The model is the one fixed by task `solvent-kT`:
+
+    N beads, mass m = 1, number density rho = 3  ->  L = (N/rho)**(1/3)
+    conservative repulsion   A0 = 25 kT / r_c      (scales WITH kT)
+    DPD thermostat friction  gamma = 4.5
+    NVE (ConstantVolume, thermostat=None), dt = 0.01
+    1e5 production steps, GSD written every 10 time units
+    unit map: r_c = 1 nm, tau = 1 ps
+
+Two pair objects are supported so the two can be cross-checked against each
+other:
+
+  pair="dpdmorse"  hoomd.md.pair.DPDMorse, the fork's own potential, with the
+                   attraction off.  Verified from the evaluator source
+                   (hoomd/md/EvaluatorPairDPDThermoDPDMorse.h): for typei==0 or
+                   typej==0 it takes the "solvent" branch and evaluates exactly
+                   the Groot-Warren conservative + dissipative + random force,
+                   with no Morse, no lubrication and no contact force.  The
+                   evaluator works in the SURFACE-SURFACE separation
+                   h_ij = r_ij - radsum and hard-codes `radsum -= 0.5` for every
+                   particle whose typeid is 0, so the solvent MUST be created
+                   with diameter 1.0 for h_ij to equal r_ij.  That is asserted
+                   below.
+  pair="dpd"       hoomd.md.pair.DPD, stock HOOMD, textbook Groot-Warren.  No
+                   diameter dependence at all.
+
+With solvent diameter 1.0 the two are algebraically identical; a cross-check
+job runs both.
+"""
+
+import gsd.hoomd
+import hoomd
+import numpy as np
+
+R_SOLVENT_DIAMETER = 1.0  # required by the DPDMorse evaluator's typeid-0 branch
+GAMMA = 4.5
+RHO = 3.0
+R_C = 1.0
+A0_OVER_KT = 25.0
+
+
+def box_edge(n_particles, rho=RHO):
+    return (n_particles / rho) ** (1.0 / 3.0)
+
+
+def make_initial_frame(n_particles, rng_seed, rho=RHO):
+    """Random uniform placement of N identical soft beads in a cubic box."""
+    L = box_edge(n_particles, rho)
+    rng = np.random.default_rng(rng_seed)
+    frame = gsd.hoomd.Frame()
+    frame.configuration.box = [L, L, L, 0, 0, 0]
+    frame.particles.N = n_particles
+    frame.particles.types = ["A"]
+    frame.particles.typeid = np.zeros(n_particles, dtype=np.uint32)
+    frame.particles.mass = np.ones(n_particles, dtype=np.float32)
+    frame.particles.diameter = np.full(
+        n_particles, R_SOLVENT_DIAMETER, dtype=np.float32
+    )
+    frame.particles.position = rng.uniform(-0.5 * L, 0.5 * L, size=(n_particles, 3))
+    frame.particles.velocity = np.zeros((n_particles, 3), dtype=np.float32)
+    frame.particles.image = np.zeros((n_particles, 3), dtype=np.int32)
+    return frame
+
+
+def build_forces(kT, pair, nlist, r_c=R_C, gamma=GAMMA):
+    if pair == "dpdmorse":
+        f = hoomd.md.pair.DPDMorse(nlist=nlist, kT=kT, default_r_cut=r_c)
+        f.params[("A", "A")] = dict(
+            A0=A0_OVER_KT * kT / r_c,
+            gamma=gamma,
+            D0=0.0,       # attraction OFF -> pure solvent
+            alpha=30.0,   # unused in the D0==0 / typeid-0 branch; template value
+            r0=0.0,
+            eta=0.0,      # lubrication OFF
+            f_contact=0.0,
+            rcut=r_c,     # surface-surface cutoff; == r_c because radsum == 0
+        )
+        f.r_cut[("A", "A")] = r_c
+    elif pair == "dpd":
+        f = hoomd.md.pair.DPD(nlist=nlist, kT=kT, default_r_cut=r_c)
+        f.params[("A", "A")] = dict(A=A0_OVER_KT * kT / r_c, gamma=gamma)
+    else:
+        raise ValueError(f"unknown pair {pair!r}")
+    return f
+
+
+def zero_net_momentum(state):
+    with state.cpu_local_snapshot as snap:
+        v = snap.particles.velocity
+        m = snap.particles.mass
+        p = (v * m[:, None]).sum(axis=0)
+        v -= p / m.sum()
+
+
+def run_one(
+    kT,
+    seed,
+    out,
+    n_particles=300,
+    dt=0.01,
+    steps=100000,
+    write_dt=10.0,
+    equil_time=200.0,
+    pair="dpdmorse",
+    device=None,
+    nlist_buffer=0.1,
+):
+    """Equilibrate, then run the fixed production protocol and write `out`.
+
+    Returns a dict of run metadata.
+    """
+    L = box_edge(n_particles)
+    r_cut_plus_buffer = R_C + nlist_buffer
+    if r_cut_plus_buffer >= 0.5 * L:
+        raise ValueError(
+            f"r_cut+buffer {r_cut_plus_buffer} >= L/2 {0.5 * L} -- minimum image broken"
+        )
+
+    period = int(round(write_dt / dt))
+    equil_steps = int(round(equil_time / dt))
+
+    dev = device or hoomd.device.CPU()
+    sim = hoomd.Simulation(device=dev, seed=int(seed))
+    sim.create_state_from_snapshot(make_initial_frame(n_particles, seed))
+
+    snap = sim.state.get_snapshot()
+    if snap.communicator.rank == 0:
+        assert np.allclose(snap.particles.diameter, R_SOLVENT_DIAMETER), (
+            "DPDMorse subtracts 0.5 per typeid-0 particle; diameter must be 1.0"
+        )
+
+    sim.state.thermalize_particle_momenta(filter=hoomd.filter.All(), kT=kT)
+    zero_net_momentum(sim.state)
+
+    nlist = hoomd.md.nlist.Cell(buffer=nlist_buffer)
+    forces = build_forces(kT, pair, nlist)
+    nve = hoomd.md.methods.ConstantVolume(filter=hoomd.filter.All(), thermostat=None)
+    sim.operations.integrator = hoomd.md.Integrator(
+        dt=dt, forces=[forces], methods=[nve]
+    )
+
+    # ---- equilibration (NOT part of the fixed 1e5-step production protocol)
+    if equil_steps > 0:
+        sim.run(equil_steps)
+
+    thermo = hoomd.md.compute.ThermodynamicQuantities(filter=hoomd.filter.All())
+    sim.operations.computes.append(thermo)
+    logger = hoomd.logging.Logger()
+    logger.add(
+        thermo,
+        quantities=[
+            "kinetic_temperature",
+            "potential_energy",
+            "kinetic_energy",
+            "pressure",
+            "translational_degrees_of_freedom",
+        ],
+    )
+    logger.add(sim, quantities=["timestep", "tps"])
+
+    # The step counter CANNOT be reset once the state exists (HOOMD 4.2.1 raises
+    # "State must not be set to change timestep"), so the production stage just
+    # continues the counter.  The GSD trigger is phase-anchored to the first
+    # production step and every lag time is derived from frame-to-frame step
+    # DIFFERENCES, never from absolute step numbers.
+    step0 = int(sim.timestep)
+    gsd_writer = hoomd.write.GSD(
+        trigger=hoomd.trigger.Periodic(period, phase=step0 % period),
+        filename=out,
+        filter=hoomd.filter.All(),
+        mode="wb",
+        dynamic=["property", "momentum", "attribute"],
+        logger=logger,
+    )
+    sim.operations.writers.append(gsd_writer)
+
+    sim.run(steps, write_at_start=True)
+    gsd_writer.flush()
+
+    meta = dict(
+        kT=float(kT),
+        seed=int(seed),
+        N=int(n_particles),
+        rho=RHO,
+        L=float(L),
+        dt=float(dt),
+        steps=int(steps),
+        period=int(period),
+        write_dt=float(write_dt),
+        equil_steps=int(equil_steps),
+        production_step0=step0,
+        pair=pair,
+        gamma=GAMMA,
+        A0=float(A0_OVER_KT * kT / R_C),
+        r_cut=R_C,
+        nlist_buffer=float(nlist_buffer),
+        out=out,
+        tps=float(sim.tps),
+        n_frames_expected=int(steps // period) + 1,
+    )
+    return meta

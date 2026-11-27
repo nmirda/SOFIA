@@ -1,0 +1,3 @@
+file 7: frame 150, step 1600000, 105 drawn, stored radius 0.1-0.1
+file 2 both: frame 150, 105 colloids r=1, 5272 solvent r=0.5
+wrote gsd_fig_render_paper.png

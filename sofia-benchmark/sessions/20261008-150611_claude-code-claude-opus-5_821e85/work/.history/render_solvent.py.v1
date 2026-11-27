@@ -1,0 +1,112 @@
+"""Render one frame of the N = 300 DPD solvent from four viewpoints.
+
+Runs under /projects/props/Narges/software/postproc-venv/bin/python with that
+venv's gllibs on LD_LIBRARY_PATH (otherwise the import dies with
+'libOpenGL.so.0: cannot open shared object file').
+
+Two practical notes carried over from the earlier colloid renders in this
+library:
+  * OSPRay honours per-particle transparency; Tachyon in ovito 3.15.5 treats it
+    as an opaque/not-opaque flag, so OSPRay is used here.
+  * zoom_all() fits the simulation CELL, not the particle surfaces, so spheres
+    sitting on the periodic boundary get clipped; the camera field of view is
+    widened by --margin to avoid that.
+
+The beads are drawn at radius 0.5 r_c, which is the nominal DPD bead size the
+fork's evaluator assumes for a typeid-0 solvent.  They visibly overlap: that is
+the soft potential doing what it is supposed to do, not a rendering error.
+"""
+
+import argparse
+import os
+
+import numpy as np
+from ovito.io import import_file
+from ovito.vis import OSPRayRenderer, TachyonRenderer, Viewport
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gsd", required=True)
+    ap.add_argument("--frame", type=int, default=-1)
+    ap.add_argument("--size", type=int, nargs=2, default=[760, 760])
+    ap.add_argument("--samples-per-pixel", type=int, default=10)
+    ap.add_argument("--renderer", default="ospray")
+    ap.add_argument("--margin", type=float, default=1.25)
+    ap.add_argument("--radius", type=float, default=0.5)
+    ap.add_argument("--transparency", type=float, default=0.35)
+    ap.add_argument("--outdir", default="figures")
+    ap.add_argument("--panel-dir", default="outputs/render_panels")
+    ap.add_argument("--out", default="fig_render.png")
+    args = ap.parse_args()
+
+    os.makedirs(args.outdir, exist_ok=True)
+    os.makedirs(args.panel_dir, exist_ok=True)
+
+    pipeline = import_file(args.gsd)
+    nframes = pipeline.source.num_frames
+    frame = args.frame if args.frame >= 0 else nframes + args.frame
+    data = pipeline.compute(frame)
+    n = data.particles.count
+    print(f"{args.gsd}: {nframes} frames, rendering frame {frame}, N={n}",
+          flush=True)
+
+    data.particles_.create_property(
+        "Radius", data=np.full(n, args.radius, dtype=float))
+    data.particles_.create_property(
+        "Transparency", data=np.full(n, args.transparency, dtype=float))
+    data.particles_.create_property(
+        "Color", data=np.tile(np.array([0.15, 0.42, 0.72]), (n, 1)))
+    pipeline.add_to_scene()
+
+    if args.renderer == "ospray":
+        rend = OSPRayRenderer(samples_per_pixel=args.samples_per_pixel,
+                              max_scattering_events=30)
+    else:
+        rend = TachyonRenderer(max_ray_recursion=400)
+
+    views = [("front", Viewport.Type.Front),
+             ("right", Viewport.Type.Right),
+             ("top", Viewport.Type.Top),
+             ("perspective", Viewport.Type.Perspective)]
+    panels = []
+    for name, vt in views:
+        vp = Viewport(type=vt)
+        if vt is Viewport.Type.Perspective:
+            vp.camera_dir = (-0.62, 0.68, -0.39)
+        vp.zoom_all(size=tuple(args.size))
+        if vt is Viewport.Type.Perspective:
+            vp.fov = vp.fov * args.margin
+        else:
+            vp.fov = vp.fov * args.margin
+        p = os.path.join(args.panel_dir, f"panel_{name}.png")
+        vp.render_image(filename=p, size=tuple(args.size), frame=frame,
+                        renderer=rend, background=(1, 1, 1))
+        panels.append((name, p))
+        print(f"  rendered {name} -> {p}", flush=True)
+
+    # contact sheet
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(2, 2, figsize=(9.2, 9.8))
+    for ax, (name, p) in zip(axes.ravel(), panels):
+        ax.imshow(plt.imread(p))
+        ax.set_title(name, fontsize=11)
+        ax.axis("off")
+    step = int(data.attributes.get("Timestep", -1))
+    fig.suptitle(
+        f"DPD solvent, N = 300, $\\rho$ = 3, L = 4.642 $r_c$ "
+        f"(frame {frame} of {nframes}, timestep {step})\n"
+        f"beads drawn at the nominal radius 0.5 $r_c$ and {int(100*args.transparency)}% "
+        f"transparent; the visible interpenetration is the soft DPD potential, "
+        f"not a rendering artefact",
+        fontsize=10.5, y=0.985)
+    fig.tight_layout(rect=[0, 0, 1, 0.945])
+    out = os.path.join(args.outdir, args.out)
+    fig.savefig(out, dpi=150)
+    print("wrote", out, flush=True)
+
+
+if __name__ == "__main__":
+    main()

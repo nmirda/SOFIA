@@ -1,0 +1,22 @@
+{
+  "verdict": "GELLED",
+  "sustained_3d_percolation_start_step": 30050000,
+  "first_1d_percolation_step": 2560000,
+  "first_2d_percolation_step": 12920000,
+  "first_3d_percolation_step": 30050000,
+  "equilibration": {
+    "equilibrated_at_step": 5000,
+    "Z_measured": 0.17247999999999994,
+    "Z_random_expectation": 0.9261000300968998,
+    "largest_cluster_fraction": 0.007540000000000002,
+    "verdict": "EQUILIBRATED"
+  },
+  "final_state": {
+    "largest_cluster_fraction": 1.0,
+    "n_clusters": 1,
+    "mean_coordination": 6.132,
+    "n_overlapping_pairs": 0,
+    "max_interpenetration": 0.016992807388305664
+  },
+  "interpretation": "The colloidal system at volume fraction phi = 0.10 with Morse attraction D0 = 20 kT (D0 = 2.0) successfully gelled and reached sustained 3-D percolation. Initial un-attracted equilibration (D0 = 0) cleared particle overlaps by step 5000 (Z_measured = 0.1725 < Z_random = 0.9261). Upon turning on attraction (D0 = 20 kT), particles aggregated into clusters, reaching 1D percolation at step 2560000, 2D percolation at step 12920000, and sustained 3D percolation starting at step 30050000. The final configuration exhibits a single giant spanning network (largest cluster fraction = 1.0000)."
+}

@@ -1,0 +1,10 @@
+[mcp] node=d1002 job=10369163 start=2026-09-15T19:28:49-04:00
+Tesla V100-SXM2-32GB
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python run_all.py
+Python: 3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]
+HOOMD version attr: <module 'hoomd.version' from '/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/version.py'>
+Initializing box size L = 27.5647, N = 500, phi = 0.1
+init-BD.gsd created successfully.
+Running equilibration (attraction OFF)...
+[mcp] exit=1 wall_s=7 end=2026-09-15T19:29:00-04:00

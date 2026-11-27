@@ -1,0 +1,5 @@
+[mcp] node=c0595 job=10493296 start=2026-09-21T15:13:27-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python3 scripts/analyze_equilibration.py
+[mcp] exit=1 wall_s=31 end=2026-09-21T15:14:13-04:00

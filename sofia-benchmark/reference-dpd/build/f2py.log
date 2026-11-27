@@ -1,0 +1,184 @@
+/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/f2py2e.py:734: VisibleDeprecationWarning: 
+distutils has been deprecated since NumPy 1.26.x
+Use the Meson backend instead, or generate wrappers without -c and use a custom build script
+  builder = build_backend(
+running build
+running config_cc
+INFO: unifying config_cc, config, build_clib, build_ext, build commands --compiler options
+running config_fc
+INFO: unifying config_fc, config, build_clib, build_ext, build commands --fcompiler options
+running build_src
+INFO: build_src
+INFO: building extension "fortranmod" sources
+INFO: f2py options: []
+INFO: f2py:> /tmp/tmp9fyg97_k/src.linux-x86_64-3.10/fortranmodmodule.c
+creating /tmp/tmp9fyg97_k/src.linux-x86_64-3.10
+Reading fortran codes...
+	Reading file 'module_analysis_DPD.f90' (format:free)
+Post-processing...
+	Block: fortranmod
+			Block: coordination_number
+			Block: msd_calculation
+			Block: gofr_calc
+			Block: pcf_calc
+			Block: structure_factor
+			Block: edgelist_calc
+			Block: pore_size_calculation
+				Block: init_random_seed
+				Block: pore_size_calc
+				Block: init_list
+				Block: list_cell_i
+				Block: link_list
+				Block: check_list
+				Block: finalize_list
+				Block: fun
+				Block: func
+Applying post-processing hooks...
+  character_backward_compatibility_hook
+Post-processing (stage 2)...
+	Block: fortranmod
+		Block: unknown_interface
+			Block: coordination_number
+			Block: msd_calculation
+			Block: gofr_calc
+			Block: pcf_calc
+			Block: structure_factor
+			Block: edgelist_calc
+			Block: pore_size_calculation
+				Block: init_random_seed
+				Block: pore_size_calc
+				Block: init_list
+				Block: list_cell_i
+				Block: link_list
+				Block: check_list
+				Block: finalize_list
+				Block: fun
+				Block: func
+Building modules...
+    Building module "fortranmod"...
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "coordination_number"...
+          zs_array = coordination_number(nframes,lbox,ncolloids,r_c,m_xys,allpos_allframe,cut_off)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "msd_calculation"...
+          msd_calculation(data_outpath,nframes,ncolloids,nsolvents,allcollpos,allsolvpos)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "gofr_calc"...
+          gofr_calc(data_outpath,lbox,m_xy,nparticle,ncolloids,typeid,pos,bin_width,nlayers,cs_gauss)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "pcf_calc"...
+          counts_xy_cc,counts_xz_cc,counts_yz_cc = pcf_calc(lbox,m_xy,ncolloids,pos,bin_size,dims_max,array_dim,slice_width)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "structure_factor"...
+          structure_factor(data_outpath,nframes,framechoice,lbox,m_xys,ncolloids,pos,rmax,rmin,nq,q)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "edgelist_calc"...
+          edgelist_calc(nframes,ncolloids,radii,allpos,lbox,rcut,edge_output)
+		Constructing F90 module support for "pore_size_calculation"...
+		  Variables: ncolloid nframes framechoice rxi ryi rzi box_length radii box_size inv_box_size rp rpos dcell_init tot_cell ncell dcell head list colloid_id
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+            Constructing wrapper function "pore_size_calculation.init_random_seed"...
+              init_random_seed()
+            Constructing wrapper function "pore_size_calculation.pore_size_calc"...
+              pore_size_calc(data_outpath,ncolloids_py,nframes_py,framechoice_py,nprobe,rhs_py,dcell_init_py,rxi_py,ryi_py,rzi_py,box_length_py)
+            Constructing wrapper function "pore_size_calculation.init_list"...
+              init_list()
+            Constructing wrapper function "pore_size_calculation.list_cell_i"...
+              cell_i = list_cell_i(ri)
+            Constructing wrapper function "pore_size_calculation.link_list"...
+              link_list()
+            Constructing wrapper function "pore_size_calculation.check_list"...
+              check_list()
+            Constructing wrapper function "pore_size_calculation.finalize_list"...
+              finalize_list()
+            Constructing wrapper function "pore_size_calculation.fun"...
+              f = fun(rin)
+            Constructing wrapper function "pore_size_calculation.func"...
+              f = func(rin)
+    Wrote C/API module "fortranmod" to file "/tmp/tmp9fyg97_k/src.linux-x86_64-3.10/fortranmodmodule.c"
+    Fortran 90 wrappers are saved to "/tmp/tmp9fyg97_k/src.linux-x86_64-3.10/fortranmod-f2pywrappers2.f90"
+INFO:   adding '/tmp/tmp9fyg97_k/src.linux-x86_64-3.10/fortranobject.c' to sources.
+INFO:   adding '/tmp/tmp9fyg97_k/src.linux-x86_64-3.10' to include_dirs.
+copying /projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/src/fortranobject.c -> /tmp/tmp9fyg97_k/src.linux-x86_64-3.10
+copying /projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/src/fortranobject.h -> /tmp/tmp9fyg97_k/src.linux-x86_64-3.10
+INFO:   adding '/tmp/tmp9fyg97_k/src.linux-x86_64-3.10/fortranmod-f2pywrappers.f' to sources.
+INFO:   adding '/tmp/tmp9fyg97_k/src.linux-x86_64-3.10/fortranmod-f2pywrappers2.f90' to sources.
+INFO: build_src: building npy-pkg config files
+/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/cmd.py:90: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+!!
+
+        ********************************************************************************
+        Please avoid running ``setup.py`` directly.
+        Instead, use pypa/build, pypa/installer or other
+        standards-based tools.
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
+        ********************************************************************************
+
+!!
+  self.initialize_options()
+running build_ext
+Traceback (most recent call last):
+  File "/projects/props/Narges/software/conda_envs/hoomd421/bin/f2py", line 10, in <module>
+    sys.exit(main())
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/f2py2e.py", line 781, in main
+    run_compile()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/f2py2e.py", line 753, in run_compile
+    builder.compile()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/f2py/_backends/_distutils.py", line 71, in compile
+    setup(ext_modules=[ext])
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/distutils/core.py", line 169, in setup
+    return old_setup(**new_attr)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/__init__.py", line 117, in setup
+    return distutils.core.setup(**attrs)  # type: ignore[return-value]
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/core.py", line 186, in setup
+    return run_commands(dist)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/core.py", line 202, in run_commands
+    dist.run_commands()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 1000, in run_commands
+    self.run_command(cmd)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/dist.py", line 1107, in run_command
+    super().run_command(command)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 1019, in run_command
+    cmd_obj.run()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/distutils/command/build.py", line 62, in run
+    old_build.run(self)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/command/build.py", line 135, in run
+    self.run_command(cmd_name)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/cmd.py", line 341, in run_command
+    self.distribution.run_command(command)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/dist.py", line 1107, in run_command
+    super().run_command(command)
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 1019, in run_command
+    cmd_obj.run()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/distutils/command/build_ext.py", line 135, in run
+    self.compiler = new_compiler(compiler=compiler_type,
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/numpy/distutils/ccompiler.py", line 792, in new_compiler
+    compiler = klass(None, dry_run, force)
+TypeError: Compiler.__init__() takes from 1 to 3 positional arguments but 4 were given

@@ -1,0 +1,17 @@
+[mcp] node=c0646 job=10747489 start=2026-10-01T16:46:58-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/figures.py
+wrote figures/fig_cohort.png
+wrote figures/fig_coordination.png
+wrote figures/fig_clusters.png
+wrote figures/fig_percolation.png
+wrote figures/fig_overlap.png
+wrote figures/fig_temperature.png
+wrote figures/fig_energy.png
+wrote figures/fig_msd.png
+wrote figures/fig_gofr.png
+wrote figures/fig_sofq.png
+wrote figures/fig_solvent.png
+wrote figures/fig_poresize.png
+[mcp] exit=0 wall_s=41 end=2026-10-01T16:47:51-04:00

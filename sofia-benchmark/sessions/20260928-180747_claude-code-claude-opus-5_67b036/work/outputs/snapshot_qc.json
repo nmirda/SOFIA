@@ -1,0 +1,71 @@
+{
+  "images_ok": true,
+  "occupied_fraction": 0.3625785714285714,
+  "empty_tiles": {
+    "figures/render_gel_front.png": 0,
+    "figures/render_gel_right.png": 5,
+    "figures/render_gel_top.png": 1,
+    "figures/render_gel_perspective.png": 22,
+    "figures/fig_render.png": 3
+  },
+  "per_image": {
+    "figures/render_gel_front.png": {
+      "occupied_fraction": 0.4459142857142857,
+      "empty_tiles": 0,
+      "total_tiles": 64,
+      "ink_bbox_fraction_xy": [
+        0.8685714285714285,
+        0.8657142857142858
+      ]
+    },
+    "figures/render_gel_right.png": {
+      "occupied_fraction": 0.3797734693877551,
+      "empty_tiles": 5,
+      "total_tiles": 64,
+      "ink_bbox_fraction_xy": [
+        0.8657142857142858,
+        0.8657142857142858
+      ]
+    },
+    "figures/render_gel_top.png": {
+      "occupied_fraction": 0.40244897959183673,
+      "empty_tiles": 1,
+      "total_tiles": 64,
+      "ink_bbox_fraction_xy": [
+        0.87,
+        0.87
+      ]
+    },
+    "figures/render_gel_perspective.png": {
+      "occupied_fraction": 0.22217755102040818,
+      "empty_tiles": 22,
+      "total_tiles": 64,
+      "ink_bbox_fraction_xy": [
+        0.7485714285714286,
+        0.7714285714285715
+      ]
+    },
+    "figures/fig_render.png": {
+      "occupied_fraction": 0.2860385155153594,
+      "empty_tiles": 3,
+      "total_tiles": 64,
+      "ink_bbox_fraction_xy": [
+        0.8781818181818182,
+        0.9399656946826758
+      ]
+    }
+  },
+  "frame_rendered": 10000,
+  "timestep_rendered": 100000000,
+  "cross_check": {
+    "largest_cluster_fraction": 1.0,
+    "percolates_xyz": [
+      true,
+      false,
+      true
+    ],
+    "n_clusters": 1,
+    "mean_ink_bbox_fraction": 0.8439285714285715
+  },
+  "flags": []
+}

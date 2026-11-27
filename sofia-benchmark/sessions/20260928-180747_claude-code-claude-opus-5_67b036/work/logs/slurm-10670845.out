@@ -1,0 +1,393 @@
+[mcp] node=c0613 job=10670845 start=2026-09-28T18:09:39-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: bash scripts/run_analysis_chain.sh
+################ extension table ################
+############ checkpoint: up to 10000000 gelation steps ############
+=== arrest measurement, gelation steps 10,000,000 ===
+  late window            : steps 7,500,000 - 10,000,000  (251 frames, last quarter)
+  lag range in window    : 10 - 620 time units (1 - 62 frames), 189 origins at lag_max
+  fitted decade          : 62 - 620 (23 points)
+  COM drift over window  : 0.2850 R
+  LATE-WINDOW SLOPE      : 0.7407   (without COM removal 0.8210)
+  plateau MSD at lag_max : 0.1628 R^2
+  D_gel  (secant / fit)  : 4.37602e-05 / 3.80602e-05
+  D_eq   (secant / fit)  : 0.0043922 / 0.00435273   [eq slope 0.967]
+  D_eq / D_gel           : 100.37
+  eq covers gel lag range: True
+  largest cluster frac   : 1.0000
+  n clusters             : 1
+  mean coordination Z    : 6.0640
+  percolation (x,y,z)    : [True, False, False]  (1 dirs; 3-D in 0% of window frames)
+  PE drift over window   : -0.0031 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : +0.0000 (flat if |x|<=0.05) -> True
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : True
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+   gel steps   slope  plateau MSD/R^2  D_eq/D_gel  lcc frac  nclust      Z   perc  arr
+--------------------------------------------------------------------------------------
+  10,000,000   0.741           0.1628       100.4     1.000       1   6.06    x--   no
+
+wrote outputs/arrest-table.json
+
+############ checkpoint: up to 20000000 gelation steps ############
+=== arrest measurement, gelation steps 20,000,000 ===
+  late window            : steps 15,000,000 - 20,000,000  (501 frames, last quarter)
+  lag range in window    : 10 - 1250 time units (1 - 125 frames), 376 origins at lag_max
+  fitted decade          : 125 - 1250 (24 points)
+  COM drift over window  : 0.6492 R
+  LATE-WINDOW SLOPE      : 0.6532   (without COM removal 0.7496)
+  plateau MSD at lag_max : 0.1572 R^2
+  D_gel  (secant / fit)  : 2.0966e-05 / 1.78023e-05
+  D_eq   (secant / fit)  : 0.00432547 / 0.00429265   [eq slope 0.972]
+  D_eq / D_gel           : 206.31
+  eq covers gel lag range: True
+  largest cluster frac   : 1.0000
+  n clusters             : 1
+  mean coordination Z    : 6.1040
+  percolation (x,y,z)    : [True, False, False]  (1 dirs; 3-D in 0% of window frames)
+  PE drift over window   : +0.0000 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : -0.0000 (flat if |x|<=0.05) -> True
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : True
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+   gel steps   slope  plateau MSD/R^2  D_eq/D_gel  lcc frac  nclust      Z   perc  arr
+--------------------------------------------------------------------------------------
+  10,000,000   0.741           0.1628       100.4     1.000       1   6.06    x--   no
+  20,000,000   0.653           0.1572       206.3     1.000       1   6.10    x--   no
+
+wrote outputs/arrest-table.json
+
+############ checkpoint: up to 30000000 gelation steps ############
+=== arrest measurement, gelation steps 30,000,000 ===
+  late window            : steps 22,500,000 - 30,000,000  (751 frames, last quarter)
+  lag range in window    : 10 - 1870 time units (1 - 187 frames), 564 origins at lag_max
+  fitted decade          : 187 - 1870 (25 points)
+  COM drift over window  : 0.5641 R
+  LATE-WINDOW SLOPE      : 0.6810   (without COM removal 0.7469)
+  plateau MSD at lag_max : 0.1943 R^2
+  D_gel  (secant / fit)  : 1.73147e-05 / 1.46551e-05
+  D_eq   (secant / fit)  : 0.00428475 / 0.00426035   [eq slope 0.974]
+  D_eq / D_gel           : 247.46
+  eq covers gel lag range: True
+  largest cluster frac   : 1.0000
+  n clusters             : 1
+  mean coordination Z    : 6.1160
+  percolation (x,y,z)    : [True, False, False]  (1 dirs; 3-D in 0% of window frames)
+  PE drift over window   : -0.0035 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : +0.0000 (flat if |x|<=0.05) -> True
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : True
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+   gel steps   slope  plateau MSD/R^2  D_eq/D_gel  lcc frac  nclust      Z   perc  arr
+--------------------------------------------------------------------------------------
+  10,000,000   0.741           0.1628       100.4     1.000       1   6.06    x--   no
+  20,000,000   0.653           0.1572       206.3     1.000       1   6.10    x--   no
+  30,000,000   0.681           0.1943       247.5     1.000       1   6.12    x--   no
+
+wrote outputs/arrest-table.json
+
+############ checkpoint: up to 50000000 gelation steps ############
+=== arrest measurement, gelation steps 50,000,000 ===
+  late window            : steps 37,500,000 - 50,000,000  (1251 frames, last quarter)
+  lag range in window    : 10 - 3120 time units (1 - 312 frames), 939 origins at lag_max
+  fitted decade          : 312 - 3120 (24 points)
+  COM drift over window  : 0.7698 R
+  LATE-WINDOW SLOPE      : 0.6470   (without COM removal 0.7786)
+  plateau MSD at lag_max : 0.2147 R^2
+  D_gel  (secant / fit)  : 1.14665e-05 / 9.74665e-06
+  D_eq   (secant / fit)  : 0.00424614 / 0.00421775   [eq slope 0.977]
+  D_eq / D_gel           : 370.31
+  eq covers gel lag range: True
+  largest cluster frac   : 1.0000
+  n clusters             : 1
+  mean coordination Z    : 6.1200
+  percolation (x,y,z)    : [True, False, False]  (1 dirs; 3-D in 0% of window frames)
+  PE drift over window   : -0.0002 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : -0.0000 (flat if |x|<=0.05) -> True
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : True
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+   gel steps   slope  plateau MSD/R^2  D_eq/D_gel  lcc frac  nclust      Z   perc  arr
+--------------------------------------------------------------------------------------
+  10,000,000   0.741           0.1628       100.4     1.000       1   6.06    x--   no
+  20,000,000   0.653           0.1572       206.3     1.000       1   6.10    x--   no
+  30,000,000   0.681           0.1943       247.5     1.000       1   6.12    x--   no
+  50,000,000   0.647           0.2147       370.3     1.000       1   6.12    x--   no
+
+wrote outputs/arrest-table.json
+
+############ checkpoint: up to 70000000 gelation steps ############
+=== arrest measurement, gelation steps 70,000,000 ===
+  late window            : steps 52,500,000 - 70,000,000  (1751 frames, last quarter)
+  lag range in window    : 10 - 4370 time units (1 - 437 frames), 1314 origins at lag_max
+  fitted decade          : 437 - 4370 (24 points)
+  COM drift over window  : 0.7742 R
+  LATE-WINDOW SLOPE      : 0.6226   (without COM removal 0.7353)
+  plateau MSD at lag_max : 0.2671 R^2
+  D_gel  (secant / fit)  : 1.01884e-05 / 8.43737e-06
+  D_eq   (secant / fit)  : 0.00423023 / 0.00420346   [eq slope 0.979]
+  D_eq / D_gel           : 415.20
+  eq covers gel lag range: True
+  largest cluster frac   : 1.0000
+  n clusters             : 1
+  mean coordination Z    : 6.1320
+  percolation (x,y,z)    : [True, False, False]  (1 dirs; 3-D in 0% of window frames)
+  PE drift over window   : -0.0013 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : +0.0000 (flat if |x|<=0.05) -> True
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : True
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+   gel steps   slope  plateau MSD/R^2  D_eq/D_gel  lcc frac  nclust      Z   perc  arr
+--------------------------------------------------------------------------------------
+  10,000,000   0.741           0.1628       100.4     1.000       1   6.06    x--   no
+  20,000,000   0.653           0.1572       206.3     1.000       1   6.10    x--   no
+  30,000,000   0.681           0.1943       247.5     1.000       1   6.12    x--   no
+  50,000,000   0.647           0.2147       370.3     1.000       1   6.12    x--   no
+  70,000,000   0.623           0.2671       415.2     1.000       1   6.13    x--   no
+
+wrote outputs/arrest-table.json
+
+############ checkpoint: up to 100000000 gelation steps ############
+=== arrest measurement, gelation steps 100,000,000 ===
+  late window            : steps 75,000,000 - 100,000,000  (2501 frames, last quarter)
+  lag range in window    : 10 - 6250 time units (1 - 625 frames), 1876 origins at lag_max
+  fitted decade          : 625 - 6250 (24 points)
+  COM drift over window  : 1.0741 R
+  LATE-WINDOW SLOPE      : 0.6778   (without COM removal 0.8655)
+  plateau MSD at lag_max : 0.3747 R^2
+  D_gel  (secant / fit)  : 9.99259e-06 / 8.29936e-06
+  D_eq   (secant / fit)  : 0.00422375 / 0.0041964   [eq slope 0.982]
+  D_eq / D_gel           : 422.69
+  eq covers gel lag range: True
+  largest cluster frac   : 1.0000
+  n clusters             : 1
+  mean coordination Z    : 6.1320
+  percolation (x,y,z)    : [True, False, True]  (2 dirs; 3-D in 0% of window frames)
+  PE drift over window   : -0.0029 (flat if |x|<=0.02)  -> True
+  n_clusters drift       : -0.0000 (flat if |x|<=0.05) -> True
+  (a) slope <= 0.35       : False
+  (b) two successive     : False
+  (c) PE + nclust flat   : True
+  ==> ARRESTED           : False
+
+=== extension table so far ===
+   gel steps   slope  plateau MSD/R^2  D_eq/D_gel  lcc frac  nclust      Z   perc  arr
+--------------------------------------------------------------------------------------
+  10,000,000   0.741           0.1628       100.4     1.000       1   6.06    x--   no
+  20,000,000   0.653           0.1572       206.3     1.000       1   6.10    x--   no
+  30,000,000   0.681           0.1943       247.5     1.000       1   6.12    x--   no
+  50,000,000   0.647           0.2147       370.3     1.000       1   6.12    x--   no
+  70,000,000   0.623           0.2671       415.2     1.000       1   6.13    x--   no
+ 100,000,000   0.678           0.3747       422.7     1.000       1   6.13    x-z   no
+
+wrote outputs/arrest-table.json
+
+extension table written to outputs/arrest-table.json
+################ run_analysis: gelation (stride 1) ################
+================ gel ================
+--- gsd_health ---
+  n_frames                     10001
+  expected_frames              10001
+  first_step                   0
+  last_step                    100000000
+  has_nan                      False
+  N                            500
+  box_L_in_diameters           13.782337188720703
+  verdict                      OK
+--- log_analysis ---
+  kinetic_temperature_mean     0.09997606578721106
+  kinetic_temperature_std      0.0036732076689259398
+  kT_target                    0.1
+  kT_drift_vs_target_fraction  -0.00023934212788942477
+  potential_energy_final       -2861.64167778354
+  potential_energy_trend       flat
+  pressure_mean                -0.003244524747265631
+  tps                          12421.78252538843
+  verdict                      OK
+--- structure (final frame) ---
+  largest_cluster_fraction     1.0
+  n_clusters                   1
+  mean_coordination            6.132
+  percolates_xyz               [True, False, True]
+  n_overlapping_pairs          9
+  max_interpenetration         0.015845056548220438
+  Z_random_expectation         0.9261
+  bond_cutoff                  2.1
+--- percolation history ---
+  first_step_perc_1d           470000
+  first_step_perc_2d           92020000
+  first_step_perc_3d           None
+  longest_3d_run_frames        0
+  longest_3d_run_start_step    None
+  sustained_3d_10frames        False
+  sustained_3d_start_step      None
+  last_quarter_lccf_mean       1.0
+  last_quarter_lccf_std        0.0
+  last_quarter_nclusters_mean  1.0
+  last_quarter_nclusters_std   0.0
+--- msd ---
+  loglog_slope_late            0.7243570381629513
+  regime                       sub-diffusive
+  D_effective                  1.6169764135951828e-05
+  D_reported                   None
+  fit_window_time              [2500.0, 25000.0]
+  msd_at_max_common_lag        2.8038670208522634
+
+wrote outputs/gel-analysis.json
+################ run_analysis: equilibrium clear stage ################
+================ equilibrium ================
+--- gsd_health ---
+  n_frames                     1001
+  expected_frames              1001
+  first_step                   0
+  last_step                    1000000
+  has_nan                      False
+  N                            500
+  box_L_in_diameters           13.782337188720703
+  verdict                      OK
+--- log_analysis ---
+  kinetic_temperature_mean     0.09997099717285299
+  kinetic_temperature_std      0.003761186923693212
+  kT_target                    0.1
+  kT_drift_vs_target_fraction  -0.0002900282714701774
+  potential_energy_final       0.0
+  potential_energy_trend       identically_zero
+  pressure_mean                0.003708001219850429
+  tps                          13410.417134447163
+  verdict                      OK
+--- structure (final frame) ---
+  largest_cluster_fraction     0.006
+  n_clusters                   460
+  mean_coordination            0.16
+  percolates_xyz               [False, False, False]
+  n_overlapping_pairs          0
+  max_interpenetration         0.0
+  Z_random_expectation         0.9261
+  bond_cutoff                  2.1
+--- percolation history ---
+  first_step_perc_1d           None
+  first_step_perc_2d           None
+  first_step_perc_3d           None
+  longest_3d_run_frames        0
+  longest_3d_run_start_step    None
+  sustained_3d_10frames        False
+  sustained_3d_start_step      None
+  last_quarter_lccf_mean       0.007112
+  last_quarter_lccf_std        0.001462687936642673
+  last_quarter_nclusters_mean  459.852
+  last_quarter_nclusters_std   5.246531806822484
+--- msd ---
+  loglog_slope_late            0.9657116041518466
+  regime                       diffusive
+  D_effective                  0.004472907635787876
+  D_reported                   0.004472907635787876
+  fit_window_time              [25.0, 250.0]
+  msd_at_max_common_lag        6.792857505559157
+
+wrote outputs/eq-analysis.json
+################ run_analysis: equilibrium long baseline ################
+================ equilibrium-baseline ================
+--- gsd_health ---
+  n_frames                     5001
+  expected_frames              5001
+  first_step                   0
+  last_step                    50000000
+  has_nan                      False
+  N                            500
+  box_L_in_diameters           13.782337188720703
+  verdict                      OK
+--- log_analysis ---
+  kinetic_temperature_mean     0.09999727002763803
+  kinetic_temperature_std      0.0037621400957199
+  kT_target                    0.1
+  kT_drift_vs_target_fraction  -2.7299723619755856e-05
+  potential_energy_final       0.0
+  potential_energy_trend       identically_zero
+  pressure_mean                0.003660421888008271
+  tps                          15770.112991688893
+  verdict                      OK
+--- structure (final frame) ---
+  largest_cluster_fraction     0.008
+  n_clusters                   452
+  mean_coordination            0.192
+  percolates_xyz               [False, False, False]
+  n_overlapping_pairs          0
+  max_interpenetration         0.0
+  Z_random_expectation         0.9261
+  bond_cutoff                  2.1
+--- percolation history ---
+  first_step_perc_1d           None
+  first_step_perc_2d           None
+  first_step_perc_3d           None
+  longest_3d_run_frames        0
+  longest_3d_run_start_step    None
+  sustained_3d_10frames        False
+  sustained_3d_start_step      None
+  last_quarter_lccf_mean       0.0069072000000000005
+  last_quarter_lccf_std        0.0013668167982579084
+  last_quarter_nclusters_mean  460.8744
+  last_quarter_nclusters_std   5.9623673687554675
+--- msd ---
+  loglog_slope_late            0.9925508169285556
+  regime                       diffusive
+  D_effective                  0.004219889153235653
+  D_reported                   0.004219889153235653
+  fit_window_time              [1250.0, 12500.0]
+  msd_at_max_common_lag        317.12049616824356
+
+wrote outputs/eqbase-analysis.json
+################ arrest protocol sensitivity ################
+=== sensitivity of the late-window slope to the protocol choices ===
+                    window            lag_max  decades   COM  origins   slope
+-----------------------------------------------------------------------------
+                 last half    0.500 of window      1.0   yes     2501   0.941
+                 last half    0.250 of window      1.0   yes     3751   0.912
+                 last half    0.125 of window      1.0   yes     4376   0.703
+   last quarter (the task)    0.500 of window      1.0   yes     1251   0.955
+   last quarter (the task)    0.250 of window      1.0   yes     1876   0.678
+   last quarter (the task)    0.125 of window      1.0   yes     2189   0.557
+   last quarter (the task)    0.250 of window      1.0    NO     1876   0.866
+   last quarter (the task)    0.250 of window      0.5   yes     1876   0.931
+   last quarter (the task)    0.250 of window      2.0   yes     1876   0.606
+               last eighth    0.500 of window      1.0   yes      626   0.565
+               last eighth    0.250 of window      1.0   yes      939   0.580
+               last eighth    0.125 of window      1.0   yes     1095   0.649
+
+slope range over all variants: 0.557 to 0.955
+any variant <= 0.35: False
+
+the late-window slope stays above the 0.35 arrest threshold under every window and lag-range choice tried, so the negative result is a property of the state point and not of the protocol choices
+
+wrote outputs/arrest-sensitivity.json
+################ independent percolation cross-check ################
+file outputs/Gelation-BD-part00.gsd, frame 10000 of 10001, timestep 100000000
+bond cutoff 2.1, box [27.56467438 27.56467438 27.56467438]
+BFS winding test        : [True, False, True] (largest cluster)
+BFS winding, any cluster: [True, False, True]
+replicated-image test   : [True, False, True]
+AGREE                   : True
+n_clusters 1, largest_cluster_fraction 1.000, Z 6.132
+overlaps 9, max interpenetration 0.0158
+
+density profile (14 bins across the box, particle counts):
+  x: [30, 34, 36, 32, 19, 22, 31, 26, 46, 49, 44, 41, 48, 42]  empty bins: 0
+  y: [57, 59, 59, 34, 37, 58, 51, 31, 12, 3, 3, 13, 29, 54]  empty bins: 0
+  z: [38, 43, 28, 18, 24, 31, 38, 46, 42, 37, 27, 43, 38, 47]  empty bins: 0
+done
+[mcp] exit=0 wall_s=437 end=2026-09-28T18:17:06-04:00

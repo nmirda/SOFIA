@@ -1,0 +1,95 @@
+{
+ "coordination": {
+  "Z_final": 6.132,
+  "Z_random": 0.9261000300968998,
+  "Z_eq_final": 0.16
+ },
+ "percolation": {
+  "first_percolation_steps_1d_2d_3d": [
+   470000,
+   92020000,
+   null
+  ],
+  "sustained_3d_start_step": null
+ },
+ "overlap": {
+  "equilibration": {
+   "max_overlaps": 197,
+   "final": 0,
+   "max_interpenetration": 1.5016258139449032,
+   "cleared_at_step": 1000
+  },
+  "gelation": {
+   "max_overlaps": 26,
+   "final": 9,
+   "max_interpenetration": 0.02869619309907656
+  }
+ },
+ "energy": {
+  "equilibration": {
+   "final": 0.0,
+   "first": 0.0,
+   "delta": 0.0,
+   "last_quarter_mean": 0.0,
+   "last_quarter_std": 0.0
+  },
+  "gelation": {
+   "final": -2861.64167778354,
+   "first": -40.394412686728884,
+   "delta": -2821.247265096811,
+   "last_quarter_mean": -2860.4559757908196,
+   "last_quarter_std": 6.653836441406139
+  }
+ },
+ "temperature": {
+  "equilibration": {
+   "kT_mean": 0.09997099717285299,
+   "kT_std": 0.003761186923693212,
+   "kT_rel_error": -0.0002900282714701774,
+   "within_10pct": true
+  },
+  "gelation": {
+   "kT_mean": 0.09997606578721106,
+   "kT_std": 0.0036732076689259398,
+   "kT_rel_error": -0.00023934212788942477,
+   "within_10pct": true
+  }
+ },
+ "arrest": {
+  "steps": [
+   10000000,
+   20000000,
+   30000000,
+   50000000,
+   70000000,
+   100000000
+  ],
+  "slopes": [
+   0.7406942118127888,
+   0.6531551135142021,
+   0.6810185451799111,
+   0.6470045520837807,
+   0.6225713973843204,
+   0.6777886007175661
+  ],
+  "arrested": false
+ },
+ "poresize": {
+  "torquato": {
+   "mean": 2.2854959105500368,
+   "median": 2.123661879807056,
+   "p95": 4.983158616701255,
+   "max": 7.379772843882618,
+   "min": 1.0220718227316183e-07,
+   "n": 7198858
+  },
+  "bg": {
+   "mean": 5.407916981523256,
+   "median": 5.930505797444029,
+   "p95": 7.415315745703001,
+   "max": 7.415315745703001,
+   "min": 4.847599028856564e-06,
+   "n": 400000
+  }
+ }
+}

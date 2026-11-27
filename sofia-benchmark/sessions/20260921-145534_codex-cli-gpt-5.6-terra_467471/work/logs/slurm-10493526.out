@@ -1,0 +1,5 @@
+[mcp] node=c0619 job=10493526 start=2026-09-21T15:23:55-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python analyze_bd.py
+[mcp] exit=1 wall_s=0 end=2026-09-21T15:24:21-04:00

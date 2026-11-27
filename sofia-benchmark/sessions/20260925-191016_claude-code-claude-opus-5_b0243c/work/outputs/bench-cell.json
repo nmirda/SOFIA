@@ -1,0 +1,32 @@
+{
+  "stage": "equilibration",
+  "input": "outputs/init-DPD.gsd",
+  "out": "outputs/bench-cell.gsd",
+  "steps_requested": 10000,
+  "steps_done": 10000,
+  "period": 2000,
+  "dt": 0.001,
+  "kT": 0.1,
+  "D0_kT": 0.0,
+  "kappa": 30.0,
+  "r_c": 1.0,
+  "f_contact": 100.0,
+  "gamma": 4.5,
+  "eta0": 0.3,
+  "nlist": "cell",
+  "nlist_buffer": 0.05,
+  "seed": 50,
+  "device": "gpu",
+  "N_total": 57048,
+  "N_colloid": 500,
+  "N_solvent": 56548,
+  "box_L": [
+    27.564674377441406,
+    27.564674377441406,
+    27.564674377441406
+  ],
+  "wall_seconds": 3.0934031009674072,
+  "tps_mean": 3232.68521176831,
+  "diverged": null,
+  "status": "completed"
+}

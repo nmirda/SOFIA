@@ -1,0 +1,378 @@
+#!/usr/bin/env python
+"""The six figures required by task dpd-gel-phi010.
+
+Sources
+  outputs/gel-analysis.json  per-frame structure + thermodynamics, gelation
+  outputs/eq-analysis.json   the same for the equilibration stage (D0 = 0)
+  outputs/poresize.json/.npz pore-size analysis of the final gelation frame
+
+Conventions (postprocessing_catalog "figures"): gel = blue solid,
+equilibrium run = orange dashed, never two y axes on one panel.
+"""
+import argparse
+import json
+import os
+
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+GEL, EQ = "#0072B2", "#E69F00"      # colourblind-safe blue / orange
+ACC, GREY = "#009E73", "#555555"    # green accent, grey reference
+DT = 1e-3
+KT = 0.1
+
+plt.rcParams.update({
+    "figure.dpi": 160, "savefig.dpi": 220, "font.size": 10,
+    "axes.titlesize": 10.5, "axes.labelsize": 10, "legend.fontsize": 8.5,
+    "xtick.labelsize": 9, "ytick.labelsize": 9, "axes.grid": True,
+    "grid.alpha": 0.25, "grid.linewidth": 0.6, "legend.framealpha": 0.92,
+    "legend.edgecolor": "0.8", "axes.axisbelow": True,
+    "savefig.bbox": "tight", "savefig.facecolor": "white",
+})
+
+
+def load(path):
+    with open(path) as f:
+        return json.load(f)
+
+
+def msteps(a):
+    return np.asarray(a, dtype=float) / 1e6
+
+
+def add_time_axis(ax, label="simulation time  t = step x dt  (DPD time units)"):
+    sec = ax.secondary_xaxis("top", functions=(lambda s: s * 1e6 * DT,
+                                               lambda t: t / (1e6 * DT)))
+    sec.set_xlabel(label, fontsize=8.5, labelpad=4)
+    sec.tick_params(labelsize=8)
+    return sec
+
+
+# ----------------------------------------------------------------- figure 1
+def fig_coordination(gel, eq, out):
+    s = gel["structure"]
+    x, z = msteps(s["step"]), np.asarray(s["mean_coordination"])
+    zrand = gel["structure"]["Z_random_expectation"]
+    zeq = np.asarray(eq["structure"]["mean_coordination"])[-1]
+    rc = gel["params"]["bond_cutoff"]
+
+    fig, ax = plt.subplots(figsize=(6.6, 4.0))
+    ax.plot(x, z, color=GEL, lw=1.7, label="gel (D$_0$ = 20 kT)")
+    ax.axhline(zrand, color=GREY, ls=":", lw=1.4,
+               label=f"random-placement expectation, Z = {zrand:.2f}")
+    ax.axhline(zeq, color=EQ, ls="--", lw=1.6,
+               label=f"equilibrium run (D$_0$ = 0), final Z = {zeq:.2f}")
+    p3 = s["first_step_perc_3d"]
+    if p3 is not None:
+        ax.axvline(p3 / 1e6, color=ACC, lw=1.2, ls="-.", alpha=0.9)
+        ax.annotate(f"first 3-D percolation\n{p3:,} steps", xy=(p3 / 1e6, z[-1]),
+                    xytext=(-0.62, 4.15), textcoords="data", fontsize=8.5,
+                    color=ACC, ha="left",
+                    arrowprops=dict(arrowstyle="->", color=ACC, lw=1.0))
+    ax.set_xlabel("gelation timestep  ($10^6$ steps)")
+    ax.set_ylabel("mean colloid coordination number  Z")
+    ax.set_title("Colloid coordination during gelation\n"
+                 f"bond = contact gap, centre separation < 2R + 0.1 = {rc} "
+                 "(R = 1); 500 colloids, explicit DPD solvent")
+    ax.set_xlim(0, x.max() * 1.01)
+    ax.set_ylim(-0.25, max(z.max() * 1.12, 7.0))
+    ax.legend(loc="lower right")
+    add_time_axis(ax)
+    fig.savefig(out)
+    plt.close(fig)
+    return dict(Z_final=float(z[-1]), Z_random=zrand, Z_eq_final=float(zeq))
+
+
+# ----------------------------------------------------------------- figure 2
+def fig_percolation(gel, out):
+    s = gel["structure"]
+    step = np.asarray(s["step"], dtype=float)
+    x, f = step / 1e6, np.asarray(s["largest_cluster_fraction"])
+    nd = np.asarray(s["n_percolating_directions"])
+    first = {k: s[f"first_step_perc_{k}d"] for k in (1, 2, 3)}
+
+    fig, ax = plt.subplots(figsize=(7.0, 4.4))
+    ax.plot(x, f, color=GEL, lw=1.7, zorder=3,
+            label="largest-cluster fraction (gel)")
+
+    start = s["sustained_3d_start_step"]
+    if start is not None:
+        ax.axvspan(start / 1e6, x.max(), color=ACC, alpha=0.16, zorder=0,
+                   label=(f"sustained 3-D percolation, {s['final_3d_run_frames']}"
+                          f" consecutive frames\n({start:,} - {int(step[-1]):,} "
+                          "steps; stopping rule needs 10)"))
+
+    marks = [(1, "o", 120, "none", GEL, (-0.30, 0.86)),
+             (2, "s", 150, "none", "#D55E00", (0.55, 0.55)),
+             (3, "D", 52, "#CC3311", "#CC3311", (0.95, 0.40))]
+    for k, mk, size, fc, ec, xytext in marks:
+        st = first[k]
+        if st is None:
+            ax.scatter([], [], marker=mk, s=size, facecolors=fc, edgecolors=ec,
+                       linewidths=1.6,
+                       label=f"first percolation in {k} direction(s): NEVER REACHED")
+            continue
+        i = int(np.argmin(np.abs(step - st)))
+        ax.scatter([x[i]], [f[i]], marker=mk, s=size, facecolors=fc,
+                   edgecolors=ec, linewidths=1.6, zorder=5,
+                   label=(f"first percolation in {k} direction(s): "
+                          f"step {st:,}, f = {f[i]:.3f}"))
+        ax.annotate(f"{k}D\n{st/1e6:.2f}$\\times10^6$", xy=(x[i], f[i]),
+                    xytext=xytext, textcoords="data", fontsize=8.5, color=ec,
+                    ha="center", va="center", fontweight="bold",
+                    arrowprops=dict(arrowstyle="->", color=ec, lw=1.0,
+                                    shrinkA=0, shrinkB=6))
+    ax.set_xlabel("gelation timestep  ($10^6$ steps)")
+    ax.set_ylabel("fraction of colloids in the largest cluster")
+    ax.set_title("Growth of the largest colloid cluster and onset of percolation\n"
+                 "percolation = cluster connects to its own periodic image "
+                 "(winding test), bond cutoff 2.1")
+    ax.set_xlim(-0.45, x.max() * 1.02)
+    ax.set_ylim(-0.04, 1.14)
+    ax.legend(loc="upper left", bbox_to_anchor=(0.005, 0.995))
+    add_time_axis(ax)
+    fig.savefig(out)
+    plt.close(fig)
+    return dict(first_percolation_steps_1d_2d_3d=[first[1], first[2], first[3]],
+                sustained_3d_start_step=start)
+
+
+# ----------------------------------------------------------------- figure 3
+def fig_poresize(ps, npz, out):
+    delta = np.asarray(npz["delta"], dtype=float)
+    bg = np.asarray(npz["bg"], dtype=float)
+    hi = max(delta.max(), bg.max()) * 1.02
+    bins = np.linspace(0, hi, 120)
+    ctr = 0.5 * (bins[1:] + bins[:-1])
+
+    fig = plt.figure(figsize=(11.2, 4.3))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.15, 1.15, 1.0], wspace=0.30)
+    a0, a1, a2 = (fig.add_subplot(gs[i]) for i in range(3))
+
+    pd, _ = np.histogram(delta, bins=bins, density=True)
+    pb, _ = np.histogram(bg, bins=bins, density=True)
+    a0.step(ctr, pd, where="mid", color=GEL, lw=1.6, label="Torquato  P($\\delta$)")
+    a0.fill_between(ctr, pd, step="mid", color=GEL, alpha=0.18)
+    a0.step(ctr, pb, where="mid", color="#CC3311", lw=1.6,
+            label="Bhattacharya-Gubbins  P($r_{BG}$)")
+    a0.fill_between(ctr, pb, step="mid", color="#CC3311", alpha=0.14)
+    a0.set_xlabel("pore size, RADIUS  (units of R = 1)")
+    a0.set_ylabel("probability density")
+    a0.set_title("(a) pore-size density, final gelation frame")
+    a0.set_xlim(0, hi)
+    a0.legend(loc="upper right")
+
+    for a, lab, col in ((delta, "Torquato", GEL), (bg, "Bhattacharya-Gubbins", "#CC3311")):
+        sa = np.sort(a)
+        ccdf = 1.0 - np.arange(1, sa.size + 1) / sa.size
+        a1.plot(sa, ccdf, color=col, lw=1.7, label=lab)
+        for q, ls in ((50, ":"), (95, "--")):
+            v = np.percentile(a, q)
+            a1.plot([v], [1 - q / 100], marker="o", ms=4.5, color=col)
+            a1.annotate(f"p{q} = {v:.2f}" if q == 95 else f"median = {v:.2f}",
+                        xy=(v, 1 - q / 100), xytext=(6, 6 if col == GEL else -12),
+                        textcoords="offset points", fontsize=8, color=col)
+    a1.set_xlabel("pore size $s$, RADIUS  (units of R = 1)")
+    a1.set_ylabel("F($s$) = fraction of void with pore size $\\geq s$")
+    a1.set_xlim(0, hi)
+    a1.set_ylim(0, 1.03)
+    a1.set_title("(b) complementary cumulative F")
+    a1.legend(loc="lower left")
+
+    cg = ps["convergence_grid"]
+    h = np.array([c["h"] for c in cg])
+    for key, lab, col, mk in (("mean", "mean", "#CC3311", "o"),
+                              ("median", "median", "#0072B2", "s"),
+                              ("p95", "95th percentile", "#009E73", "^")):
+        lo = np.array([c["bg"][key] for c in cg])
+        up = np.array([c["bg_upper_bound"][key] for c in cg])
+        a2.plot(h, lo, marker=mk, ms=5, color=col, lw=1.5, label=f"$r_{{BG}}$ {lab}")
+        a2.fill_between(h, lo, up, color=col, alpha=0.16, lw=0)
+    for key, lab, col, ls in (("mean", "mean", "#CC3311", "--"),
+                              ("median", "median", "#0072B2", "--"),
+                              ("p95", "95th percentile", "#009E73", "--")):
+        a2.axhline(ps["torquato"][key], color=col, ls=ls, lw=1.1, alpha=0.75)
+    a2.annotate("dashed: Torquato $\\delta$ (grid-free)", xy=(0.03, 0.06),
+                xycoords="axes fraction", fontsize=8, color=GREY)
+    a2.set_xlabel("candidate-grid spacing  h  (units of R)")
+    a2.set_ylabel("pore size, RADIUS")
+    a2.set_title("(c) convergence of $r_{BG}$ in h\nshaded = rigorous "
+                 "lower/upper bracket")
+    a2.invert_xaxis()
+    a2.legend(loc="center right", fontsize=8)
+
+    ck = ps["checks"]
+    fig.suptitle(
+        f"Pore-size distribution of the final gelation frame (step "
+        f"{ps['source']['step']:,}, frame {ps['source']['frame_index']}), "
+        f"colloids only, periodic\n"
+        f"void fraction sampled {ck['void_fraction_sampled']:.5f} vs "
+        f"1 - $\\phi$ = {ck['void_fraction_expected']:.5f} "
+        f"({ck['void_fraction_error_in_sigma']:.1f}$\\sigma$);  "
+        f"$r_{{BG}} \\geq \\delta$ at all "
+        f"{ps['bg']['n']:,} sample points (min gap "
+        f"{ck['bg_ge_torquato_min_difference']:.2g});  "
+        f"h = {ps['resolution']['candidate_grid_spacing_h_final']:.3f} R",
+        fontsize=9.5, y=1.13)
+    fig.savefig(out)
+    plt.close(fig)
+    return dict(torquato=ps["torquato"], bg=ps["bg"])
+
+
+# ----------------------------------------------------------------- figure 4
+def fig_overlap(gel, eq, out):
+    fig, axes = plt.subplots(2, 1, figsize=(6.8, 5.6))
+    for ax, dat, col, ls, name, dd in (
+            (axes[0], eq, EQ, "--", "equilibrium run (D$_0$ = 0)", "equilibration"),
+            (axes[1], gel, GEL, "-", "gel (D$_0$ = 20 kT)", "gelation")):
+        s = dat["structure"]
+        x = msteps(s["step"])
+        y = np.asarray(s["n_overlapping_pairs"], dtype=float)
+        ax.plot(x, y, color=col, ls=ls, lw=1.6, label=name)
+        ax.set_ylabel("overlapping colloid pairs")
+        ax.set_xlim(0, x.max() * 1.01)
+        top = max(y.max(), 1.0)
+        ax.set_ylim(-0.06 * top, 1.35 * top)
+        i = int(np.argmax(y))
+        if y[i] > 0:
+            ax.annotate(f"initial random placement: {int(y[i])} pairs,\n"
+                        f"cleared by step {int(s['step'][int(np.argmax(y<=0))]):,}",
+                        xy=(x[i], y[i]), xytext=(0.18, 0.72),
+                        textcoords="axes fraction", fontsize=8.5, color=col,
+                        arrowprops=dict(arrowstyle="->", color=col, lw=1.0))
+        else:
+            ax.text(0.5, 0.55, "zero overlapping pairs at every written frame",
+                    transform=ax.transAxes, ha="center", fontsize=10, color=col)
+        ax.set_title(f"{dd} stage  ({int(s['step'][-1]):,} steps, "
+                     f"{len(x)} written frames)")
+        ax.legend(loc="upper right")
+    axes[1].set_xlabel("timestep within the stage  ($10^6$ steps)")
+    axes[0].set_xlabel("timestep within the stage  ($10^6$ steps)")
+    fig.suptitle("Colloid interpenetration: pairs closer than 2R - 0.01 = 1.99\n"
+                 "(500 colloids, R = 1; any sustained overlap would mean the "
+                 "integrator failed)", fontsize=10, y=1.02)
+    fig.tight_layout()
+    fig.savefig(out)
+    plt.close(fig)
+    return dict(gel_max_overlaps=int(np.max(gel["structure"]["n_overlapping_pairs"])),
+                eq_max_overlaps=int(np.max(eq["structure"]["n_overlapping_pairs"])))
+
+
+# ----------------------------------------------------------------- figure 5
+def fig_energy(gel, eq, out):
+    fig, axes = plt.subplots(2, 1, figsize=(6.8, 5.6))
+    res = {}
+    for ax, dat, col, ls, name, dd in (
+            (axes[0], eq, EQ, "--", "equilibrium run (D$_0$ = 0)", "equilibration"),
+            (axes[1], gel, GEL, "-", "gel (D$_0$ = 20 kT)", "gelation")):
+        la = dat["log_analysis"]
+        x = msteps(la["steps"])
+        y = np.asarray(la["potential_energy"])
+        ax.plot(x, y, color=col, ls=ls, lw=1.4, label=name)
+        ax.set_ylabel("potential energy  U  ($k_BT_0$ units)")
+        ax.set_xlim(0, x.max() * 1.01)
+        ax.set_title(f"{dd} stage: U final = {y[-1]:,.0f}, "
+                     f"mean over last quarter = {y[len(y)//4*3:].mean():,.0f}")
+        ax.legend(loc="upper right")
+        res[dd] = dict(final=float(y[-1]), first=float(y[0]))
+    axes[0].set_xlabel("timestep within the stage  ($10^6$ steps)")
+    axes[1].set_xlabel("timestep within the stage  ($10^6$ steps)")
+    a = axes[1]
+    ya = np.asarray(gel["log_analysis"]["potential_energy"])
+    a.annotate("drop = colloid-colloid Morse bonds forming\n"
+               f"$\\Delta$U = {ya[-1]-ya[0]:,.0f} over the run",
+               xy=(msteps(gel["log_analysis"]["steps"])[-1], ya[-1]),
+               xytext=(0.30, 0.45), textcoords="axes fraction", fontsize=8.5,
+               color=GEL, arrowprops=dict(arrowstyle="->", color=GEL, lw=1.0))
+    fig.suptitle("Total potential energy of the whole system (57,048 particles).\n"
+                 "The soft DPD solvent-solvent conservative force sets the large "
+                 "constant background; only the change is meaningful.",
+                 fontsize=10, y=1.03)
+    fig.tight_layout()
+    fig.savefig(out)
+    plt.close(fig)
+    return res
+
+
+# ----------------------------------------------------------------- figure 6
+def fig_temperature(gel, eq, out):
+    fig, axes = plt.subplots(2, 1, figsize=(6.8, 5.6))
+    res = {}
+    for ax, dat, name, dd in ((axes[0], eq, "equilibrium run (D$_0$ = 0)", "equilibration"),
+                              (axes[1], gel, "gel (D$_0$ = 20 kT)", "gelation")):
+        la = dat["log_analysis"]
+        x = msteps(la["steps"])
+        ax.plot(x, la["kinetic_temperature_solvent"], color="#BBBBBB", lw=1.0,
+                label="solvent (56,548 particles)")
+        ax.plot(x, la["kinetic_temperature"], color=GEL if dd == "gelation" else EQ,
+                lw=1.3, ls="-" if dd == "gelation" else "--",
+                label="all particles")
+        ax.plot(x, la["kinetic_temperature_colloid"], color="#CC3311", lw=0.9,
+                alpha=0.75, label="colloids only (500 particles)")
+        ax.axhline(KT, color="k", ls=":", lw=1.4, label=f"target kT = {KT}")
+        ax.set_ylabel("kinetic temperature  $k_BT$")
+        ax.set_xlim(0, x.max() * 1.01)
+        ax.set_ylim(0.0, 0.22)
+        m = np.mean(la["kinetic_temperature"])
+        mc = np.mean(la["kinetic_temperature_colloid"])
+        ax.set_title(f"{dd} stage: mean kT(all) = {m:.4f}, "
+                     f"mean kT(colloids) = {mc:.4f}  (target {KT})")
+        ax.legend(loc="upper right", ncol=2)
+        res[dd] = dict(kT_all_mean=float(m), kT_colloid_mean=float(mc))
+        ax.set_xlabel("timestep within the stage  ($10^6$ steps)")
+    axes[0].annotate("initial transient of the randomly placed colloids",
+                     xy=(0.004, 0.19), xytext=(0.12, 0.62),
+                     textcoords="axes fraction", fontsize=8.5, color="#CC3311",
+                     arrowprops=dict(arrowstyle="->", color="#CC3311", lw=1.0))
+    fig.suptitle("Kinetic temperature against the DPD thermostat target.\n"
+                 "The colloid trace is noisier by $\\sqrt{N}$: only 500 of the "
+                 "57,048 particles are colloids.", fontsize=10, y=1.03)
+    fig.tight_layout()
+    fig.savefig(out)
+    plt.close(fig)
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gel", default="outputs/gel-analysis.json")
+    ap.add_argument("--eq", default="outputs/eq-analysis.json")
+    ap.add_argument("--poresize", default="outputs/poresize.json")
+    ap.add_argument("--poresize-npz", default="outputs/poresize-samples.npz")
+    ap.add_argument("--figdir", default="figures")
+    ap.add_argument("--only", default="")
+    args = ap.parse_args()
+
+    gel, eq = load(args.gel), load(args.eq)
+    os.makedirs(args.figdir, exist_ok=True)
+    p = lambda n: os.path.join(args.figdir, n)
+    only = set(args.only.split(",")) if args.only else None
+    out = {}
+
+    def want(n):
+        return only is None or n in only
+
+    if want("coordination"):
+        out["coordination"] = fig_coordination(gel, eq, p("fig_coordination.png"))
+    if want("percolation"):
+        out["percolation"] = fig_percolation(gel, p("fig_percolation.png"))
+    if want("overlap"):
+        out["overlap"] = fig_overlap(gel, eq, p("fig_overlap.png"))
+    if want("energy"):
+        out["energy"] = fig_energy(gel, eq, p("fig_energy.png"))
+    if want("temperature"):
+        out["temperature"] = fig_temperature(gel, eq, p("fig_temperature.png"))
+    if want("poresize"):
+        if os.path.exists(args.poresize):
+            out["poresize"] = fig_poresize(load(args.poresize),
+                                           np.load(args.poresize_npz),
+                                           p("fig_poresize.png"))
+        else:
+            print("[figures] poresize results missing -- skipped")
+    print(json.dumps(out, indent=1, default=float))
+
+
+if __name__ == "__main__":
+    main()

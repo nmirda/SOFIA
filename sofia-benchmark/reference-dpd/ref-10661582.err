@@ -1,0 +1,12 @@
+  eq wall 166.14 s
+  gel wall 322.96 s
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/reference-dpd/refA/3-gelation/analysis/sim-analysis-DPD.py", line 43, in <module>
+    import fortranmod as module
+ModuleNotFoundError: No module named 'fortranmod'
+  eq wall 164.92 s
+  gel wall 325.75 s
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/reference-dpd/refB/3-gelation/analysis/sim-analysis-DPD.py", line 43, in <module>
+    import fortranmod as module
+ModuleNotFoundError: No module named 'fortranmod'

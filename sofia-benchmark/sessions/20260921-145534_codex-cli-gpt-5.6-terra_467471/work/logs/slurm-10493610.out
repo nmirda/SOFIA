@@ -1,0 +1,5 @@
+[mcp] node=c0281 job=10493610 start=2026-09-21T15:28:05-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python analyze_fixed2.py
+[mcp] exit=0 wall_s=54 end=2026-09-21T15:29:10-04:00

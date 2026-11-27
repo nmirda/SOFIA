@@ -1,0 +1,191 @@
+The Meson build system
+Version: 1.12.1
+Source dir: /tmp/tmpgav3hwb6
+Build dir: /tmp/tmpgav3hwb6/bbdir
+Build type: native build
+Project name: fortranmod
+Project version: 0.1
+Fortran compiler for the host machine: gfortran (gcc 11.5.0 "GNU Fortran (GCC) 11.5.0 20240719 (Red Hat 11.5.0-11)")
+Fortran linker for the host machine: gfortran ld.bfd 11.5.0
+C compiler for the host machine: cc (gcc 11.5.0 "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-11)")
+C linker for the host machine: cc ld.bfd 11.5.0
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Program /projects/props/Narges/software/conda_envs/hoomd421/bin/python found: YES (/projects/props/Narges/software/conda_envs/hoomd421/bin/python)
+Found pkg-config: YES (/usr/bin/pkg-config) 1.7.3
+Run-time dependency python found: YES 3.10
+Library quadmath found: YES
+Build targets in project: 1
+
+Found ninja-1.13.2.git.kitware.jobserver-pipe-1 at /home/<user>/.local/bin/ninja
+ninja: Entering directory `/tmp/tmpgav3hwb6/bbdir'
+[1/8] Scanning target fortranmod.cpython-310-x86_64-linux-gnu for modules
+[2/8] Generating dynamic dependency information for target fortranmod.cpython-310-x86_64-linux-gnu
+[3/8] Compiling Fortran object fortranmod.cpython-310-x86_64-linux-gnu.so.p/fortranmod-f2pywrappers.f.o
+[4/8] Compiling C object fortranmod.cpython-310-x86_64-linux-gnu.so.p/fortranmodmodule.c.o
+[5/8] Compiling C object fortranmod.cpython-310-x86_64-linux-gnu.so.p/f2d6eb2d1df6b4b06ccc3553144384ce72e2c645_.._.._f2py_src_fortranobject.c.o
+[6/8] Compiling Fortran object fortranmod.cpython-310-x86_64-linux-gnu.so.p/module_analysis_DPD.f90.o
+[7/8] Compiling Fortran object fortranmod.cpython-310-x86_64-linux-gnu.so.p/fortranmod-f2pywrappers2.f90.o
+../fortranmod-f2pywrappers2.f90:317:10:
+
+  317 |       use pore_size_calculation, only : ncolloid
+      |          1
+Warning: Unused module variable ‘box_length’ which has been explicitly imported at (1) [-Wunused-variable]
+../fortranmod-f2pywrappers2.f90:317:10:
+
+  317 |       use pore_size_calculation, only : ncolloid
+      |          1
+Warning: Unused module variable ‘colloid_id’ which has been explicitly imported at (1) [-Wunused-variable]
+../fortranmod-f2pywrappers2.f90:317:10:
+
+  317 |       use pore_size_calculation, only : ncolloid
+      |          1
+Warning: Unused module variable ‘framechoice’ which has been explicitly imported at (1) [-Wunused-variable]
+../fortranmod-f2pywrappers2.f90:317:10:
+
+  317 |       use pore_size_calculation, only : ncolloid
+      |          1
+Warning: Unused module variable ‘head’ which has been explicitly imported at (1) [-Wunused-variable]
+../fortranmod-f2pywrappers2.f90:317:10:
+
+  317 |       use pore_size_calculation, only : ncolloid
+      |          1
+Warning: Unused module variable ‘list’ which has been explicitly imported at (1) [-Wunused-variable]
+../fortranmod-f2pywrappers2.f90:317:10:
+
+  317 |       use pore_size_calculation, only : ncolloid
+      |          1
+Warning: Unused module variable ‘radii’ which has been explicitly imported at (1) [-Wunused-variable]
+../fortranmod-f2pywrappers2.f90:317:10:
+
+  317 |       use pore_size_calculation, only : ncolloid
+      |          1
+Warning: Unused module variable ‘rpos’ which has been explicitly imported at (1) [-Wunused-variable]
+../fortranmod-f2pywrappers2.f90:317:10:
+
+  317 |       use pore_size_calculation, only : ncolloid
+      |          1
+Warning: Unused module variable ‘rxi’ which has been explicitly imported at (1) [-Wunused-variable]
+../fortranmod-f2pywrappers2.f90:317:10:
+
+  317 |       use pore_size_calculation, only : ncolloid
+      |          1
+Warning: Unused module variable ‘ryi’ which has been explicitly imported at (1) [-Wunused-variable]
+../fortranmod-f2pywrappers2.f90:317:10:
+
+  317 |       use pore_size_calculation, only : ncolloid
+      |          1
+Warning: Unused module variable ‘rzi’ which has been explicitly imported at (1) [-Wunused-variable]
+[8/8] Linking target fortranmod.cpython-310-x86_64-linux-gnu.so
+INFO: autodetecting backend as ninja
+INFO: calculating backend command to run: /home/<user>/.local/bin/ninja -C /tmp/tmpgav3hwb6/bbdir
+Using meson backend
+Will pass --lower to f2py
+See https://numpy.org/doc/stable/f2py/buildtools/meson.html
+Reading fortran codes...
+	Reading file 'module_analysis_DPD.f90' (format:free)
+Post-processing...
+	Block: fortranmod
+			Block: coordination_number
+			Block: msd_calculation
+			Block: gofr_calc
+			Block: pcf_calc
+			Block: structure_factor
+			Block: edgelist_calc
+			Block: pore_size_calculation
+				Block: init_random_seed
+				Block: pore_size_calc
+				Block: init_list
+				Block: list_cell_i
+				Block: link_list
+				Block: check_list
+				Block: finalize_list
+				Block: fun
+				Block: func
+Applying post-processing hooks...
+  character_backward_compatibility_hook
+Post-processing (stage 2)...
+	Block: fortranmod
+		Block: unknown_interface
+			Block: coordination_number
+			Block: msd_calculation
+			Block: gofr_calc
+			Block: pcf_calc
+			Block: structure_factor
+			Block: edgelist_calc
+			Block: pore_size_calculation
+				Block: init_random_seed
+				Block: pore_size_calc
+				Block: init_list
+				Block: list_cell_i
+				Block: link_list
+				Block: check_list
+				Block: finalize_list
+				Block: fun
+				Block: func
+Building modules...
+    Building module "fortranmod"...
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "coordination_number"...
+          zs_array = coordination_number(nframes,lbox,ncolloids,r_c,m_xys,allpos_allframe,cut_off)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "msd_calculation"...
+          msd_calculation(data_outpath,nframes,ncolloids,nsolvents,allcollpos,allsolvpos)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "gofr_calc"...
+          gofr_calc(data_outpath,lbox,m_xy,nparticle,ncolloids,typeid,pos,bin_width,nlayers,cs_gauss)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "pcf_calc"...
+          counts_xy_cc,counts_xz_cc,counts_yz_cc = pcf_calc(lbox,m_xy,ncolloids,pos,bin_size,dims_max,array_dim,slice_width)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "structure_factor"...
+          structure_factor(data_outpath,nframes,framechoice,lbox,m_xys,ncolloids,pos,rmax,rmin,nq,q)
+    Generating possibly empty wrappers"
+    Maybe empty "fortranmod-f2pywrappers.f"
+        Constructing wrapper function "edgelist_calc"...
+          edgelist_calc(nframes,ncolloids,radii,allpos,lbox,rcut,edge_output)
+		Constructing F90 module support for "pore_size_calculation"...
+		  Variables: ncolloid nframes framechoice rxi ryi rzi box_length radii box_size inv_box_size rp rpos dcell_init tot_cell ncell dcell head list colloid_id
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+getarrdims:warning: assumed shape array, using 0 instead of ':'
+            Constructing wrapper function "pore_size_calculation.init_random_seed"...
+              init_random_seed()
+            Constructing wrapper function "pore_size_calculation.pore_size_calc"...
+              pore_size_calc(data_outpath,ncolloids_py,nframes_py,framechoice_py,nprobe,rhs_py,dcell_init_py,rxi_py,ryi_py,rzi_py,box_length_py)
+            Constructing wrapper function "pore_size_calculation.init_list"...
+              init_list()
+            Constructing wrapper function "pore_size_calculation.list_cell_i"...
+              cell_i = list_cell_i(ri)
+            Constructing wrapper function "pore_size_calculation.link_list"...
+              link_list()
+            Constructing wrapper function "pore_size_calculation.check_list"...
+              check_list()
+            Constructing wrapper function "pore_size_calculation.finalize_list"...
+              finalize_list()
+            Constructing wrapper function "pore_size_calculation.fun"...
+              f = fun(rin)
+            Constructing wrapper function "pore_size_calculation.func"...
+              f = func(rin)
+    Wrote C/API module "fortranmod" to file "./fortranmodmodule.c"
+    Fortran 90 wrappers are saved to "./fortranmod-f2pywrappers2.f90"

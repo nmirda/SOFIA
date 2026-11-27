@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/projects/props/Narges/agent-benchmark/sessions/20260928-153313_claude-code-claude-opus-5_4070c2/work/scripts/sim-gel-BD.py", line 250, in <module>
+    main()
+  File "/projects/props/Narges/agent-benchmark/sessions/20260928-153313_claude-code-claude-opus-5_4070c2/work/scripts/sim-gel-BD.py", line 194, in main
+    gsd_writer.flush()
+  File "/projects/props/Narges/software/conda_envs/hoomd421/lib/python3.10/site-packages/hoomd/write/gsd.py", line 303, in flush
+    raise RuntimeError("The GSD file is unavailable until the"
+RuntimeError: The GSD file is unavailable until thesimulation runs for 0 or more steps.

@@ -1,0 +1,49 @@
+[mcp] node=c0609 job=10747024 start=2026-10-01T16:21:43-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/paramfit.py
+frame-0 configuration identical across all eleven: True
+frame-0 pairs within 4.2: 2039916  (2039191 involve a solvent bead)
+colloid-colloid at frame 0: 725 pairs below 4.2; closest 2.4119; number with surface gap h<0.1 (i.e. r<2.1): 0
+  -> the colloids are dispersed at frame 0, so the colloid-colloid Morse term is a tail correction, not the bulk of PE_0
+
+modal frame-0 PE across cohort = 2093.68 (n=5 files) -> taken as the reference force field
+reference frame-0 pressure = 1.9008, ideal rho*kT = 0.2417, excess = 1.6591
+
+file         PE_0  PE/PEref      P_0  Pex/Pexref    S_E(1.0)  A0@rcut1  A0/A0ref    dia A/B
+-------------------------------------------------------------------------------------------
+   1         2094    1.0000   1.9008      1.0000        1971     1.062    1.0000 1.00/2.00
+   2         2094    1.0000   1.9008      1.0000        1971     1.062    1.0000 1.00/2.00
+   3         2094    1.0000   1.9006      0.9999        1971     1.062    1.0000 1.00/2.00
+   4    3.847e+04   18.3727  27.6036     16.4920        1971    19.512   18.3726 1.00/2.00
+   5         2094    1.0000   1.9008      1.0000        1971     1.062    1.0000 1.00/2.00
+   6         2094    1.0000   1.9008      1.0000        1971     1.062    1.0000 1.00/2.00
+   7      0.01311    0.0000   0.2417     -0.0000    0.005245     2.500    2.3540 0.20/0.20
+   8        -2094   -1.0000  -1.4087     -0.9948        1971    -1.062   -1.0000 1.00/2.00
+   9         2361    1.1279   2.2233      1.1944        1971     1.198    1.1279 1.00/2.00
+  10   -2.519e-05   -0.0000   0.2461      0.0026        1971    -0.000   -0.0000 1.00/2.00
+  11        267.7    0.1279   0.5685      0.1970        1971     0.136    0.1279 1.00/2.00
+
+How to read the two ratio columns:
+  PE/PEref and Pex/Pexref equal   -> consistent with ONLY A0 changed
+  the two disagree                -> rcut or the colloid term also differs
+  PE/PEref = -1                   -> A0 has the wrong SIGN (attractive solvent)
+  PE/PEref = 0                    -> no conservative repulsion at all
+
+S_E(rcut) for file 1 (shared geometry, reference diameters):
+   rcut=  0.6: S_E=       461.2  -> A0 = 4.5396
+   rcut=  0.8: S_E=       959.8  -> A0 = 2.1814
+   rcut=  0.9: S_E=        1380  -> A0 = 1.5169
+   rcut=  1.0: S_E=        1971  -> A0 = 1.0620
+   rcut=  1.1: S_E=        2775  -> A0 = 0.7546
+   rcut=  1.2: S_E=        3825  -> A0 = 0.5474
+   rcut=  1.5: S_E=        8803  -> A0 = 0.2378
+   rcut= 1.79: S_E=   1.709e+04  -> A0 = 0.1225
+   rcut=  2.0: S_E=   2.598e+04  -> A0 = 0.0806
+
+File 7 uses its own stored diameters (0.2), which shifts the solvent
+surface gap to h = r + 0.8 and moves almost every pair out of range:
+   pairs in range at rcut=1.0: file 1 = 35075, file 7 = 3
+
+wrote outputs/paramfit.json
+[mcp] exit=0 wall_s=5 end=2026-10-01T16:22:03-04:00

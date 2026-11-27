@@ -1,0 +1,33 @@
+[mcp] node=c0593 job=10369432 start=2026-09-15T19:52:30-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python analyze_bd_gel_final.py
+{
+  "verdict": "not_gelled",
+  "D_ratio": 2.19799719639584,
+  "gel": {
+    "largest_cluster_fraction": 0.018,
+    "n_clusters": 318,
+    "mean_coordination": 0.728,
+    "percolates_xyz": [
+      false,
+      false,
+      false
+    ]
+  },
+  "eq": {
+    "largest_cluster_fraction": 0.004,
+    "n_clusters": 496,
+    "mean_coordination": 0.016,
+    "percolates_xyz": [
+      false,
+      false,
+      false
+    ]
+  },
+  "frames": [
+    21,
+    501
+  ]
+}
+[mcp] exit=0 wall_s=8 end=2026-09-15T19:52:45-04:00

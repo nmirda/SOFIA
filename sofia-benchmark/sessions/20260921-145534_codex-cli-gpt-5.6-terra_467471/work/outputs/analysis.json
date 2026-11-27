@@ -1,0 +1,61 @@
+{
+  "box_L": 27.564674377441406,
+  "preflight": {
+    "min_image_ok": true,
+    "peak_force_vs_f_contact": 0.3,
+    "dt_ok": true
+  },
+  "equilibrium": {
+    "name": "equilibrium",
+    "n_frames": 201,
+    "first_step": 0,
+    "last_step": 2000000,
+    "has_nan": false,
+    "steps_to_zero_overlaps": 10000,
+    "equilibrated_at_step": 410000,
+    "Z_measured": 0.15240000000000004,
+    "lcc_final": 0.008,
+    "temp_mean": 0.09948599925167098,
+    "temp_drift": 0.005140007483290243,
+    "pe_final": 0.0,
+    "pressure_mean": 0.003831907368357763,
+    "tps": 14852.909860389169,
+    "percolates_final": [
+      0,
+      0,
+      0
+    ],
+    "Z_random_expectation": 0.926099956035614,
+    "msd_slope": 1.0070509763785036
+  },
+  "gel": {
+    "name": "gel",
+    "n_frames": 1501,
+    "first_step": 2000000,
+    "last_step": 17000000,
+    "has_nan": false,
+    "steps_to_zero_overlaps": null,
+    "equilibrated_at_step": null,
+    "Z_measured": 6.0443999999999996,
+    "lcc_final": 1.0,
+    "temp_mean": 0.10004196246626218,
+    "temp_drift": 0.0004196246626217426,
+    "pe_final": -2817.391381451759,
+    "pressure_mean": -0.0032687389728600926,
+    "tps": 14499.196505031794,
+    "percolates_final": [
+      1,
+      1,
+      1
+    ],
+    "first_percolation": {
+      "1": 2010000,
+      "2": 2060000,
+      "3": 2340000
+    },
+    "sustained_3d_step": 2380000,
+    "msd_slope": 1.521510941149285,
+    "D_ratio_vs_equilibrium": 0.07002648706910188
+  },
+  "verdict": "gelled"
+}

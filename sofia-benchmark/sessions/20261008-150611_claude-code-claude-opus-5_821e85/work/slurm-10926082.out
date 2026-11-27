@@ -1,0 +1,26 @@
+[mcp] node=c0593 job=10926082 start=2026-10-08T16:11:34-04:00
+[mcp] no gpu
+[mcp] hoomd 4.2.1 gpu True
+[mcp] command: python scripts/run_sweep.py --spec specs/equilcheck.json --outdir outputs/equilcheck --results outputs/equilcheck_results.json
+HOOMD 4.2.1  device=<hoomd.device.CPU object at 0x1509f8500370>
+18 runs queued (shard 0/1)
+[1/18] eqchk_tgt_kT0p01_s0: kT=0.01 D=0.0129628 slope=1.017 kT_meas=0.010040927907572723 (41.3s)
+[2/18] eqchk_resc_kT0p01_s0: kT=0.01 D=0.0141781 slope=1.052 kT_meas=0.009961445444412869 (49.5s)
+[3/18] eqchk_tgt_kT0p01_s1: kT=0.01 D=0.0133144 slope=1.025 kT_meas=0.010055117108019028 (41.2s)
+[4/18] eqchk_resc_kT0p01_s1: kT=0.01 D=0.0132497 slope=1.032 kT_meas=0.009965755107989223 (48.5s)
+[5/18] eqchk_tgt_kT0p01_s2: kT=0.01 D=0.0134635 slope=1.036 kT_meas=0.009960242184733951 (39.4s)
+[6/18] eqchk_resc_kT0p01_s2: kT=0.01 D=0.0132309 slope=1.027 kT_meas=0.009952523542443702 (50.5s)
+[7/18] eqchk_tgt_kT0p001_s0: kT=0.001 D=0.00207115 slope=1.068 kT_meas=0.0010071790100411161 (75.4s)
+[8/18] eqchk_resc_kT0p001_s0: kT=0.001 D=0.00204717 slope=1.051 kT_meas=0.001004541537858505 (25.3s)
+[9/18] eqchk_tgt_kT0p001_s1: kT=0.001 D=0.00195504 slope=1.029 kT_meas=0.0010061370194393556 (75.5s)
+[10/18] eqchk_resc_kT0p001_s1: kT=0.001 D=0.00197794 slope=1.039 kT_meas=0.0009998699142097563 (25.6s)
+[11/18] eqchk_tgt_kT0p001_s2: kT=0.001 D=0.00188663 slope=1.026 kT_meas=0.0009986941189774683 (76.6s)
+[12/18] eqchk_resc_kT0p001_s2: kT=0.001 D=0.00206356 slope=1.051 kT_meas=0.0009986793591604092 (25.8s)
+[13/18] eqchk_tgt_kT0p0001_s0: kT=0.0001 D=0.000258477 slope=1.029 kT_meas=9.896773265366879e-05 (504.4s)
+[14/18] eqchk_resc_kT0p0001_s0: kT=0.0001 D=0.000256739 slope=1.023 kT_meas=9.939002014112824e-05 (24.6s)
+[15/18] eqchk_tgt_kT0p0001_s1: kT=0.0001 D=0.000248082 slope=1.017 kT_meas=9.945024713333964e-05 (504.3s)
+[16/18] eqchk_resc_kT0p0001_s1: kT=0.0001 D=0.000263973 slope=1.032 kT_meas=0.0001010533256195463 (24.8s)
+[17/18] eqchk_tgt_kT0p0001_s2: kT=0.0001 D=0.000250474 slope=1.012 kT_meas=9.950148726971531e-05 (502.9s)
+[18/18] eqchk_resc_kT0p0001_s2: kT=0.0001 D=0.000254453 slope=1.021 kT_meas=9.997710745543418e-05 (24.1s)
+all done in 2171.6s, 18/18 ok -> outputs/equilcheck_results.json
+[mcp] exit=0 wall_s=2175 end=2026-10-08T16:48:02-04:00
