@@ -3,6 +3,9 @@
 
 # Raw trajectories: 18.9 GB, deposited separately (see README)
 *.gsd
+# ...except the eleven behind the diagnose-from-the-trajectory task, which are
+# the evidence for Figure 5 and are small enough to keep here
+!sofia-benchmark/gsd_analysis/**/*.gsd
 
 # Build and OS noise
 __pycache__/

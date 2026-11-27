@@ -84,11 +84,19 @@ was carried across. The run is the set, not any single directory.
 
 ## What is not here, and why
 
-**The raw trajectories.** 710 GSD files, 18.9 GB. They are excluded by
+**Most of the raw trajectories.** 710 GSD files, 18.9 GB. They are excluded by
 `.gitignore` and deposited separately; see the paper's data availability
 statement. Every number and figure in the paper is reproducible without them,
 because the analysis outputs in `work/outputs/` are included. The trajectories
 are needed only to re-derive those analyses from the raw frames.
+
+The eleven exceptions are in `sofia-benchmark/gsd_analysis/1/` through `11/`,
+377 MB in all. These are the trajectories of the diagnose-from-the-trajectory
+task, where SOFIA was given a finished simulation and nothing else and had to
+decide whether it was sound. They are included because the claim there is a
+claim about what can be read off a trajectory, so a reader has to be able to
+open the same file and look. `gsd_analysis/VERIFICATION.md` records what each
+one is and what the verdict was.
 
 The pore-size sample arrays (`*.npz`, 108 MB across 11 sessions) **are**
 included, in the `work/outputs/` directory of each session that produced them.
