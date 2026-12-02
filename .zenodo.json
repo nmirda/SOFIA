@@ -1,0 +1,39 @@
+{
+  "title": "SOFIA: An AI agent for dynamical particle simulations, from scientific objective to validated complex materials",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "BSD-3-Clause",
+  "description": "<p>Data and code deposit for the manuscript <em>SOFIA: An AI agent for dynamical particle simulations, from scientific objective to validated complex materials</em>.</p><p>This repository contains the SOFIA framework (MCP server, tools, and prompts), the complete session record of every agent run reported in the paper, including the agent-written scripts, the timestamped tool-call logs, the analysis outputs, the figures, the written reports and the problem logs, the three-seed converged reference simulations with the scripts used to generate and analyze them, and the eleven trajectories behind the diagnose-from-the-trajectory task.</p><p>The software is released under the BSD 3-Clause License, as HOOMD-blue is. The session records and data are released under the Creative Commons Attribution 4.0 International License.</p><p>Narges Mirdamadi and Paniz Haghighi contributed equally to this work.</p>",
+  "creators": [
+    {
+      "name": "Mirdamadi, Narges",
+      "affiliation": "Department of Bioengineering, Northeastern University, Boston, MA 02115, USA"
+    },
+    {
+      "name": "Haghighi, Paniz",
+      "affiliation": "Department of Mechanical and Industrial Engineering, Northeastern University, Boston, MA 02115, USA"
+    },
+    {
+      "name": "Chandrasekhar, Achuth",
+      "affiliation": "Department of Mechanical Engineering, Carnegie Mellon University, Pittsburgh, PA 15213, USA"
+    },
+    {
+      "name": "Barati Farimani, Amir",
+      "affiliation": "Department of Mechanical Engineering, Carnegie Mellon University, Pittsburgh, PA 15213, USA"
+    },
+    {
+      "name": "Jamali, Safa",
+      "affiliation": "Department of Bioengineering and Department of Mechanical and Industrial Engineering, Northeastern University, Boston, MA 02115, USA"
+    }
+  ],
+  "keywords": [
+    "colloidal gels",
+    "particle simulation",
+    "HOOMD-blue",
+    "dissipative particle dynamics",
+    "Brownian dynamics",
+    "large language model agents",
+    "autonomous experimentation",
+    "reproducibility"
+  ]
+}
