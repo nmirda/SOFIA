@@ -1,5 +1,7 @@
 # SOFIA
 
+[![DOI](https://zenodo.org/badge/github/1481357384.svg)](https://doi.org/10.5281/zenodo.24764024)
+
 SOFIA is an agentic framework in which a large language model turns a scientific
 objective into HOOMD-blue particle simulations, runs them on a GPU cluster,
 analyzes the trajectories, and decides what to do next. This repository holds the
@@ -7,7 +9,9 @@ framework and the complete record of every run reported in the paper.
 
 > **Paper:** *SOFIA: An AI agent for dynamical particle simulations, from
 > scientific objective to validated complex materials.*
-> Archived release: *(Zenodo DOI to be added)*
+> Archived release: [10.5281/zenodo.24764025](https://doi.org/10.5281/zenodo.24764025) (v1.0.0)
+>
+> Cite all versions: [10.5281/zenodo.24764024](https://doi.org/10.5281/zenodo.24764024)
 
 ## What is here
 
